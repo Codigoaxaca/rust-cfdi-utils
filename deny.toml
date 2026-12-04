@@ -1,0 +1,34 @@
+# Configuración de cargo-deny: avisos de seguridad (RustSec) y licencias de las dependencias.
+
+[graph]
+all-features = true
+
+[advisories]
+ignore = [
+    # chrono ya no se mantiene (no es una vulnerabilidad). También lo usa xsd-schema.
+    # Pendiente: migrar a jiff antes de la versión 1.0.
+    { id = "RUSTSEC-2026-0543", reason = "chrono sin mantenimiento; migración a jiff pendiente" },
+]
+
+[licenses]
+# Licencias compatibles con la MPL-2.0 del proyecto y con uso comercial.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Zlib",
+    "CDLA-Permissive-2.0",
+]
+confidence-threshold = 0.9
+
+[bans]
+multiple-versions = "allow"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

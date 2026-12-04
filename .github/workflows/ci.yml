@@ -58,6 +58,15 @@ jobs:
       - name: Pruebas sin features por defecto
         run: cargo test --no-default-features
 
+  deny:
+    name: Avisos de seguridad y licencias
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check advisories licenses sources
+
   codegen:
     name: Elementos generados al día
     runs-on: ubuntu-latest

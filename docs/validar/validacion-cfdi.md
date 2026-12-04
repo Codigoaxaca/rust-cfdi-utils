@@ -54,7 +54,41 @@ let offline = CfdiValidator40::new().with_resolver(XmlResolver::offline("recurso
 let con_red = CfdiValidator40::new().with_resolver(XmlResolver::new("recursos-sat"));
 ```
 
-Activa la feature `xsd` para ejecutar `XSD01`. También se necesita configurar un resolver que pueda obtener los esquemas. La estructura de la caché y la configuración para usar un espejo se describen en la [documentación del resolver](../xml-resolver.md) y en la [guía de validación XSD](../validacion-xsd.md).
+Activa la feature `xsd` para ejecutar `XSD01`. También se necesita configurar un resolver que pueda obtener los esquemas. La estructura de la caché y la configuración para usar un espejo se describen en la [documentación del resolver](../componentes/xml-resolver.md) y en la [guía de validación XSD](validacion-xsd.md).
+
+## Autenticidad: qué prueba y qué no prueba la validación
+
+Que un CFDI pase la validación **no demuestra por sí solo que sea auténtico**:
+
+- El sello del emisor (`SELLO08`) se verifica con el certificado que viene **dentro del mismo
+  XML**. La librería comprueba que el RFC y las fechas del certificado coincidan con el
+  comprobante, pero no que el certificado haya sido emitido por el SAT. Cualquiera puede
+  generar un certificado propio con el RFC de otra persona y producir un sello "válido".
+- Lo que prueba que el comprobante pasó por el SAT es el **sello del timbre** (`TFDSELLO01`),
+  que se verifica con el certificado del SAT descargado de `rdc.sat.gob.mx` por HTTPS. Sin un
+  resolvedor configurado esa comprobación **no se ejecuta** y queda en `Status::None`, no en
+  error.
+
+Para aceptar CFDI recibidos (por ejemplo, para deducir gastos o pagar facturas):
+
+1. Configura un resolvedor (`with_resolver`) y exige que `TFDSELLO01` esté en `Status::Ok`.
+2. Consulta el estado en el SAT ([estado-sat](../componentes/estado-sat.md)): un CFDI
+   correctamente timbrado puede estar cancelado.
+
+```rust,no_run
+use cfdiutils::resolver::XmlResolver;
+use cfdiutils::validate::{CfdiValidator40, Status};
+
+let xml = std::fs::read_to_string("recibido.xml")?;
+let validator = CfdiValidator40::new().with_resolver(XmlResolver::default());
+let asserts = validator.validate_xml(&xml)?;
+let timbre_autentico = asserts
+    .get("TFDSELLO01")
+    .is_some_and(|assert| assert.status == Status::Ok);
+let aceptable = !asserts.has_errors() && timbre_autentico;
+# let _ = aceptable;
+# Ok::<(), Box<dyn std::error::Error>>(())
+```
 
 ## Opciones y alcance
 

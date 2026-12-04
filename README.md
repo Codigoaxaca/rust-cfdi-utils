@@ -165,6 +165,13 @@ de la API está en [docs.rs](https://docs.rs/cfdiutils).
 
 Todos los ejemplos de la documentación se compilan y ejecutan como pruebas.
 
+## Seguridad
+
+La librería está pensada para procesar CFDI que no son de confianza: no resuelve entidades
+externas ni DTD, el motor XSLT no puede leer archivos, limita la profundidad del XML y solo
+descarga recursos de los servidores del SAT por HTTPS. Consulta el modelo de seguridad y cómo
+reportar vulnerabilidades en [SECURITY.md](SECURITY.md).
+
 ## Créditos
 
 Esta librería está inspirada en [eclipxe13/CfdiUtils](https://github.com/eclipxe13/CfdiUtils)

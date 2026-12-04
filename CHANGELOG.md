@@ -6,6 +6,16 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ## [Sin publicar]
 
+### Seguridad
+
+- `Node::from_xml` rechaza documentos con más de 128 niveles de anidamiento
+  (`nodes::MAX_XML_DEPTH`); antes un XML muy anidado podía agotar la pila y terminar el proceso.
+- Los nombres de nodos y atributos inválidos provocan un *panic* también en compilaciones
+  *release*, en lugar de escribir XML inyectado.
+- `XmlResolver` descarga siempre por HTTPS aunque el documento declare `http://`.
+- Pruebas de seguridad (XXE, lectura de archivos desde XSLT, SSRF, profundidad, inyección),
+  `SECURITY.md` y revisión de avisos y licencias con `cargo-deny` en CI.
+
 ## [0.1.0]
 
 Primera versión.
