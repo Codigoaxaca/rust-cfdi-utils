@@ -8,14 +8,17 @@
 
 pub mod cadena_origen;
 pub mod certificado;
+pub mod cfdi;
 pub mod consulta_sat;
 pub mod creator;
 pub mod elements;
 pub mod error;
 pub mod nodes;
+pub mod quickreader;
 pub mod resolver;
 pub mod sumas;
 pub mod utils;
 pub mod validate;
 
+pub use cfdi::{Cfdi, CfdiVersion};
 pub use error::{Error, Result};
