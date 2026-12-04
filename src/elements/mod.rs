@@ -9,6 +9,16 @@
 
 use crate::nodes::{IntoAttributes, Node};
 
+mod extra;
+mod generated;
+mod spec;
+
+pub use generated::*;
+pub use spec::{
+    AttributeSpec, ChildSpec, ChoiceSpec, ElementSpec, SchemaKind, SchemaSpec, ValueSpec,
+    find_schema,
+};
+
 /// Tipo que envuelve un [`Node`] sin costo (el propio `Node` y todos los elementos).
 ///
 /// Permite convertir referencias a `Node` en referencias al elemento tipado y viceversa.
@@ -35,6 +45,12 @@ pub trait Element: NodeWrapper + Default + 'static {
     const CHILDREN_ORDER: &'static [&'static str];
     /// Atributos que siempre lleva el elemento (namespace, ubicación del esquema, versión).
     const FIXED_ATTRIBUTES: &'static [(&'static str, &'static str)];
+    /// Especificación completa tomada del XSD (`None` en elementos sin metadatos).
+    const SPEC: Option<&'static ElementSpec> = None;
+    /// Atributos definidos en el XSD, en orden.
+    const ATTRIBUTES: &'static [AttributeSpec] = &[];
+    /// Hijos definidos en el XSD, en orden y con su multiplicidad.
+    const CHILDREN: &'static [ChildSpec] = &[];
 }
 
 impl NodeWrapper for Node {
@@ -93,6 +109,7 @@ pub fn ensure_children_order(node: &mut Node, order: &'static [&'static str]) {
 ///     pub struct Emisor = "cfdi:Emisor";
 ///     order = ["cfdi:A", "cfdi:B"];
 ///     fixed = [("xmlns:cfdi", "http://www.sat.gob.mx/cfd/4")];
+///     spec = EMISOR_SPEC, attributes = &EMISOR_ATTRIBUTES, children = &[];
 /// }
 /// ```
 #[allow(unused_macros)]
@@ -102,6 +119,7 @@ macro_rules! define_element {
         $vis:vis struct $ty:ident = $name:literal;
         $(order = [$($order:literal),* $(,)?];)?
         $(fixed = [$(($fixed_name:literal, $fixed_value:literal)),* $(,)?];)?
+        $(spec = $spec:ident, attributes = $attrs:expr, children = $children:expr;)?
     ) => {
         $(#[$meta])*
         #[derive(Clone, PartialEq, Eq, ::ref_cast::RefCast)]
@@ -113,6 +131,12 @@ macro_rules! define_element {
             const CHILDREN_ORDER: &'static [&'static str] = &[$($($order),*)?];
             const FIXED_ATTRIBUTES: &'static [(&'static str, &'static str)] =
                 &[$($(($fixed_name, $fixed_value)),*)?];
+            $(
+                const SPEC: ::std::option::Option<&'static $crate::elements::ElementSpec> =
+                    ::std::option::Option::Some(&$spec);
+                const ATTRIBUTES: &'static [$crate::elements::AttributeSpec] = $attrs;
+                const CHILDREN: &'static [$crate::elements::ChildSpec] = $children;
+            )?
         }
 
         impl $ty {

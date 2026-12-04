@@ -6,3 +6,4 @@ publish = false
 description = "Tareas de desarrollo de cfdiutils (generación de código, recursos del SAT)."
 
 [dependencies]
+roxmltree = "0.21.2"
