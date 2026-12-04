@@ -17,5 +17,7 @@ pub mod resolver;
 pub mod sumas;
 pub mod utils;
 pub mod validate;
+#[cfg(feature = "xsd")]
+pub mod xsd;
 
 pub use error::{Error, Result};

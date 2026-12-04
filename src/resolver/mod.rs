@@ -227,6 +227,14 @@ impl XmlResolver {
         }
     }
 
+    #[cfg(feature = "xsd")]
+    pub(crate) fn resolve_schemas<'a>(
+        &self,
+        urls: impl IntoIterator<Item = &'a str>,
+    ) -> Result<(PathBuf, Vec<PathBuf>), ResolverError> {
+        self.resolve_resources(urls, Some(ResourceKind::Xsd))
+    }
+
     fn resolve_resources<'a>(
         &self,
         urls: impl IntoIterator<Item = &'a str>,

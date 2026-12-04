@@ -29,7 +29,7 @@ http = ["dep:ps-rustcrypto", "dep:ureq"]
 ## Consulta de estado SAT asíncrona (reqwest).
 async = []
 ## Validación contra esquemas XSD del SAT.
-xsd = []
+xsd = ["dep:xsd-schema"]
 
 [dependencies]
 base64 = "0.23.1"
@@ -44,6 +44,7 @@ tempfile = "3.27.0"
 thiserror = "2.0.21"
 ureq = { version = "3.5.2", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots", "gzip"], optional = true }
 url = { version = "2.5.9", default-features = false, features = ["std"] }
+xsd-schema = { version = "0.3.2", default-features = false, optional = true }
 
 [dev-dependencies]
 pretty_assertions = "1.4.1"

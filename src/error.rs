@@ -28,6 +28,11 @@ pub enum Error {
     #[error(transparent)]
     Resolver(#[from] crate::resolver::ResolverError),
 
+    /// Error al preparar la validación contra esquemas XSD.
+    #[cfg(feature = "xsd")]
+    #[error(transparent)]
+    Xsd(#[from] crate::xsd::XsdError),
+
     /// Error en la consulta del estado de un CFDI en el SAT.
     #[error(transparent)]
     ConsultaSat(#[from] crate::consulta_sat::ConsultaSatError),
