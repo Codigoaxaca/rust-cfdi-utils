@@ -138,7 +138,8 @@ fn compile(root: Node<'_, '_>) -> CompileResult<Vec<Component>> {
     if !matches!(root.attribute("version"), Some("1.0" | "2.0")) {
         return Err("versión de XSLT no admitida".to_owned());
     }
-    content(root)
+    root.children()
+        .filter(|child| child.is_element() || has_non_whitespace_text(*child))
         .map(|node| match instruction_name(node)? {
             "include" => {
                 attributes(node, &["href"])?;
@@ -348,13 +349,12 @@ fn content<'a, 'xml>(node: Node<'a, 'xml>) -> impl Iterator<Item = Node<'a, 'xml
         .find_map(|ancestor| ancestor.attribute((XML, "space")))
         == Some("preserve");
     node.children().filter(move |child| {
-        child.is_element()
-            || child.is_text()
-                && (preserve
-                    || child
-                        .text()
-                        .is_some_and(|text| !text.chars().all(xml_space)))
+        child.is_element() || child.is_text() && (preserve || has_non_whitespace_text(*child))
     })
+}
+
+fn has_non_whitespace_text(node: Node<'_, '_>) -> bool {
+    node.is_text() && node.text().is_some_and(|text| !text.chars().all(xml_space))
 }
 
 fn empty(node: Node<'_, '_>) -> CompileResult<()> {
@@ -555,7 +555,7 @@ impl<'a, 'xml> Evaluator<'a, 'xml> {
             Item::Node(node) => match node.node_type() {
                 NodeType::Root | NodeType::Element => {
                     for child in node.children() {
-                        self.apply(Item::Node(child), &Variables::new(), depth + 1)?;
+                        self.apply(Item::Node(child), params, depth + 1)?;
                     }
                 }
                 NodeType::Text => self.output.push_str(node.text().unwrap_or("")),
@@ -676,7 +676,19 @@ mod tests {
         assert!(STYLESHEETS.windows(2).all(|pair| pair[0].0 < pair[1].0));
         for (location, text) in STYLESHEETS {
             let document = Document::parse(text).unwrap();
-            compile(document.root_element()).unwrap_or_else(|err| panic!("{location}: {err}"));
+            for part in
+                compile(document.root_element()).unwrap_or_else(|err| panic!("{location}: {err}"))
+            {
+                if let Component::Include(href) = part {
+                    let key = include_location(location, &href).unwrap();
+                    assert!(
+                        STYLESHEETS
+                            .binary_search_by_key(&key.as_str(), |(url, _)| *url)
+                            .is_ok(),
+                        "include de {location}: {href}"
+                    );
+                }
+            }
         }
     }
 }

@@ -58,7 +58,9 @@ pub(super) fn normalize(location: &str) -> Result<String, CadenaOrigenError> {
         }
         key
     } else {
-        location.strip_prefix("//").unwrap_or(location)
+        location
+            .strip_prefix("//")
+            .unwrap_or_else(|| location.trim_start_matches("./"))
     };
     if key.contains(['\\', ':', '?', '#']) || key.chars().any(char::is_control) {
         return Err(error());
