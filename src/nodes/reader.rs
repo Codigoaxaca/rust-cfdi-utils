@@ -110,15 +110,28 @@ fn attach(stack: &mut [(Node, String)], root: &mut Option<Node>, node: Node) {
 
 fn start_to_node(start: &BytesStart<'_>, position: u64) -> Result<Node, XmlError> {
     let name = start.name();
-    let mut node = Node::new(name.as_ref());
+    let name = checked_name(name.as_ref(), position)?;
+    let mut node = Node::new(name);
     for attribute in start.attributes() {
         let attribute = attribute.map_err(|err| XmlError::parse(position, err))?;
         let value = attribute
             .normalized_value(XmlVersion::Implicit1_0)
             .map_err(|err| XmlError::parse(position, err))?;
-        node.set_attribute(attribute.key.as_ref(), value.into_owned());
+        let name = checked_name(attribute.key.as_ref(), position)?;
+        node.set_attribute(name, value.into_owned());
     }
     Ok(node)
+}
+
+fn checked_name(name: &str, position: u64) -> Result<&str, XmlError> {
+    if super::is_valid_xml_name(name) {
+        Ok(name)
+    } else {
+        Err(XmlError::invalid(
+            position,
+            format!("nombre XML inválido: {name:?}"),
+        ))
+    }
 }
 
 #[cfg(test)]
