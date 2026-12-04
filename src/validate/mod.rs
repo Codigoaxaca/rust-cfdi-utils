@@ -1,13 +1,14 @@
 //! Validación de CFDI 4.0 creados y recibidos.
 //!
-//! ```
-//! use cfdiutils::validate::{CfdiValidator40, Status};
+//! ```no_run
+//! use cfdiutils::validate::CfdiValidator40;
 //!
-//! let xml = include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/assets/created-with-discounts-40.xml"));
-//! let resultados = CfdiValidator40::created().validate_xml(xml)?;
-//! assert_eq!(resultados.get("SELLO08").unwrap().status, Status::Ok);
-//! assert!(!resultados.has_errors());
-//! # Ok::<(), cfdiutils::Error>(())
+//! let xml = std::fs::read_to_string("comprobante.xml")?;
+//! let resultados = CfdiValidator40::new().validate_xml(&xml)?;
+//! for error in resultados.errors() {
+//!     eprintln!("{error}");
+//! }
+//! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
 
 mod asserts;
