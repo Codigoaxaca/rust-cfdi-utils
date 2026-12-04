@@ -177,9 +177,7 @@ impl RetencionesCreator20 {
     /// documento tiene certificado, verifica que la llave le corresponda.
     pub fn add_sello(&mut self, key: impl AsRef<PrivateKey>) -> crate::Result<()> {
         let key = key.as_ref();
-        if let Some(certificado) = &self.certificado
-            && !key.belongs_to(certificado)
-        {
+        if let Some(certificado) = self.certificado.as_ref().filter(|c| !key.belongs_to(c)) {
             return Err(CreatorError::KeyMismatch {
                 no_certificado: certificado.no_certificado(),
             }
