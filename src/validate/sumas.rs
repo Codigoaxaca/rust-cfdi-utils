@@ -103,12 +103,6 @@ impl Validator for SumasConceptosComprobanteImpuestos {
                 node.get_attribute("SubTotal"),
                 true,
             ),
-            (
-                "SUMAS02",
-                sums.descuento(),
-                node.get_attribute("Descuento"),
-                sums.found_any_concept_with_discount(),
-            ),
             ("SUMAS03", sums.total(), node.get_attribute("Total"), true),
             (
                 "SUMAS04",
@@ -135,6 +129,17 @@ impl Validator for SumasConceptosComprobanteImpuestos {
                 &format!("Calculado: {expected}. Declarado: {value:?}"),
             );
         }
+        let discount = node.get_attribute("Descuento");
+        let valid_discount = if sums.found_any_concept_with_discount() {
+            discount.and_then(importe) == Some(sums.descuento())
+        } else {
+            discount.is_none()
+        };
+        asserts.check(
+            "SUMAS02",
+            valid_discount,
+            &format!("Calculado: {}. Declarado: {discount:?}", sums.descuento()),
+        );
         asserts.check("SUMAS12", sums.descuento() <= sums.subtotal(), "");
 
         let expected = sums

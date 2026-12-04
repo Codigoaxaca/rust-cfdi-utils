@@ -112,6 +112,38 @@ fn detecta_importe_y_timbre_alterados() {
 }
 
 #[test]
+fn distingue_certificado_ausente_de_descarga_fallida() {
+    use cfdiutils::resolver::{Downloader, ResolverError};
+
+    struct FallaDescarga;
+    impl Downloader for FallaDescarga {
+        fn download(&self, url: &str) -> Result<Vec<u8>, ResolverError> {
+            Err(ResolverError::Download {
+                url: url.to_owned(),
+                message: "Fallo de transporte de prueba".to_owned(),
+            })
+        }
+    }
+
+    let cache = tempfile::tempdir().unwrap();
+    let resolver = XmlResolver::offline(cache.path());
+    let result = CfdiValidator40::new()
+        .with_resolver(resolver)
+        .validate_xml(REAL)
+        .unwrap();
+    assert_status(&result, "TFDSELLO01", Status::None);
+    assert_status(&result, "XSD01", Status::None);
+    let resolver = XmlResolver::offline(cache.path()).with_downloader(FallaDescarga);
+    let result = CfdiValidator40::new()
+        .with_resolver(resolver)
+        .validate_xml(REAL)
+        .unwrap();
+    assert_status(&result, "TFDSELLO01", Status::Warning);
+    assert_status(&result, "SELLO08", Status::Ok);
+    assert!(!result.must_stop());
+}
+
+#[test]
 fn comprueba_la_version_y_el_namespace_del_timbre() {
     let cache = tempfile::tempdir().unwrap();
     let validator = CfdiValidator40::new().with_resolver(offline_cert_resolver(cache.path()));
@@ -338,6 +370,57 @@ fn comprueba_publico_en_general_y_rfc_extranjero() {
 }
 
 #[test]
+fn comprueba_objeto_y_atributos_condicionales_de_impuestos() {
+    let traslado = r#"<cfdi:Traslado Impuesto="002" TipoFactor="Tasa" Base="1.00" TasaOCuota="0.16" Importe="0.16"/>"#;
+    let retencion = r#"<cfdi:Retencion Impuesto="001" TipoFactor="Tasa" Base="1.00" TasaOCuota="0.10" Importe="0.10"/>"#;
+    let taxes = format!(
+        "<cfdi:Impuestos><cfdi:Traslados>{traslado}</cfdi:Traslados>\
+        <cfdi:Retenciones>{retencion}</cfdi:Retenciones></cfdi:Impuestos>"
+    );
+    for (object, impuestos, code) in [
+        ("02", String::new(), "CFDI40171"),
+        ("02", "<cfdi:Impuestos/>".to_owned(), "CONCEPIMPC01"),
+        (
+            "02",
+            taxes.replacen(r#"Base="1.00""#, r#"Base="0""#, 1),
+            "CONCEPIMPC02",
+        ),
+        (
+            "02",
+            taxes.replacen(r#"TipoFactor="Tasa""#, r#"TipoFactor="Exento""#, 1),
+            "CONCEPIMPC03",
+        ),
+        (
+            "02",
+            taxes.replace(r#" TasaOCuota="0.16""#, ""),
+            "CONCEPIMPC04",
+        ),
+        (
+            "02",
+            taxes.replace(
+                retencion,
+                &retencion.replace(r#"Base="1.00""#, r#"Base="0""#),
+            ),
+            "CONCEPIMPC05",
+        ),
+        (
+            "02",
+            taxes.replace(retencion, &retencion.replace("Tasa", "Exento")),
+            "CONCEPIMPC06",
+        ),
+        ("06", taxes.clone(), "CFDI140226"),
+        ("07", taxes.clone(), "CFDI140227"),
+    ] {
+        let xml = format!(
+            r#"<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4">
+            <cfdi:Conceptos><cfdi:Concepto ObjetoImp="{object}">{impuestos}</cfdi:Concepto></cfdi:Conceptos>
+        </cfdi:Comprobante>"#
+        );
+        assert_status(&evaluate(ConceptoImpuestos, &xml), code, Status::Error);
+    }
+}
+
+#[test]
 fn concilia_traslados_exentos_gravados_y_retenciones() {
     let xml = r#"<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" Moneda="MXN" TipoDeComprobante="I" SubTotal="100.00" Total="100.14">
         <cfdi:Conceptos>
@@ -364,6 +447,12 @@ fn concilia_traslados_exentos_gravados_y_retenciones() {
     </cfdi:Comprobante>"#;
     let result = evaluate(SumasConceptosComprobanteImpuestos, xml);
     assert!(!result.has_errors(), "{result}");
+    let extra_discount = xml.replace("SubTotal=", "Descuento=\"0\" SubTotal=");
+    assert_status(
+        &evaluate(SumasConceptosComprobanteImpuestos, &extra_discount),
+        "SUMAS02",
+        Status::Error,
+    );
     let mismatches = xml
         .replace(
             "Base=\"1.00\" TasaOCuota=\"0.160000\"",
