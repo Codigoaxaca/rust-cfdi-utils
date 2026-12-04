@@ -9,6 +9,7 @@
 pub mod cadena_origen;
 pub mod certificado;
 pub mod cfdi;
+pub mod cleaner;
 pub mod consulta_sat;
 pub mod creator;
 pub mod elements;
