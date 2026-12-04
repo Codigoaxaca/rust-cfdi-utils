@@ -184,6 +184,7 @@ static VALES_DE_DESPENSA_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ValesDeDespensa>,
 };
 
 define_element! {
@@ -248,6 +249,7 @@ static CONCEPTOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Conceptos>,
 };
 
 define_element! {
@@ -385,4 +387,5 @@ static CONCEPTO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Concepto>,
 };

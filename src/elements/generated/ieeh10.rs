@@ -182,6 +182,7 @@ static INGRESOS_HIDROCARBUROS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<IngresosHidrocarburos>,
 };
 
 define_element! {
@@ -257,4 +258,5 @@ static DOCUMENTO_RELACIONADO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DocumentoRelacionado>,
 };

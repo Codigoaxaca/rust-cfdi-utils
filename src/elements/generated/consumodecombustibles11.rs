@@ -184,6 +184,7 @@ static CONSUMO_DE_COMBUSTIBLES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ConsumoDeCombustibles>,
 };
 
 define_element! {
@@ -253,6 +254,7 @@ static CONCEPTOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Conceptos>,
 };
 
 define_element! {
@@ -472,6 +474,7 @@ static CONCEPTO_CONSUMO_DE_COMBUSTIBLES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ConceptoConsumoDeCombustibles>,
 };
 
 define_element! {
@@ -536,6 +539,7 @@ static DETERMINADOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Determinados>,
 };
 
 define_element! {
@@ -608,4 +612,5 @@ static DETERMINADO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Determinado>,
 };

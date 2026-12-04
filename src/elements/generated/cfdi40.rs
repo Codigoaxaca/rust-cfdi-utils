@@ -608,6 +608,7 @@ static COMPROBANTE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Comprobante>,
 };
 
 define_element! {
@@ -680,6 +681,7 @@ static INFORMACION_GLOBAL_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<InformacionGlobal>,
 };
 
 define_element! {
@@ -767,6 +769,7 @@ static CFDI_RELACIONADOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<CfdiRelacionados>,
 };
 
 define_element! {
@@ -861,6 +864,7 @@ static EMISOR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Emisor>,
 };
 
 define_element! {
@@ -998,6 +1002,7 @@ static RECEPTOR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Receptor>,
 };
 
 define_element! {
@@ -1062,6 +1067,7 @@ static CONCEPTOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Conceptos>,
 };
 
 define_element! {
@@ -1194,6 +1200,7 @@ static IMPUESTOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Impuestos>,
 };
 
 define_element! {
@@ -1221,6 +1228,7 @@ static COMPLEMENTO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: true,
     text: None,
+    create: crate::elements::new_node::<Complemento>,
 };
 
 define_element! {
@@ -1248,6 +1256,7 @@ static ADDENDA_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: true,
     text: None,
+    create: crate::elements::new_node::<Addenda>,
 };
 
 define_element! {
@@ -1291,6 +1300,7 @@ static CFDI_RELACIONADO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<CfdiRelacionado>,
 };
 
 define_element! {
@@ -1678,6 +1688,7 @@ static CONCEPTO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Concepto>,
 };
 
 define_element! {
@@ -1742,6 +1753,7 @@ static RETENCIONES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Retenciones>,
 };
 
 define_element! {
@@ -1806,6 +1818,7 @@ static TRASLADOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Traslados>,
 };
 
 define_element! {
@@ -1896,6 +1909,7 @@ static CONCEPTO_IMPUESTOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ConceptoImpuestos>,
 };
 
 define_element! {
@@ -1990,6 +2004,7 @@ static A_CUENTA_TERCEROS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ACuentaTerceros>,
 };
 
 define_element! {
@@ -2032,6 +2047,7 @@ static INFORMACION_ADUANERA_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<InformacionAduanera>,
 };
 
 define_element! {
@@ -2076,6 +2092,7 @@ static CUENTA_PREDIAL_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<CuentaPredial>,
 };
 
 define_element! {
@@ -2103,6 +2120,7 @@ static COMPLEMENTO_CONCEPTO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: true,
     text: None,
+    create: crate::elements::new_node::<ComplementoConcepto>,
 };
 
 define_element! {
@@ -2289,6 +2307,7 @@ static PARTE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Parte>,
 };
 
 define_element! {
@@ -2350,6 +2369,7 @@ static RETENCION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Retencion>,
 };
 
 define_element! {
@@ -2457,6 +2477,7 @@ static TRASLADO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Traslado>,
 };
 
 define_element! {
@@ -2521,6 +2542,7 @@ static CONCEPTO_TRASLADOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ConceptoTraslados>,
 };
 
 define_element! {
@@ -2585,6 +2607,7 @@ static CONCEPTO_RETENCIONES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ConceptoRetenciones>,
 };
 
 define_element! {
@@ -2690,6 +2713,7 @@ static CONCEPTO_TRASLADO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ConceptoTraslado>,
 };
 
 define_element! {
@@ -2795,4 +2819,5 @@ static CONCEPTO_RETENCION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ConceptoRetencion>,
 };

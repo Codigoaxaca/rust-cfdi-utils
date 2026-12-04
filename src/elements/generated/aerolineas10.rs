@@ -139,6 +139,7 @@ static AEROLINEAS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Aerolineas>,
 };
 
 define_element! {
@@ -224,6 +225,7 @@ static OTROS_CARGOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<OtrosCargos>,
 };
 
 define_element! {
@@ -283,4 +285,5 @@ static CARGO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Cargo>,
 };

@@ -175,6 +175,7 @@ static RENOVACIONYSUSTITUCIONVEHICULOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Renovacionysustitucionvehiculos>,
 };
 
 define_element! {
@@ -301,6 +302,7 @@ static DECRETO_RENOV_VEHICULAR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DecretoRenovVehicular>,
 };
 
 define_element! {
@@ -423,6 +425,7 @@ static DECRETO_SUSTIT_VEHICULAR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DecretoSustitVehicular>,
 };
 
 define_element! {
@@ -669,6 +672,7 @@ static VEHICULOS_USADOS_ENAJENADO_PERM_AL_FAB_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<VehiculosUsadosEnajenadoPermAlFab>,
 };
 
 define_element! {
@@ -757,6 +761,7 @@ static VEHICULO_NUVO_SEM_ENAJENADO_FAB_AL_PERM_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<VehiculoNuvoSemEnajenadoFabAlPerm>,
 };
 
 define_element! {
@@ -1018,4 +1023,5 @@ static VEHICULO_USADO_ENAJENADO_PERM_AL_FAB_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<VehiculoUsadoEnajenadoPermAlFab>,
 };

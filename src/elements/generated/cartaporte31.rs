@@ -346,6 +346,7 @@ static CARTA_PORTE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<CartaPorte>,
 };
 
 define_element! {
@@ -413,6 +414,7 @@ static REGIMENES_ADUANEROS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<RegimenesAduaneros>,
 };
 
 define_element! {
@@ -477,6 +479,7 @@ static UBICACIONES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Ubicaciones>,
 };
 
 define_element! {
@@ -760,6 +763,7 @@ static MERCANCIAS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Mercancias>,
 };
 
 define_element! {
@@ -824,6 +828,7 @@ static FIGURA_TRANSPORTE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<FiguraTransporte>,
 };
 
 define_element! {
@@ -866,6 +871,7 @@ static REGIMEN_ADUANERO_CCP_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<RegimenAduaneroCCP>,
 };
 
 define_element! {
@@ -1117,6 +1123,7 @@ static UBICACION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Ubicacion>,
 };
 
 define_element! {
@@ -1875,6 +1882,7 @@ static MERCANCIA_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Mercancia>,
 };
 
 define_element! {
@@ -2034,6 +2042,7 @@ static AUTOTRANSPORTE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Autotransporte>,
 };
 
 define_element! {
@@ -2438,6 +2447,7 @@ static TRANSPORTE_MARITIMO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TransporteMaritimo>,
 };
 
 define_element! {
@@ -2658,6 +2668,7 @@ static TRANSPORTE_AEREO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TransporteAereo>,
 };
 
 define_element! {
@@ -2824,6 +2835,7 @@ static TRANSPORTE_FERROVIARIO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TransporteFerroviario>,
 };
 
 define_element! {
@@ -3024,6 +3036,7 @@ static TIPOS_FIGURA_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TiposFigura>,
 };
 
 define_element! {
@@ -3218,6 +3231,7 @@ static DOMICILIO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Domicilio>,
 };
 
 define_element! {
@@ -3311,6 +3325,7 @@ static DOCUMENTACION_ADUANERA_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DocumentacionAduanera>,
 };
 
 define_element! {
@@ -3386,6 +3401,7 @@ static GUIAS_IDENTIFICACION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<GuiasIdentificacion>,
 };
 
 define_element! {
@@ -3473,6 +3489,7 @@ static CANTIDAD_TRANSPORTA_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<CantidadTransporta>,
 };
 
 define_element! {
@@ -3576,6 +3593,7 @@ static DETALLE_MERCANCIA_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DetalleMercancia>,
 };
 
 define_element! {
@@ -3663,6 +3681,7 @@ static IDENTIFICACION_VEHICULAR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<IdentificacionVehicular>,
 };
 
 define_element! {
@@ -3806,6 +3825,7 @@ static SEGUROS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Seguros>,
 };
 
 define_element! {
@@ -3870,6 +3890,7 @@ static REMOLQUES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Remolques>,
 };
 
 define_element! {
@@ -4032,6 +4053,7 @@ static CONTENEDOR_MARITIMO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ContenedorMaritimo>,
 };
 
 define_element! {
@@ -4091,6 +4113,7 @@ static DERECHOS_DE_PASO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DerechosDePaso>,
 };
 
 define_element! {
@@ -4227,6 +4250,7 @@ static CARRO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Carro>,
 };
 
 define_element! {
@@ -4269,6 +4293,7 @@ static PARTES_TRANSPORTE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<PartesTransporte>,
 };
 
 define_element! {
@@ -4327,6 +4352,7 @@ static REMOLQUE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Remolque>,
 };
 
 define_element! {
@@ -4391,6 +4417,7 @@ static REMOLQUES_CCP_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<RemolquesCCP>,
 };
 
 define_element! {
@@ -4465,6 +4492,7 @@ static CONTENEDOR_FERROVIARIO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ContenedorFerroviario>,
 };
 
 define_element! {
@@ -4523,4 +4551,5 @@ static REMOLQUE_CCP_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<RemolqueCCP>,
 };

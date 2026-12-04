@@ -272,6 +272,7 @@ static SERVICIOS_PLATAFORMAS_TECNOLOGICAS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ServiciosPlataformasTecnologicas>,
 };
 
 define_element! {
@@ -339,6 +340,7 @@ static SERVICIOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Servicios>,
 };
 
 define_element! {
@@ -568,6 +570,7 @@ static DETALLES_DEL_SERVICIO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DetallesDelServicio>,
 };
 
 define_element! {
@@ -671,6 +674,7 @@ static IMPUESTOS_TRASLADADOSDEL_SERVICIO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ImpuestosTrasladadosdelServicio>,
 };
 
 define_element! {
@@ -732,6 +736,7 @@ static CONTRIBUCION_GUBERNAMENTAL_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ContribucionGubernamental>,
 };
 
 define_element! {
@@ -811,4 +816,5 @@ static COMISION_DEL_SERVICIO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ComisionDelServicio>,
 };

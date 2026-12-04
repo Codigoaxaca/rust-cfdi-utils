@@ -6,6 +6,62 @@
 //! sus hijos en el lugar correcto, por ejemplo `Comprobante::add_emisor`.
 //!
 //! Todo elemento se puede usar como un [`Node`] gracias a `Deref`/`DerefMut`.
+//!
+//! Los elementos de cada esquema del SAT se generan automáticamente a partir de los XSD
+//! oficiales (`cargo run -p xtask -- elements`), por lo que su documentación incluye la
+//! descripción de cada nodo, la tabla de sus atributos (uso, tipo y restricciones) y sus
+//! hijos con su multiplicidad.
+//!
+//! # Ejemplo
+//!
+//! ```
+//! use cfdiutils::attrs;
+//! use cfdiutils::elements::{cfdi40, pagos20};
+//!
+//! let mut comprobante = cfdi40::Comprobante::new(attrs! {"Serie" => "A", "Folio" => "1"});
+//! comprobante.add_receptor(attrs! {"Rfc" => "XAXX010101000"}); // el orden no importa
+//! comprobante.add_emisor(attrs! {"RegimenFiscal" => "601"});
+//! comprobante
+//!     .add_concepto(attrs! {"ClaveProdServ" => "84111506"})
+//!     .add_traslado(attrs! {"Impuesto" => "002"});
+//! let pagos = comprobante.add_complemento(pagos20::Pagos::default());
+//! pagos.add_pago(attrs! {"MonedaP" => "MXN"}).add_docto_relacionado(attrs! {});
+//!
+//! let names: Vec<&str> = comprobante.children().iter().map(|child| child.name()).collect();
+//! assert_eq!(
+//!     names,
+//!     ["cfdi:Emisor", "cfdi:Receptor", "cfdi:Conceptos", "cfdi:Complemento"]
+//! );
+//! ```
+//!
+//! # Métodos generados
+//!
+//! Para cada hijo `X` de un elemento:
+//!
+//! - Hijo único: `x()` devuelve `Option<&X>`, `x_mut()` lo obtiene o crea y
+//!   `add_x(atributos)` lo obtiene o crea y le agrega atributos.
+//! - Hijo múltiple: `add_x(atributos)` agrega siempre uno nuevo, `multi_x(lista)` agrega
+//!   varios e `iter_x()` itera sobre los existentes.
+//! - Contenedores de cualquier elemento (`cfdi:Complemento`, `cfdi:ComplementoConcepto`,
+//!   `cfdi:Addenda`): `add_x(elemento)` agrega el elemento dentro del contenedor (creándolo
+//!   si no existe) y devuelve una referencia mutable al elemento agregado.
+//! - Hijos con solo contenido de texto: `add_x(texto)`.
+//!
+//! Si el nombre del hijo coincide con un método existente (por ejemplo `name`), el método de
+//! lectura se llama `get_x()`.
+//!
+//! # Metadatos
+//!
+//! Cada elemento implementa [`Element`] con su especificación ([`Element::SPEC`],
+//! [`Element::ATTRIBUTES`], [`Element::CHILDREN`]) y cada módulo expone `SCHEMA`
+//! ([`SchemaSpec`]). [`SCHEMAS`] reúne todos los esquemas y [`find_schema`] los busca por
+//! espacio de nombres.
+//!
+//! # Módulos disponibles
+//!
+//! Los nombres de los módulos son el prefijo del SAT en minúsculas más la versión.
+//!
+#![doc = include_str!("generated/modules.md")]
 
 use crate::nodes::{IntoAttributes, Node};
 
@@ -91,6 +147,12 @@ pub fn new_element_node(
         node.set_children_order(order);
     }
     node
+}
+
+/// Crea un nodo vacío del elemento `E` (usado por [`ElementSpec::create`]).
+#[doc(hidden)]
+pub fn new_node<E: Element>() -> Node {
+    E::default().into_node()
 }
 
 /// Asegura que un nodo (posiblemente importado de un XML) tenga el orden de hijos del elemento.

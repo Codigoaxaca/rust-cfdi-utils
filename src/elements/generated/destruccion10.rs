@@ -190,6 +190,7 @@ static CERTIFICADODEDESTRUCCION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Certificadodedestruccion>,
 };
 
 define_element! {
@@ -351,6 +352,7 @@ static VEHICULO_DESTRUIDO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<VehiculoDestruido>,
 };
 
 define_element! {
@@ -422,4 +424,5 @@ static INFORMACION_ADUANERA_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<InformacionAduanera>,
 };

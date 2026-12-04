@@ -239,6 +239,7 @@ static NOTARIOS_PUBLICOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<NotariosPublicos>,
 };
 
 define_element! {
@@ -303,6 +304,7 @@ static DESC_INMUEBLES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DescInmuebles>,
 };
 
 define_element! {
@@ -404,6 +406,7 @@ static DATOS_OPERACION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DatosOperacion>,
 };
 
 define_element! {
@@ -496,6 +499,7 @@ static DATOS_NOTARIO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DatosNotario>,
 };
 
 define_element! {
@@ -616,6 +620,7 @@ static DATOS_ENAJENANTE_SPEC: ElementSpec = ElementSpec {
     }],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DatosEnajenante>,
 };
 
 define_element! {
@@ -736,6 +741,7 @@ static DATOS_ADQUIRIENTE_SPEC: ElementSpec = ElementSpec {
     }],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DatosAdquiriente>,
 };
 
 define_element! {
@@ -921,6 +927,7 @@ static DESC_INMUEBLE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DescInmueble>,
 };
 
 define_element! {
@@ -1028,6 +1035,7 @@ static DATOS_UN_ENAJENANTE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DatosUnEnajenante>,
 };
 
 define_element! {
@@ -1095,6 +1103,7 @@ static DATOS_ENAJENANTES_COP_SC_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DatosEnajenantesCopSC>,
 };
 
 define_element! {
@@ -1202,6 +1211,7 @@ static DATOS_UN_ADQUIRIENTE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DatosUnAdquiriente>,
 };
 
 define_element! {
@@ -1269,6 +1279,7 @@ static DATOS_ADQUIRIENTES_COP_SC_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DatosAdquirientesCopSC>,
 };
 
 define_element! {
@@ -1391,6 +1402,7 @@ static DATOS_ENAJENANTE_COP_SC_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DatosEnajenanteCopSC>,
 };
 
 define_element! {
@@ -1513,4 +1525,5 @@ static DATOS_ADQUIRIENTE_COP_SC_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DatosAdquirienteCopSC>,
 };

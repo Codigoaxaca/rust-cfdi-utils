@@ -9,7 +9,7 @@
 //! | Prefijo | `servicioparcial` |
 //! | Esquema XSD | <http://www.sat.gob.mx/sitio_internet/cfd/servicioparcialconstruccion/servicioparcialconstruccion.xsd> |
 //! | Uso | Complemento del comprobante (`cfdi:Complemento`) |
-//! | Elemento raíz | [`Parcialesconstruccion`] |
+//! | Elemento raíz | [`ParcialesConstruccion`] |
 
 #![allow(clippy::doc_lazy_continuation)]
 
@@ -34,7 +34,7 @@ pub static SCHEMA: SchemaSpec = SchemaSpec {
     prefix: PREFIX,
     namespace: NAMESPACE,
     xsd_location: XSD_LOCATION,
-    roots: &[&PARCIALESCONSTRUCCION_SPEC],
+    roots: &[&PARCIALES_CONSTRUCCION_SPEC],
 };
 
 define_element! {
@@ -60,7 +60,7 @@ define_element! {
     /// | Nodo | Ocurrencias | Tipo |
     /// |---|---|---|
     /// | `servicioparcial:Inmueble` | requerido | [`Inmueble`] |
-    pub struct Parcialesconstruccion = "servicioparcial:parcialesconstruccion";
+    pub struct ParcialesConstruccion = "servicioparcial:parcialesconstruccion";
     order = [
         "servicioparcial:Inmueble",
     ];
@@ -69,10 +69,10 @@ define_element! {
         ("xsi:schemaLocation", "http://www.sat.gob.mx/servicioparcialconstruccion http://www.sat.gob.mx/sitio_internet/cfd/servicioparcialconstruccion/servicioparcialconstruccion.xsd"),
         ("Version", "1.0"),
     ];
-    spec = PARCIALESCONSTRUCCION_SPEC, attributes = &PARCIALESCONSTRUCCION_ATTRIBUTES, children = &PARCIALESCONSTRUCCION_CHILDREN;
+    spec = PARCIALES_CONSTRUCCION_SPEC, attributes = &PARCIALES_CONSTRUCCION_ATTRIBUTES, children = &PARCIALES_CONSTRUCCION_CHILDREN;
 }
 
-impl Parcialesconstruccion {
+impl ParcialesConstruccion {
     /// Nodo hijo `servicioparcial:Inmueble` (requerido), si existe.
     ///
     /// Nodo requerido para expresar la información del inmueble en el que se proporcionan los servicios parciales de construcción.
@@ -93,7 +93,7 @@ impl Parcialesconstruccion {
     }
 }
 
-static PARCIALESCONSTRUCCION_ATTRIBUTES: [AttributeSpec; 2] = [
+static PARCIALES_CONSTRUCCION_ATTRIBUTES: [AttributeSpec; 2] = [
     AttributeSpec {
         name: "Version",
         required: true,
@@ -122,7 +122,7 @@ static PARCIALESCONSTRUCCION_ATTRIBUTES: [AttributeSpec; 2] = [
     },
 ];
 
-static PARCIALESCONSTRUCCION_CHILDREN: [ChildSpec; 1] = [ChildSpec {
+static PARCIALES_CONSTRUCCION_CHILDREN: [ChildSpec; 1] = [ChildSpec {
     name: "servicioparcial:Inmueble",
     min_occurs: 1,
     max_occurs: Some(1),
@@ -130,16 +130,17 @@ static PARCIALESCONSTRUCCION_CHILDREN: [ChildSpec; 1] = [ChildSpec {
     element: &INMUEBLE_SPEC,
 }];
 
-static PARCIALESCONSTRUCCION_SPEC: ElementSpec = ElementSpec {
+static PARCIALES_CONSTRUCCION_SPEC: ElementSpec = ElementSpec {
     name: "servicioparcial:parcialesconstruccion",
     namespace: NAMESPACE,
-    rust_type: "Parcialesconstruccion",
+    rust_type: "ParcialesConstruccion",
     documentation: "Complemento para incorporar información de servicios parciales de construcción de inmuebles destinados a casa habitación.",
-    attributes: &PARCIALESCONSTRUCCION_ATTRIBUTES,
-    children: &PARCIALESCONSTRUCCION_CHILDREN,
+    attributes: &PARCIALES_CONSTRUCCION_ATTRIBUTES,
+    children: &PARCIALES_CONSTRUCCION_CHILDREN,
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ParcialesConstruccion>,
 };
 
 define_element! {
@@ -147,7 +148,7 @@ define_element! {
     ///
     /// Nodo requerido para expresar la información del inmueble en el que se proporcionan los servicios parciales de construcción.
     ///
-    /// Se usa dentro de: [`Parcialesconstruccion`].
+    /// Se usa dentro de: [`ParcialesConstruccion`].
     ///
     /// # Atributos
     ///
@@ -300,4 +301,5 @@ static INMUEBLE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Inmueble>,
 };

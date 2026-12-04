@@ -186,6 +186,7 @@ static ESTADO_DE_CUENTA_COMBUSTIBLE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<EstadoDeCuentaCombustible>,
 };
 
 define_element! {
@@ -255,6 +256,7 @@ static CONCEPTOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Conceptos>,
 };
 
 define_element! {
@@ -494,6 +496,7 @@ static CONCEPTO_ESTADO_DE_CUENTA_COMBUSTIBLE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ConceptoEstadoDeCuentaCombustible>,
 };
 
 define_element! {
@@ -558,6 +561,7 @@ static TRASLADOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Traslados>,
 };
 
 define_element! {
@@ -632,4 +636,5 @@ static TRASLADO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Traslado>,
 };

@@ -62,7 +62,7 @@ pub fn run(args: &[String]) -> Result<()> {
                 .and_then(|n| n.to_str())
                 .unwrap_or_default()
                 .to_string();
-            if name.ends_with(".rs") && !expected.contains(&&name) {
+            if (name.ends_with(".rs") || name.ends_with(".md")) && !expected.contains(&&name) {
                 stale.push(format!("{name} (sobrante)"));
             }
         }
@@ -79,7 +79,9 @@ pub fn run(args: &[String]) -> Result<()> {
     std::fs::create_dir_all(&output_dir)
         .map_err(|error| format!("no se pudo crear {}: {error}", output_dir.display()))?;
     for entry in read_dir_sorted(&output_dir) {
-        let is_rs = entry.extension().is_some_and(|ext| ext == "rs");
+        let is_rs = entry
+            .extension()
+            .is_some_and(|ext| ext == "rs" || ext == "md");
         let name = entry
             .file_name()
             .and_then(|n| n.to_str())
@@ -137,6 +139,7 @@ fn generate(resources: &Path) -> Result<BTreeMap<String, String>> {
         files.insert(format!("{}.rs", module.config.module), rustfmt(&code)?);
     }
     files.insert("mod.rs".to_string(), rustfmt(&codegen::index(&modules))?);
+    files.insert("modules.md".to_string(), codegen::modules_table(&modules));
     Ok(files)
 }
 

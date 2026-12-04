@@ -199,6 +199,7 @@ static VENTA_VEHICULOS_SPEC: ElementSpec = ElementSpec {
     }],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<VentaVehiculos>,
 };
 
 define_element! {
@@ -270,6 +271,7 @@ static INFORMACION_ADUANERA_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<InformacionAduanera>,
 };
 
 define_element! {
@@ -430,4 +432,5 @@ static PARTE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Parte>,
 };

@@ -106,6 +106,7 @@ static COMPLEMENTO_SPEI_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ComplementoSPEI>,
 };
 
 define_element! {
@@ -287,6 +288,7 @@ static SPEI_TERCERO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<SPEITercero>,
 };
 
 define_element! {
@@ -386,6 +388,7 @@ static ORDENANTE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Ordenante>,
 };
 
 define_element! {
@@ -527,4 +530,5 @@ static BENEFICIARIO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Beneficiario>,
 };

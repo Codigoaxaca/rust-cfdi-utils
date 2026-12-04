@@ -386,6 +386,7 @@ static COMERCIO_EXTERIOR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ComercioExterior>,
 };
 
 define_element! {
@@ -470,6 +471,7 @@ static EMISOR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Emisor>,
 };
 
 define_element! {
@@ -529,6 +531,7 @@ static PROPIETARIO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Propietario>,
 };
 
 define_element! {
@@ -610,6 +613,7 @@ static RECEPTOR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Receptor>,
 };
 
 define_element! {
@@ -713,6 +717,7 @@ static DESTINATARIO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Destinatario>,
 };
 
 define_element! {
@@ -777,6 +782,7 @@ static MERCANCIAS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Mercancias>,
 };
 
 define_element! {
@@ -959,6 +965,7 @@ static DOMICILIO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Domicilio>,
 };
 
 define_element! {
@@ -1153,6 +1160,7 @@ static RECEPTOR_DOMICILIO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ReceptorDomicilio>,
 };
 
 define_element! {
@@ -1319,6 +1327,7 @@ static MERCANCIA_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Mercancia>,
 };
 
 define_element! {
@@ -1413,4 +1422,5 @@ static DESCRIPCIONES_ESPECIFICAS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DescripcionesEspecificas>,
 };

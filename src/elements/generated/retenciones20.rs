@@ -419,6 +419,7 @@ static RETENCIONES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Retenciones>,
 };
 
 define_element! {
@@ -480,6 +481,7 @@ static CFDI_RETEN_RELACIONADOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<CfdiRetenRelacionados>,
 };
 
 define_element! {
@@ -558,6 +560,7 @@ static EMISOR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Emisor>,
 };
 
 define_element! {
@@ -673,6 +676,7 @@ static RECEPTOR_SPEC: ElementSpec = ElementSpec {
     }],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Receptor>,
 };
 
 define_element! {
@@ -745,6 +749,7 @@ static PERIODO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Periodo>,
 };
 
 define_element! {
@@ -919,6 +924,7 @@ static TOTALES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Totales>,
 };
 
 define_element! {
@@ -946,6 +952,7 @@ static COMPLEMENTO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: true,
     text: None,
+    create: crate::elements::new_node::<Complemento>,
 };
 
 define_element! {
@@ -973,6 +980,7 @@ static ADDENDA_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: true,
     text: None,
+    create: crate::elements::new_node::<Addenda>,
 };
 
 define_element! {
@@ -1070,6 +1078,7 @@ static NACIONAL_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Nacional>,
 };
 
 define_element! {
@@ -1130,6 +1139,7 @@ static EXTRANJERO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Extranjero>,
 };
 
 define_element! {
@@ -1222,4 +1232,5 @@ static IMP_RETENIDOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ImpRetenidos>,
 };

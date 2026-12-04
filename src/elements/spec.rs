@@ -18,6 +18,8 @@
 //! assert!(emisor.element.attribute("Rfc").unwrap().required);
 //! ```
 
+use crate::nodes::Node;
+
 /// Tipo de un valor simple (atributo o contenido de texto) y sus restricciones (facetas).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[non_exhaustive]
@@ -153,6 +155,10 @@ pub struct ElementSpec {
     pub any_children: bool,
     /// Tipo del contenido de texto, si el elemento lo tiene.
     pub text: Option<ValueSpec>,
+    /// Crea un nodo vacío del elemento con sus atributos fijos y su orden de hijos.
+    ///
+    /// Permite crear nodos tipados de forma dinámica a partir de la especificación.
+    pub create: fn() -> Node,
 }
 
 impl ElementSpec {

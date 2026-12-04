@@ -157,6 +157,7 @@ static PAGOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Pagos>,
 };
 
 define_element! {
@@ -374,6 +375,7 @@ static TOTALES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Totales>,
 };
 
 define_element! {
@@ -710,6 +712,7 @@ static PAGO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Pago>,
 };
 
 define_element! {
@@ -936,6 +939,7 @@ static DOCTO_RELACIONADO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DoctoRelacionado>,
 };
 
 define_element! {
@@ -1026,6 +1030,7 @@ static IMPUESTOS_P_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ImpuestosP>,
 };
 
 define_element! {
@@ -1116,6 +1121,7 @@ static IMPUESTOS_DR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ImpuestosDR>,
 };
 
 define_element! {
@@ -1180,6 +1186,7 @@ static RETENCIONES_P_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<RetencionesP>,
 };
 
 define_element! {
@@ -1244,6 +1251,7 @@ static TRASLADOS_P_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TrasladosP>,
 };
 
 define_element! {
@@ -1308,6 +1316,7 @@ static RETENCIONES_DR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<RetencionesDR>,
 };
 
 define_element! {
@@ -1372,6 +1381,7 @@ static TRASLADOS_DR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TrasladosDR>,
 };
 
 define_element! {
@@ -1433,6 +1443,7 @@ static RETENCION_P_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<RetencionP>,
 };
 
 define_element! {
@@ -1540,6 +1551,7 @@ static TRASLADO_P_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TrasladoP>,
 };
 
 define_element! {
@@ -1645,6 +1657,7 @@ static RETENCION_DR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<RetencionDR>,
 };
 
 define_element! {
@@ -1750,4 +1763,5 @@ static TRASLADO_DR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TrasladoDR>,
 };

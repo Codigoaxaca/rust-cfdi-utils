@@ -166,4 +166,5 @@ static PAGO_EN_ESPECIE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<PagoEnEspecie>,
 };

@@ -162,6 +162,7 @@ static GASTOS_HIDROCARBUROS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<GastosHidrocarburos>,
 };
 
 define_element! {
@@ -350,6 +351,7 @@ static EROGACION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Erogacion>,
 };
 
 define_element! {
@@ -617,6 +619,7 @@ static DOCUMENTO_RELACIONADO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DocumentoRelacionado>,
 };
 
 define_element! {
@@ -701,6 +704,7 @@ static ACTIVIDADES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Actividades>,
 };
 
 define_element! {
@@ -787,6 +791,7 @@ static CENTRO_COSTOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<CentroCostos>,
 };
 
 define_element! {
@@ -871,6 +876,7 @@ static SUB_ACTIVIDADES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<SubActividades>,
 };
 
 define_element! {
@@ -957,6 +963,7 @@ static YACIMIENTOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Yacimientos>,
 };
 
 define_element! {
@@ -999,6 +1006,7 @@ static TAREAS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Tareas>,
 };
 
 define_element! {
@@ -1043,4 +1051,5 @@ static POZOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Pozos>,
 };

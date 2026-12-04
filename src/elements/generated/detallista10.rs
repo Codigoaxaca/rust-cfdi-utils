@@ -659,6 +659,7 @@ static DETALLISTA_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Detallista>,
 };
 
 define_element! {
@@ -721,6 +722,7 @@ static REQUEST_FOR_PAYMENT_IDENTIFICATION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<RequestForPaymentIdentification>,
 };
 
 define_element! {
@@ -808,6 +810,7 @@ static SPECIAL_INSTRUCTION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<SpecialInstruction>,
 };
 
 define_element! {
@@ -907,6 +910,7 @@ static ORDER_IDENTIFICATION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<OrderIdentification>,
 };
 
 define_element! {
@@ -976,6 +980,7 @@ static ADDITIONAL_INFORMATION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<AdditionalInformation>,
 };
 
 define_element! {
@@ -1080,6 +1085,7 @@ static DELIVERY_NOTE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DeliveryNote>,
 };
 
 define_element! {
@@ -1175,6 +1181,7 @@ static BUYER_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Buyer>,
 };
 
 define_element! {
@@ -1270,6 +1277,7 @@ static SELLER_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Seller>,
 };
 
 define_element! {
@@ -1362,6 +1370,7 @@ static SHIP_TO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ShipTo>,
 };
 
 define_element! {
@@ -1488,6 +1497,7 @@ static INVOICE_CREATOR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<InvoiceCreator>,
 };
 
 define_element! {
@@ -1550,6 +1560,7 @@ static CUSTOMS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Customs>,
 };
 
 define_element! {
@@ -1668,6 +1679,7 @@ static CURRENCY_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Currency>,
 };
 
 define_element! {
@@ -1799,6 +1811,7 @@ static PAYMENT_TERMS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<PaymentTerms>,
 };
 
 define_element! {
@@ -1821,6 +1834,7 @@ static SHIPMENT_DETAIL_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ShipmentDetail>,
 };
 
 define_element! {
@@ -1971,6 +1985,7 @@ static ALLOWANCE_CHARGE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<AllowanceCharge>,
 };
 
 define_element! {
@@ -2520,6 +2535,7 @@ static LINE_ITEM_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<LineItem>,
 };
 
 define_element! {
@@ -2582,6 +2598,7 @@ static TOTAL_AMOUNT_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TotalAmount>,
 };
 
 define_element! {
@@ -2700,6 +2717,7 @@ static TOTAL_ALLOWANCE_CHARGE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TotalAllowanceCharge>,
 };
 
 define_element! {
@@ -2739,6 +2757,7 @@ static ENTITY_TYPE_SPEC: ElementSpec = ElementSpec {
         ],
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<EntityType>,
 };
 
 define_element! {
@@ -2770,6 +2789,7 @@ static TEXT_SPEC: ElementSpec = ElementSpec {
         max_length: Some(255),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<Text>,
 };
 
 define_element! {
@@ -2818,6 +2838,7 @@ static REFERENCE_IDENTIFICATION_SPEC: ElementSpec = ElementSpec {
         base: "xs:string",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<ReferenceIdentification>,
 };
 
 define_element! {
@@ -2847,6 +2868,7 @@ static REFERENCE_DATE_SPEC: ElementSpec = ElementSpec {
         base: "xs:date",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<ReferenceDate>,
 };
 
 define_element! {
@@ -2895,6 +2917,7 @@ static DETALLISTA_REFERENCE_IDENTIFICATION_SPEC: ElementSpec = ElementSpec {
         base: "xs:string",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<DetallistaReferenceIdentification>,
 };
 
 define_element! {
@@ -2926,6 +2949,7 @@ static DELIVERY_NOTE_REFERENCE_IDENTIFICATION_SPEC: ElementSpec = ElementSpec {
         max_length: Some(35),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<DeliveryNoteReferenceIdentification>,
 };
 
 define_element! {
@@ -2956,6 +2980,7 @@ static GLN_SPEC: ElementSpec = ElementSpec {
         length: Some(13),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<Gln>,
 };
 
 define_element! {
@@ -3019,6 +3044,7 @@ static CONTACT_INFORMATION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ContactInformation>,
 };
 
 define_element! {
@@ -3069,6 +3095,7 @@ static ALTERNATE_PARTY_IDENTIFICATION_SPEC: ElementSpec = ElementSpec {
         base: "xs:string",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<AlternatePartyIdentification>,
 };
 
 define_element! {
@@ -3239,6 +3266,7 @@ static NAME_AND_ADDRESS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<NameAndAddress>,
 };
 
 define_element! {
@@ -3290,6 +3318,7 @@ static INVOICE_CREATOR_ALTERNATE_PARTY_IDENTIFICATION_SPEC: ElementSpec = Elemen
         base: "xs:string",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<InvoiceCreatorAlternatePartyIdentification>,
 };
 
 define_element! {
@@ -3442,6 +3471,7 @@ static INVOICE_CREATOR_NAME_AND_ADDRESS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<InvoiceCreatorNameAndAddress>,
 };
 
 define_element! {
@@ -3474,6 +3504,7 @@ static CURRENCY_FUNCTION_SPEC: ElementSpec = ElementSpec {
         max_length: Some(16),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<CurrencyFunction>,
 };
 
 define_element! {
@@ -3503,6 +3534,7 @@ static RATE_OF_CHANGE_SPEC: ElementSpec = ElementSpec {
         base: "xs:decimal",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<RateOfChange>,
 };
 
 define_element! {
@@ -3587,6 +3619,7 @@ static NET_PAYMENT_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<NetPayment>,
 };
 
 define_element! {
@@ -3670,6 +3703,7 @@ static DISCOUNT_PAYMENT_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DiscountPayment>,
 };
 
 define_element! {
@@ -3706,6 +3740,7 @@ static SPECIAL_SERVICES_TYPE_SPEC: ElementSpec = ElementSpec {
         max_length: Some(3),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<SpecialServicesType>,
 };
 
 define_element! {
@@ -3766,6 +3801,7 @@ static MONETARY_AMOUNT_OR_PERCENTAGE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<MonetaryAmountOrPercentage>,
 };
 
 define_element! {
@@ -3828,6 +3864,7 @@ static TRADE_ITEM_IDENTIFICATION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TradeItemIdentification>,
 };
 
 define_element! {
@@ -3883,6 +3920,7 @@ static ALTERNATE_TRADE_ITEM_IDENTIFICATION_SPEC: ElementSpec = ElementSpec {
         base: "xs:string",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<AlternateTradeItemIdentification>,
 };
 
 define_element! {
@@ -3965,6 +4003,7 @@ static TRADE_ITEM_DESCRIPTION_INFORMATION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TradeItemDescriptionInformation>,
 };
 
 define_element! {
@@ -4012,6 +4051,7 @@ static INVOICED_QUANTITY_SPEC: ElementSpec = ElementSpec {
         base: "xs:decimal",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<InvoicedQuantity>,
 };
 
 define_element! {
@@ -4062,6 +4102,7 @@ static ADITIONAL_QUANTITY_SPEC: ElementSpec = ElementSpec {
         base: "xs:decimal",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<AditionalQuantity>,
 };
 
 define_element! {
@@ -4124,6 +4165,7 @@ static GROSS_PRICE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<GrossPrice>,
 };
 
 define_element! {
@@ -4186,6 +4228,7 @@ static NET_PRICE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<NetPrice>,
 };
 
 define_element! {
@@ -4249,6 +4292,7 @@ static LINE_ITEM_ADDITIONAL_INFORMATION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<LineItemAdditionalInformation>,
 };
 
 define_element! {
@@ -4407,6 +4451,7 @@ static LINE_ITEM_CUSTOMS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<LineItemCustoms>,
 };
 
 define_element! {
@@ -4470,6 +4515,7 @@ static LOGISTIC_UNITS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<LogisticUnits>,
 };
 
 define_element! {
@@ -4590,6 +4636,7 @@ static PALLET_INFORMATION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<PalletInformation>,
 };
 
 define_element! {
@@ -4654,6 +4701,7 @@ static EXTENDED_ATTRIBUTES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ExtendedAttributes>,
 };
 
 define_element! {
@@ -4808,6 +4856,7 @@ static LINE_ITEM_ALLOWANCE_CHARGE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<LineItemAllowanceCharge>,
 };
 
 define_element! {
@@ -4966,6 +5015,7 @@ static TRADE_ITEM_TAX_INFORMATION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TradeItemTaxInformation>,
 };
 
 define_element! {
@@ -5056,6 +5106,7 @@ static TOTAL_LINE_AMOUNT_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TotalLineAmount>,
 };
 
 define_element! {
@@ -5085,6 +5136,7 @@ static AMOUNT_SPEC: ElementSpec = ElementSpec {
         base: "xs:decimal",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<Amount>,
 };
 
 define_element! {
@@ -5121,6 +5173,7 @@ static TOTAL_ALLOWANCE_CHARGE_SPECIAL_SERVICES_TYPE_SPEC: ElementSpec = ElementS
         max_length: Some(3),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<TotalAllowanceChargeSpecialServicesType>,
 };
 
 define_element! {
@@ -5183,6 +5236,7 @@ static PERSON_OR_DEPARTMENT_NAME_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<PersonOrDepartmentName>,
 };
 
 define_element! {
@@ -5214,6 +5268,7 @@ static NAME_SPEC: ElementSpec = ElementSpec {
         max_length: Some(35),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<Name>,
 };
 
 define_element! {
@@ -5245,6 +5300,7 @@ static STREET_ADDRESS_ONE_SPEC: ElementSpec = ElementSpec {
         max_length: Some(35),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<StreetAddressOne>,
 };
 
 define_element! {
@@ -5276,6 +5332,7 @@ static CITY_SPEC: ElementSpec = ElementSpec {
         max_length: Some(35),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<City>,
 };
 
 define_element! {
@@ -5307,6 +5364,7 @@ static POSTAL_CODE_SPEC: ElementSpec = ElementSpec {
         max_length: Some(9),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<PostalCode>,
 };
 
 define_element! {
@@ -5367,6 +5425,7 @@ static PAYMENT_TIME_PERIOD_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<PaymentTimePeriod>,
 };
 
 define_element! {
@@ -5398,6 +5457,7 @@ static PERCENTAGE_SPEC: ElementSpec = ElementSpec {
         max_length: Some(5),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<Percentage>,
 };
 
 define_element! {
@@ -5480,6 +5540,7 @@ static RATE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Rate>,
 };
 
 define_element! {
@@ -5511,6 +5572,7 @@ static GTIN_SPEC: ElementSpec = ElementSpec {
         max_length: Some(14),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<Gtin>,
 };
 
 define_element! {
@@ -5542,6 +5604,7 @@ static LONG_TEXT_SPEC: ElementSpec = ElementSpec {
         max_length: Some(35),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<LongText>,
 };
 
 define_element! {
@@ -5591,6 +5654,7 @@ static LINE_ITEM_REFERENCE_IDENTIFICATION_SPEC: ElementSpec = ElementSpec {
         base: "xs:string",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<LineItemReferenceIdentification>,
 };
 
 define_element! {
@@ -5640,6 +5704,7 @@ static CUSTOMS_ALTERNATE_PARTY_IDENTIFICATION_SPEC: ElementSpec = ElementSpec {
         base: "xs:string",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<CustomsAlternatePartyIdentification>,
 };
 
 define_element! {
@@ -5702,6 +5767,7 @@ static CUSTOMS_NAME_AND_ADDRESS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<CustomsNameAndAddress>,
 };
 
 define_element! {
@@ -5752,6 +5818,7 @@ static SERIAL_SHIPPING_CONTAINER_CODE_SPEC: ElementSpec = ElementSpec {
         base: "xs:string",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<SerialShippingContainerCode>,
 };
 
 define_element! {
@@ -5783,6 +5850,7 @@ static PALLET_QUANTITY_SPEC: ElementSpec = ElementSpec {
         max_length: Some(15),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<PalletQuantity>,
 };
 
 define_element! {
@@ -5839,6 +5907,7 @@ static DESCRIPTION_SPEC: ElementSpec = ElementSpec {
         base: "xs:string",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<Description>,
 };
 
 define_element! {
@@ -5901,6 +5970,7 @@ static TRANSPORT_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Transport>,
 };
 
 define_element! {
@@ -5948,6 +6018,7 @@ static LOT_NUMBER_SPEC: ElementSpec = ElementSpec {
         base: "xs:string",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<LotNumber>,
 };
 
 define_element! {
@@ -6040,6 +6111,7 @@ static LINE_ITEM_MONETARY_AMOUNT_OR_PERCENTAGE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<LineItemMonetaryAmountOrPercentage>,
 };
 
 define_element! {
@@ -6073,6 +6145,7 @@ static TAX_TYPE_DESCRIPTION_SPEC: ElementSpec = ElementSpec {
         length: Some(3),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<TaxTypeDescription>,
 };
 
 define_element! {
@@ -6104,6 +6177,7 @@ static REFERENCE_NUMBER_SPEC: ElementSpec = ElementSpec {
         max_length: Some(20),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<ReferenceNumber>,
 };
 
 define_element! {
@@ -6198,6 +6272,7 @@ static TRADE_ITEM_TAX_AMOUNT_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TradeItemTaxAmount>,
 };
 
 define_element! {
@@ -6230,6 +6305,7 @@ static TAX_CATEGORY_SPEC: ElementSpec = ElementSpec {
         max_length: Some(11),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<TaxCategory>,
 };
 
 define_element! {
@@ -6292,6 +6368,7 @@ static GROSS_AMOUNT_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<GrossAmount>,
 };
 
 define_element! {
@@ -6354,6 +6431,7 @@ static NET_AMOUNT_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<NetAmount>,
 };
 
 define_element! {
@@ -6385,6 +6463,7 @@ static PERSON_OR_DEPARTMENT_NAME_TEXT_SPEC: ElementSpec = ElementSpec {
         max_length: Some(35),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<PersonOrDepartmentNameText>,
 };
 
 define_element! {
@@ -6468,6 +6547,7 @@ static TIME_PERIOD_DUE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TimePeriodDue>,
 };
 
 define_element! {
@@ -6497,6 +6577,7 @@ static RATE_PERCENTAGE_SPEC: ElementSpec = ElementSpec {
         base: "xs:decimal",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<RatePercentage>,
 };
 
 define_element! {
@@ -6529,6 +6610,7 @@ static METHOD_OF_PAYMENT_SPEC: ElementSpec = ElementSpec {
         max_length: Some(17),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<MethodOfPayment>,
 };
 
 define_element! {
@@ -6560,6 +6642,7 @@ static PERCENTAGE_PER_UNIT_SPEC: ElementSpec = ElementSpec {
         max_length: Some(5),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<PercentagePerUnit>,
 };
 
 define_element! {
@@ -6622,6 +6705,7 @@ static RATE_PER_UNIT_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<RatePerUnit>,
 };
 
 define_element! {
@@ -6651,6 +6735,7 @@ static TAX_PERCENTAGE_SPEC: ElementSpec = ElementSpec {
         base: "xs:decimal",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<TaxPercentage>,
 };
 
 define_element! {
@@ -6680,6 +6765,7 @@ static TAX_AMOUNT_SPEC: ElementSpec = ElementSpec {
         base: "xs:decimal",
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<TaxAmount>,
 };
 
 define_element! {
@@ -6711,6 +6797,7 @@ static VALUE_SPEC: ElementSpec = ElementSpec {
         max_length: Some(5),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<Value>,
 };
 
 define_element! {
@@ -6742,4 +6829,5 @@ static AMOUNT_PER_UNIT_SPEC: ElementSpec = ElementSpec {
         max_length: Some(5),
         ..ValueSpec::DEFAULT
     }),
+    create: crate::elements::new_node::<AmountPerUnit>,
 };

@@ -282,6 +282,7 @@ static VEHICULO_USADO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<VehiculoUsado>,
 };
 
 define_element! {
@@ -353,4 +354,5 @@ static INFORMACION_ADUANERA_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<InformacionAduanera>,
 };

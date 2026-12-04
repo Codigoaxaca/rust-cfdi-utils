@@ -153,6 +153,7 @@ static DIVIDENDOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Dividendos>,
 };
 
 define_element! {
@@ -300,6 +301,7 @@ static DIVID_O_UTIL_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DividOUtil>,
 };
 
 define_element! {
@@ -342,4 +344,5 @@ static REMANENTE_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Remanente>,
 };

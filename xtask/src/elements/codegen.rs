@@ -414,8 +414,8 @@ fn element(module: &Module, info: &TypeInfo, out: &mut String) -> Result<()> {
     });
     let _ = writeln!(
         out,
-        "static {spec}: ElementSpec = ElementSpec {{ name: {:?}, namespace: NAMESPACE, rust_type: {:?}, documentation: {:?}, attributes: {attributes_ref}, children: {children_ref}, choices: {choices}, any_children: {}, text: {text} }};\n",
-        qname, info.name, def.doc, def.any,
+        "static {spec}: ElementSpec = ElementSpec {{ name: {:?}, namespace: NAMESPACE, rust_type: {:?}, documentation: {:?}, attributes: {attributes_ref}, children: {children_ref}, choices: {choices}, any_children: {}, text: {text}, create: crate::elements::new_node::<{}> }};\n",
+        qname, info.name, def.doc, def.any, info.name,
     );
     Ok(())
 }
@@ -790,6 +790,43 @@ pub fn index(modules: &[Module]) -> String {
     }
     out.push_str("];\n");
     out
+}
+
+/// Genera `generated/modules.md`: tabla de módulos incluida en la documentación de `elements`.
+pub fn modules_table(modules: &[Module]) -> String {
+    let mut out = String::new();
+    out.push_str("| Módulo | Esquema | Prefijo | Espacio de nombres | Raíz | Uso |\n");
+    out.push_str("|---|---|---|---|---|---|\n");
+    for module in modules {
+        let roots: Vec<String> = module
+            .types
+            .iter()
+            .filter(|t| t.is_root)
+            .map(|t| format!("[`{0}`]({1}::{0})", t.name, module.config.module))
+            .collect();
+        let _ = writeln!(
+            out,
+            "| [`{0}`]({0}) | {1} | `{2}` | `{3}` | {4} | {5} |",
+            module.config.module,
+            module.config.title,
+            module.prefix,
+            module.namespace,
+            roots.join(", "),
+            kind_short(module.config.kind),
+        );
+    }
+    out
+}
+
+fn kind_short(kind: Kind) -> &'static str {
+    match kind {
+        Kind::Comprobante => "Comprobante",
+        Kind::Timbre => "Timbre (PAC)",
+        Kind::Complemento => "Complemento",
+        Kind::ComplementoConcepto => "Complemento de concepto",
+        Kind::Retenciones => "Retenciones",
+        Kind::ComplementoRetenciones => "Complemento de retenciones",
+    }
 }
 
 /// Verifica que un elemento no tenga construcciones que el generador no sepa representar.

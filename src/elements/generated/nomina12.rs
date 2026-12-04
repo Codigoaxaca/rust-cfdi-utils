@@ -393,6 +393,7 @@ static NOMINA_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Nomina>,
 };
 
 define_element! {
@@ -514,6 +515,7 @@ static EMISOR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Emisor>,
 };
 
 define_element! {
@@ -863,6 +865,7 @@ static RECEPTOR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Receptor>,
 };
 
 define_element! {
@@ -1084,6 +1087,7 @@ static PERCEPCIONES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Percepciones>,
 };
 
 define_element! {
@@ -1190,6 +1194,7 @@ static DEDUCCIONES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Deducciones>,
 };
 
 define_element! {
@@ -1254,6 +1259,7 @@ static OTROS_PAGOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<OtrosPagos>,
 };
 
 define_element! {
@@ -1318,6 +1324,7 @@ static INCAPACIDADES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Incapacidades>,
 };
 
 define_element! {
@@ -1379,6 +1386,7 @@ static ENTIDAD_SNCF_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<EntidadSNCF>,
 };
 
 define_element! {
@@ -1444,6 +1452,7 @@ static SUB_CONTRATACION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<SubContratacion>,
 };
 
 define_element! {
@@ -1629,6 +1638,7 @@ static PERCEPCION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Percepcion>,
 };
 
 define_element! {
@@ -1744,6 +1754,7 @@ static JUBILACION_PENSION_RETIRO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<JubilacionPensionRetiro>,
 };
 
 define_element! {
@@ -1857,6 +1868,7 @@ static SEPARACION_INDEMNIZACION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<SeparacionIndemnizacion>,
 };
 
 define_element! {
@@ -1948,6 +1960,7 @@ static DEDUCCION_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Deduccion>,
 };
 
 define_element! {
@@ -2115,6 +2128,7 @@ static OTRO_PAGO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<OtroPago>,
 };
 
 define_element! {
@@ -2190,6 +2204,7 @@ static INCAPACIDAD_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Incapacidad>,
 };
 
 define_element! {
@@ -2250,6 +2265,7 @@ static ACCIONES_O_TITULOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<AccionesOTitulos>,
 };
 
 define_element! {
@@ -2339,6 +2355,7 @@ static HORAS_EXTRA_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<HorasExtra>,
 };
 
 define_element! {
@@ -2384,6 +2401,7 @@ static SUBSIDIO_AL_EMPLEO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<SubsidioAlEmpleo>,
 };
 
 define_element! {
@@ -2462,4 +2480,5 @@ static COMPENSACION_SALDOS_A_FAVOR_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<CompensacionSaldosAFavor>,
 };

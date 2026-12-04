@@ -127,6 +127,7 @@ static LEYENDAS_FISCALES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<LeyendasFiscales>,
 };
 
 define_element! {
@@ -199,4 +200,5 @@ static LEYENDA_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Leyenda>,
 };

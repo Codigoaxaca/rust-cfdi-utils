@@ -169,6 +169,7 @@ static PAGOSAEXTRANJEROS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Pagosaextranjeros>,
 };
 
 define_element! {
@@ -242,6 +243,7 @@ static NO_BENEFICIARIO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<NoBeneficiario>,
 };
 
 define_element! {
@@ -351,4 +353,5 @@ static BENEFICIARIO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Beneficiario>,
 };

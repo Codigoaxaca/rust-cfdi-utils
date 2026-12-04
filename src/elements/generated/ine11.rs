@@ -9,7 +9,7 @@
 //! | Prefijo | `ine` |
 //! | Esquema XSD | <http://www.sat.gob.mx/sitio_internet/cfd/ine/ine11.xsd> |
 //! | Uso | Complemento del comprobante (`cfdi:Complemento`) |
-//! | Elemento raíz | [`INE`] |
+//! | Elemento raíz | [`Ine`] |
 
 #![allow(clippy::doc_lazy_continuation)]
 
@@ -62,7 +62,7 @@ define_element! {
     /// | Nodo | Ocurrencias | Tipo |
     /// |---|---|---|
     /// | `ine:Entidad` | de 0 a 76 | [`Entidad`] |
-    pub struct INE = "ine:INE";
+    pub struct Ine = "ine:INE";
     order = [
         "ine:Entidad",
     ];
@@ -74,7 +74,7 @@ define_element! {
     spec = INE_SPEC, attributes = &INE_ATTRIBUTES, children = &INE_CHILDREN;
 }
 
-impl INE {
+impl Ine {
     /// Agrega un nuevo nodo hijo `ine:Entidad` (de 0 a 76) con los atributos indicados y lo devuelve.
     ///
     /// Nodo condicional para expresar los datos correspondientes a las entidades federativas o circunscripciones en las que se va a aplicar el gasto.
@@ -170,13 +170,14 @@ static INE_CHILDREN: [ChildSpec; 1] = [ChildSpec {
 static INE_SPEC: ElementSpec = ElementSpec {
     name: "ine:INE",
     namespace: NAMESPACE,
-    rust_type: "INE",
+    rust_type: "Ine",
     documentation: "Complemento al Comprobante Fiscal Digital por Internet (CFDI) para incluir los datos que identifiquen el tipo de proceso al que van dirigidos los gastos que realizan los partidos o las Asociaciones Civiles.",
     attributes: &INE_ATTRIBUTES,
     children: &INE_CHILDREN,
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Ine>,
 };
 
 define_element! {
@@ -184,7 +185,7 @@ define_element! {
     ///
     /// Nodo condicional para expresar los datos correspondientes a las entidades federativas o circunscripciones en las que se va a aplicar el gasto.
     ///
-    /// Se usa dentro de: [`INE`].
+    /// Se usa dentro de: [`Ine`].
     ///
     /// # Atributos
     ///
@@ -283,6 +284,7 @@ static ENTIDAD_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Entidad>,
 };
 
 define_element! {
@@ -325,4 +327,5 @@ static CONTABILIDAD_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Contabilidad>,
 };

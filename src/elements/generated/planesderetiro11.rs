@@ -278,6 +278,7 @@ static PLANESDERETIRO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Planesderetiro>,
 };
 
 define_element! {
@@ -356,4 +357,5 @@ static APORTACIONES_O_DEPOSITOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<AportacionesODepositos>,
 };

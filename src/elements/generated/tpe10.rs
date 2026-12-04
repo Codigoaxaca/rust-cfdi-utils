@@ -150,6 +150,7 @@ static TURISTA_PASAJERO_EXTRANJERO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TuristaPasajeroExtranjero>,
 };
 
 define_element! {
@@ -260,4 +261,5 @@ static DATOS_TRANSITO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DatosTransito>,
 };

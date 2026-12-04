@@ -187,6 +187,7 @@ static FIDEICOMISONOEMPRESARIAL_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Fideicomisonoempresarial>,
 };
 
 define_element! {
@@ -302,6 +303,7 @@ static INGRESOS_O_ENTRADAS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<IngresosOEntradas>,
 };
 
 define_element! {
@@ -416,6 +418,7 @@ static DEDUCC_O_SALIDAS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<DeduccOSalidas>,
 };
 
 define_element! {
@@ -475,6 +478,7 @@ static RET_EFECT_FIDEICOMISO_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<RetEfectFideicomiso>,
 };
 
 define_element! {
@@ -518,6 +522,7 @@ static INTEGRAC_INGRESOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<IntegracIngresos>,
 };
 
 define_element! {
@@ -561,4 +566,5 @@ static INTEGRAC_EGRESOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<IntegracEgresos>,
 };

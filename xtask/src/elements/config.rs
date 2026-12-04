@@ -84,11 +84,13 @@ modules! {
     "cce20", "Comercio Exterior 2.0", "www.sat.gob.mx/sitio_internet/cfd/ComercioExterior20/ComercioExterior20.xsd", Complemento;
     "implocal10", "Impuestos Locales 1.0", "www.sat.gob.mx/sitio_internet/cfd/implocal/implocal.xsd", Complemento;
     "leyendasfisc10", "Leyendas Fiscales 1.0", "www.sat.gob.mx/sitio_internet/cfd/leyendasFiscales/leyendasFisc.xsd", Complemento;
-    "ine11", "INE 1.1", "www.sat.gob.mx/sitio_internet/cfd/ine/ine11.xsd", Complemento;
+    "ine11", "INE 1.1", "www.sat.gob.mx/sitio_internet/cfd/ine/ine11.xsd", Complemento,
+        names = [("INE", "Ine")];
     "iedu10", "Instituciones Educativas Privadas 1.0", "www.sat.gob.mx/sitio_internet/cfd/iedu/iedu.xsd", ComplementoConcepto;
     "donat11", "Donatarias 1.1", "www.sat.gob.mx/sitio_internet/cfd/donat/donat11.xsd", Complemento;
     "notariospublicos10", "Notarios Públicos 1.0", "www.sat.gob.mx/sitio_internet/cfd/notariospublicos/notariospublicos.xsd", Complemento;
-    "servicioparcial10", "Servicios Parciales de Construcción 1.0", "www.sat.gob.mx/sitio_internet/cfd/servicioparcialconstruccion/servicioparcialconstruccion.xsd", Complemento;
+    "servicioparcial10", "Servicios Parciales de Construcción 1.0", "www.sat.gob.mx/sitio_internet/cfd/servicioparcialconstruccion/servicioparcialconstruccion.xsd", Complemento,
+        names = [("parcialesconstruccion", "ParcialesConstruccion")];
     "consumodecombustibles11", "Consumo de Combustibles 1.1", "www.sat.gob.mx/sitio_internet/cfd/consumodecombustibles/consumodeCombustibles11.xsd", Complemento;
     "ecc12", "Estado de Cuenta de Combustibles 1.2", "www.sat.gob.mx/sitio_internet/cfd/EstadoDeCuentaCombustible/ecc12.xsd", Complemento;
     "divisas10", "Divisas 1.0", "www.sat.gob.mx/sitio_internet/cfd/divisas/divisas.xsd", Complemento;

@@ -187,4 +187,5 @@ static INTERESESHIPOTECARIOS_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<Intereseshipotecarios>,
 };

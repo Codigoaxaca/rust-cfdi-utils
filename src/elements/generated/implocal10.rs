@@ -194,6 +194,7 @@ static IMPUESTOS_LOCALES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<ImpuestosLocales>,
 };
 
 define_element! {
@@ -263,6 +264,7 @@ static RETENCIONES_LOCALES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<RetencionesLocales>,
 };
 
 define_element! {
@@ -332,4 +334,5 @@ static TRASLADOS_LOCALES_SPEC: ElementSpec = ElementSpec {
     choices: &[],
     any_children: false,
     text: None,
+    create: crate::elements::new_node::<TrasladosLocales>,
 };
