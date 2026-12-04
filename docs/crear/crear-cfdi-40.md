@@ -163,9 +163,9 @@ use cfdiutils::elements::leyendasfisc10::LeyendasFiscales;
 let mut creator = CfdiCreator40::new(attrs! {"TipoDeComprobante" => "I"});
 let leyendas = creator.comprobante_mut().add_complemento(LeyendasFiscales::default());
 leyendas.add_leyenda(attrs! {
-    "DisposicionFiscal" => "RESDERAUTH",
-    "Norma" => "Artículo 2. Fracción IV.",
-    "TextoLeyenda" => "El software desarrollado se entrega con licencia MIT",
+    "disposicionFiscal" => "RESDERAUTH",
+    "norma" => "Artículo 2. Fracción IV.",
+    "textoLeyenda" => "El software desarrollado se entrega con licencia MIT",
 });
 creator.move_sat_definitions_to_comprobante();
 assert_eq!(

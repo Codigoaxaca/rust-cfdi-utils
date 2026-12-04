@@ -36,6 +36,10 @@ mod docs_doctests {
         };
     }
 
+    #[cfg(feature = "http")]
+    #[doc = include_str!("../README.md")]
+    struct Readme;
+
     doc_file!(CadenaDeOrigen, "componentes/cadena-de-origen.md");
     doc_file!(Certificado, "componentes/certificado.md");
     #[cfg(all(feature = "http", feature = "async"))]
