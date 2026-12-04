@@ -312,17 +312,9 @@ fn default_downloader() -> Box<dyn Downloader + Send + Sync> {
 }
 
 fn certificate_url(number: &str) -> Result<String, ResolverError> {
-    if number.len() != 20 || !number.bytes().all(|byte| byte.is_ascii_digit()) {
-        return Err(ResolverError::InvalidCertificateNumber);
-    }
-    Ok(format!(
-        "https://rdc.sat.gob.mx/rccf/{}/{}/{}/{}/{}/{number}.cer",
-        &number[..6],
-        &number[6..12],
-        &number[12..14],
-        &number[14..16],
-        &number[16..18],
-    ))
+    crate::certificado::SatCertificateNumber::new(number)
+        .map(|number| number.remote_url())
+        .map_err(|_| ResolverError::InvalidCertificateNumber)
 }
 
 fn write_resource(path: &Path, bytes: &[u8]) -> Result<(), ResolverError> {

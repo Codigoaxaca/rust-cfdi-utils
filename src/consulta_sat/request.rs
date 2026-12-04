@@ -1,6 +1,5 @@
 //! Parámetros de consulta y expresión impresa (texto del código QR).
 
-use std::fmt;
 use std::str::FromStr;
 
 use rust_decimal::{Decimal, RoundingStrategy};
@@ -18,46 +17,7 @@ const NS_TFD: &str = "http://www.sat.gob.mx/TimbreFiscalDigital";
 /// Máximo de dígitos enteros que admite el total según el Anexo 20.
 const MAX_DIGITOS_ENTEROS: usize = 18;
 
-/// Versión de un CFDI para efectos de la expresión impresa.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum VersionCfdi {
-    /// CFDI 3.2.
-    V32,
-    /// CFDI 3.3.
-    V33,
-    /// CFDI 4.0.
-    V40,
-}
-
-impl VersionCfdi {
-    /// Texto de la versión, como aparece en el XML: `"3.2"`, `"3.3"` o `"4.0"`.
-    pub fn as_str(self) -> &'static str {
-        match self {
-            Self::V32 => "3.2",
-            Self::V33 => "3.3",
-            Self::V40 => "4.0",
-        }
-    }
-}
-
-impl fmt::Display for VersionCfdi {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(self.as_str())
-    }
-}
-
-impl FromStr for VersionCfdi {
-    type Err = ConsultaSatError;
-
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        match s {
-            "3.2" => Ok(Self::V32),
-            "3.3" => Ok(Self::V33),
-            "4.0" => Ok(Self::V40),
-            other => Err(ConsultaSatError::VersionNoSoportada(other.to_owned())),
-        }
-    }
-}
+pub use crate::cfdi::CfdiVersion;
 
 /// Datos de un CFDI que se requieren para consultar su estado en el SAT.
 ///
@@ -65,10 +25,10 @@ impl FromStr for VersionCfdi {
 /// el cual se obtiene con [`RequestParameters::expression`].
 ///
 /// ```
-/// use cfdiutils::consulta_sat::{RequestParameters, VersionCfdi};
+/// use cfdiutils::consulta_sat::{RequestParameters, CfdiVersion};
 ///
 /// let parametros = RequestParameters::new(
-///     VersionCfdi::V40,
+///     CfdiVersion::V40,
 ///     "EKU9003173C9",
 ///     "COSC8001137NA",
 ///     "1,234.5678",
@@ -86,7 +46,7 @@ impl FromStr for VersionCfdi {
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct RequestParameters {
-    version: VersionCfdi,
+    version: CfdiVersion,
     rfc_emisor: String,
     rfc_receptor: String,
     total: String,
@@ -107,7 +67,7 @@ impl RequestParameters {
     ///
     /// [`ConsultaSatError::TotalInvalido`] si el total no es un número no negativo.
     pub fn new(
-        version: VersionCfdi,
+        version: CfdiVersion,
         rfc_emisor: impl Into<String>,
         rfc_receptor: impl Into<String>,
         total: impl Into<String>,
@@ -149,12 +109,12 @@ impl RequestParameters {
 
         let version = match namespace {
             NS_CFDI_4 => match root.attribute("Version") {
-                Some("4.0") => VersionCfdi::V40,
+                Some("4.0") => CfdiVersion::V40,
                 other => return Err(version_no_soportada(other)),
             },
             NS_CFDI_3 => match (root.attribute("Version"), root.attribute("version")) {
-                (Some("3.3"), _) => VersionCfdi::V33,
-                (None, Some("3.2")) => VersionCfdi::V32,
+                (Some("3.3"), _) => CfdiVersion::V33,
+                (None, Some("3.2")) => CfdiVersion::V32,
                 (mayuscula, minuscula) => {
                     return Err(version_no_soportada(mayuscula.or(minuscula)));
                 }
@@ -163,7 +123,7 @@ impl RequestParameters {
         };
 
         // En CFDI 3.2 los atributos inician con minúscula.
-        let es_32 = version == VersionCfdi::V32;
+        let es_32 = version == CfdiVersion::V32;
         let (nombre_rfc, nombre_total, nombre_sello) = if es_32 {
             ("rfc", "total", "sello")
         } else {
@@ -203,7 +163,7 @@ impl RequestParameters {
     /// Interpreta una expresión impresa (el texto de un código QR de CFDI).
     ///
     /// Las expresiones de CFDI 3.3 y 4.0 son idénticas, por lo que en ese caso la
-    /// versión asignada es [`VersionCfdi::V40`]. En esas versiones la expresión sólo
+    /// versión asignada es [`CfdiVersion::V40`]. En esas versiones la expresión sólo
     /// contiene los últimos 8 caracteres del sello, que es lo que devuelve
     /// [`RequestParameters::sello`].
     ///
@@ -218,16 +178,16 @@ impl RequestParameters {
             let query = resto
                 .strip_prefix('?')
                 .ok_or_else(|| invalida("falta el signo `?` después de la URL"))?;
-            (VersionCfdi::V40, query)
+            (CfdiVersion::V40, query)
         } else if let Some(query) = expression.strip_prefix('?') {
-            (VersionCfdi::V32, query)
+            (CfdiVersion::V32, query)
         } else {
             return Err(invalida("no inicia con la URL de verificación ni con `?`"));
         };
 
         let claves: &[&str] = match version {
-            VersionCfdi::V32 => &["re", "rr", "tt", "id"],
-            VersionCfdi::V33 | VersionCfdi::V40 => &["id", "re", "rr", "tt", "fe"],
+            CfdiVersion::V32 => &["re", "rr", "tt", "id"],
+            CfdiVersion::V33 | CfdiVersion::V40 => &["id", "re", "rr", "tt", "fe"],
         };
         let mut valores: Vec<Option<String>> = vec![None; claves.len()];
         for par in split_query(query, claves) {
@@ -251,8 +211,8 @@ impl RequestParameters {
         };
 
         let sello = match version {
-            VersionCfdi::V32 => String::new(),
-            VersionCfdi::V33 | VersionCfdi::V40 => valor("fe")?,
+            CfdiVersion::V32 => String::new(),
+            CfdiVersion::V33 | CfdiVersion::V40 => valor("fe")?,
         };
         Self::new(
             version,
@@ -266,13 +226,13 @@ impl RequestParameters {
 
     /// Devuelve una copia de los parámetros con otra versión de CFDI.
     #[must_use]
-    pub fn with_version(mut self, version: VersionCfdi) -> Self {
+    pub fn with_version(mut self, version: CfdiVersion) -> Self {
         self.version = version;
         self
     }
 
     /// Versión del CFDI.
-    pub fn version(&self) -> VersionCfdi {
+    pub fn version(&self) -> CfdiVersion {
         self.version
     }
 
@@ -324,11 +284,11 @@ impl RequestParameters {
         let rr = escape_xml(&self.rfc_receptor);
         let uuid = &self.uuid;
         match self.version {
-            VersionCfdi::V32 => {
+            CfdiVersion::V32 => {
                 let total = format!("{:0>17}", six_decimals(self.total_decimal));
                 format!("?re={re}&rr={rr}&tt={total}&id={uuid}")
             }
-            VersionCfdi::V33 | VersionCfdi::V40 => {
+            CfdiVersion::V33 | CfdiVersion::V40 => {
                 let total = significant_total(self.total_decimal);
                 let fe = last_chars(&self.sello, 8);
                 format!("{URL_VERIFICACION_CFDI}?id={uuid}&re={re}&rr={rr}&tt={total}&fe={fe}")

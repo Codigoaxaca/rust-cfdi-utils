@@ -39,7 +39,7 @@ mod web_service;
 pub use async_web_service::AsyncWebService;
 pub use config::{Config, DEFAULT_SERVICE_URL, DEFAULT_TIMEOUT};
 pub use error::ConsultaSatError;
-pub use request::{RequestParameters, URL_VERIFICACION_CFDI, VersionCfdi};
+pub use request::{CfdiVersion, RequestParameters, URL_VERIFICACION_CFDI};
 pub use response::{
     CodigoEstatus, EsCancelable, EstadoCfdi, EstatusCancelacion, StatusResponse, ValidacionEfos,
 };

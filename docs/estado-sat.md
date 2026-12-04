@@ -56,10 +56,10 @@ let parametros = RequestParameters::from_xml(&xml)?;
 ### A partir de datos conocidos
 
 ```rust
-use cfdiutils::consulta_sat::{RequestParameters, VersionCfdi};
+use cfdiutils::consulta_sat::{RequestParameters, CfdiVersion};
 
 let parametros = RequestParameters::new(
-    VersionCfdi::V40,
+    CfdiVersion::V40,
     "EKU9003173C9",                         // RFC emisor, sin escapar
     "COSC8001137NA",                        // RFC receptor, sin escapar
     "1,234.5678",                           // total, puede llevar comas de millares
@@ -69,7 +69,7 @@ let parametros = RequestParameters::new(
 # Ok::<(), cfdiutils::consulta_sat::ConsultaSatError>(())
 ```
 
-Si la versión viene como texto: `"4.0".parse::<VersionCfdi>()?`.
+Si la versión viene como texto: `"4.0".parse::<CfdiVersion>()?`.
 
 ## Texto del código QR
 
@@ -78,10 +78,10 @@ la imagen usa cualquier biblioteca de códigos QR (por ejemplo `qrcode`); `cfdiu
 sólo produce el texto.
 
 ```rust
-use cfdiutils::consulta_sat::{RequestParameters, VersionCfdi};
+use cfdiutils::consulta_sat::{RequestParameters, CfdiVersion};
 
 let parametros = RequestParameters::new(
-    VersionCfdi::V40,
+    CfdiVersion::V40,
     "POT9207213D6",
     "DIM8701081LA",
     "2010.010000",
@@ -96,7 +96,7 @@ assert_eq!(
      &re=POT9207213D6&rr=DIM8701081LA&tt=2010.01&fe=/OAgdg=="
 );
 assert_eq!(
-    parametros.with_version(VersionCfdi::V32).expression(),
+    parametros.with_version(CfdiVersion::V32).expression(),
     "?re=POT9207213D6&rr=DIM8701081LA&tt=0000002010.010000\
      &id=CEE4BE01-ADFA-4DEB-8421-ADD60F0BEDAC"
 );
@@ -108,13 +108,13 @@ CFDI a partir de un QR leído. Como las expresiones de 3.3 y 4.0 son idénticas,
 ese caso se asigna la versión 4.0.
 
 ```rust
-use cfdiutils::consulta_sat::{RequestParameters, VersionCfdi};
+use cfdiutils::consulta_sat::{RequestParameters, CfdiVersion};
 
 let parametros = RequestParameters::from_expression(
     "?re=CTO021007DZ8&rr=XAXX010101000&tt=0000004685.000000\
      &id=80824F3B-323E-407B-8F8E-40D83FE2E69F",
 )?;
-assert_eq!(parametros.version(), VersionCfdi::V32);
+assert_eq!(parametros.version(), CfdiVersion::V32);
 assert_eq!(parametros.rfc_emisor(), "CTO021007DZ8");
 # Ok::<(), cfdiutils::consulta_sat::ConsultaSatError>(())
 ```
@@ -221,7 +221,7 @@ características `http` y `async`.
 
 ```rust
 use cfdiutils::consulta_sat::{
-    Config, ConsultaSatError, RequestParameters, StatusResponse, VersionCfdi,
+    Config, ConsultaSatError, RequestParameters, StatusResponse, CfdiVersion,
     build_soap_request, parse_soap_response,
 };
 
@@ -240,7 +240,7 @@ fn consultar(parametros: &RequestParameters) -> Result<StatusResponse, ConsultaS
     let respuesta = enviar(&peticion.url, &peticion.headers(), &peticion.body);
     parse_soap_response(&respuesta)
 }
-# let parametros = RequestParameters::new(VersionCfdi::V40, "A", "B", "1", "C", "D")?;
+# let parametros = RequestParameters::new(CfdiVersion::V40, "A", "B", "1", "C", "D")?;
 # assert!(consultar(&parametros)?.is_vigente());
 # Ok::<(), ConsultaSatError>(())
 ```

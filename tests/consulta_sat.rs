@@ -3,9 +3,9 @@
 use std::time::Duration;
 
 use cfdiutils::consulta_sat::{
-    CodigoEstatus, Config, ConsultaSatError, DEFAULT_SERVICE_URL, EsCancelable, EstadoCfdi,
-    EstatusCancelacion, RequestParameters, SOAP_ACTION, StatusResponse, ValidacionEfos,
-    VersionCfdi, build_soap_request, build_soap_request_from_expression, parse_soap_response,
+    CfdiVersion, CodigoEstatus, Config, ConsultaSatError, DEFAULT_SERVICE_URL, EsCancelable,
+    EstadoCfdi, EstatusCancelacion, RequestParameters, SOAP_ACTION, StatusResponse, ValidacionEfos,
+    build_soap_request, build_soap_request_from_expression, parse_soap_response,
 };
 use rust_decimal_macros::dec;
 
@@ -21,11 +21,11 @@ fn respuesta(nombre: &str) -> StatusResponse {
     parse_soap_response(&asset(&format!("consulta_sat/{nombre}"))).unwrap()
 }
 
-fn parametros(version: VersionCfdi, rfc: [&str; 2], total: &str) -> RequestParameters {
+fn parametros(version: CfdiVersion, rfc: [&str; 2], total: &str) -> RequestParameters {
     RequestParameters::new(version, rfc[0], rfc[1], total, UUID, "0123456789").unwrap()
 }
 
-fn ejemplo(version: VersionCfdi) -> RequestParameters {
+fn ejemplo(version: CfdiVersion) -> RequestParameters {
     parametros(version, ["EKU9003173C9", "COSC8001137NA"], "1,234.5678")
 }
 
@@ -35,8 +35,8 @@ mod expresiones {
 
     #[test]
     fn constructor_y_accesores() {
-        let p = ejemplo(VersionCfdi::V33);
-        assert_eq!(p.version(), VersionCfdi::V33);
+        let p = ejemplo(CfdiVersion::V33);
+        assert_eq!(p.version(), CfdiVersion::V33);
         assert_eq!(p.rfc_emisor(), "EKU9003173C9");
         assert_eq!(p.rfc_receptor(), "COSC8001137NA");
         assert_eq!(p.total(), "1,234.5678");
@@ -49,15 +49,15 @@ mod expresiones {
     fn versiones_33_y_40() {
         let esperado =
             format!("{URL}?id={UUID}&re=EKU9003173C9&rr=COSC8001137NA&tt=1234.5678&fe=23456789");
-        assert_eq!(ejemplo(VersionCfdi::V33).expression(), esperado);
-        assert_eq!(ejemplo(VersionCfdi::V40).expression(), esperado);
+        assert_eq!(ejemplo(CfdiVersion::V33).expression(), esperado);
+        assert_eq!(ejemplo(CfdiVersion::V40).expression(), esperado);
     }
 
     #[test]
     fn version_32() {
         assert_eq!(
-            ejemplo(VersionCfdi::V33)
-                .with_version(VersionCfdi::V32)
+            ejemplo(CfdiVersion::V33)
+                .with_version(CfdiVersion::V32)
                 .expression(),
             format!("?re=EKU9003173C9&rr=COSC8001137NA&tt=0000001234.567800&id={UUID}")
         );
@@ -96,13 +96,13 @@ mod expresiones {
             ),
         ];
         for (total, moderno, antiguo) in casos {
-            let p = parametros(VersionCfdi::V40, ["A", "B"], total);
+            let p = parametros(CfdiVersion::V40, ["A", "B"], total);
             assert!(
                 p.expression().contains(&format!("&tt={moderno}&")),
                 "total {total:?}: {}",
                 p.expression()
             );
-            let p = p.with_version(VersionCfdi::V32);
+            let p = p.with_version(CfdiVersion::V32);
             assert!(
                 p.expression().contains(&format!("&tt={antiguo}&")),
                 "total {total:?}: {}",
@@ -114,7 +114,7 @@ mod expresiones {
     #[test]
     fn total_no_valido() {
         for total in ["", "abc", "-1.00", "12.34.56"] {
-            let error = RequestParameters::new(VersionCfdi::V40, "A", "B", total, UUID, "")
+            let error = RequestParameters::new(CfdiVersion::V40, "A", "B", total, UUID, "")
                 .expect_err(total);
             assert!(matches!(error, ConsultaSatError::TotalInvalido(_)));
         }
@@ -123,17 +123,17 @@ mod expresiones {
     #[test]
     fn version_desde_texto() {
         for texto in ["3.2", "3.3", "4.0"] {
-            assert_eq!(texto.parse::<VersionCfdi>().unwrap().to_string(), texto);
+            assert_eq!(texto.parse::<CfdiVersion>().unwrap().to_string(), texto);
         }
-        let error = "1.1".parse::<VersionCfdi>().unwrap_err();
-        assert!(matches!(error, ConsultaSatError::VersionNoSoportada(v) if v == "1.1"));
+        let error = "1.1".parse::<CfdiVersion>().unwrap_err();
+        assert!(error.to_string().contains("1.1"));
     }
 
     #[test]
     fn rfc_con_ampersand_usa_escape_xml() {
         // El SAT usa escapes de XML y no de URL: `&` es `&amp;` y la `Ñ` no cambia.
         let p = parametros(
-            VersionCfdi::V33,
+            CfdiVersion::V33,
             ["Ñ&A010101AAA", "Ñ&A991231AA0"],
             "1,234.5678",
         );
@@ -143,18 +143,18 @@ mod expresiones {
         );
         assert_eq!(p.expression(), moderno);
         assert_eq!(
-            p.clone().with_version(VersionCfdi::V40).expression(),
+            p.clone().with_version(CfdiVersion::V40).expression(),
             moderno
         );
         assert_eq!(
-            p.with_version(VersionCfdi::V32).expression(),
+            p.with_version(CfdiVersion::V32).expression(),
             format!("?re=Ñ&amp;A010101AAA&rr=Ñ&amp;A991231AA0&tt=0000001234.567800&id={UUID}")
         );
     }
 
     #[test]
     fn interpretar_expresion_33_y_32() {
-        for version in [VersionCfdi::V40, VersionCfdi::V32] {
+        for version in [CfdiVersion::V40, CfdiVersion::V32] {
             let original = parametros(version, ["Ñ&A010101AAA", "A&B991231AA0"], "1234.5678");
             let leido = RequestParameters::from_expression(&original.expression()).unwrap();
             assert_eq!(leido.version(), version);
@@ -208,7 +208,7 @@ mod desde_xml {
     #[test]
     fn cfdi_32() {
         let p = RequestParameters::from_xml(&asset("cfdi32-real.xml")).unwrap();
-        assert_eq!(p.version(), VersionCfdi::V32);
+        assert_eq!(p.version(), CfdiVersion::V32);
         assert_eq!(p.rfc_emisor(), "CTO021007DZ8");
         assert_eq!(p.rfc_receptor(), "XAXX010101000");
         assert_eq!(p.uuid(), "80824F3B-323E-407B-8F8E-40D83FE2E69F");
@@ -224,7 +224,7 @@ mod desde_xml {
     #[test]
     fn cfdi_33() {
         let p = RequestParameters::from_xml(&asset("cfdi33-real.xml")).unwrap();
-        assert_eq!(p.version(), VersionCfdi::V33);
+        assert_eq!(p.version(), CfdiVersion::V33);
         assert_eq!(p.rfc_emisor(), "POT9207213D6");
         assert_eq!(p.rfc_receptor(), "DIM8701081LA");
         assert_eq!(p.uuid(), UUID);
@@ -238,7 +238,7 @@ mod desde_xml {
     #[test]
     fn cfdi_40() {
         let p = RequestParameters::from_xml(&asset("cfdi40-real.xml")).unwrap();
-        assert_eq!(p.version(), VersionCfdi::V40);
+        assert_eq!(p.version(), CfdiVersion::V40);
         assert_eq!(p.rfc_emisor(), "ISD950921HE5");
         assert_eq!(p.rfc_receptor(), "COSC8001137NA");
         assert_eq!(p.uuid(), "C2832671-DA6D-11EF-A83D-00155D012007");
@@ -325,7 +325,7 @@ mod soap {
             service_url: "http://localhost/servicio".to_owned(),
             ..Config::default()
         };
-        let p = parametros(VersionCfdi::V40, ["Ñ&A010101AAA", "B"], "1");
+        let p = parametros(CfdiVersion::V40, ["Ñ&A010101AAA", "B"], "1");
         let peticion = build_soap_request(&p, &config);
         assert_eq!(peticion.url, "http://localhost/servicio");
         assert_eq!(peticion.soap_action, SOAP_ACTION);
@@ -628,7 +628,7 @@ mod bloqueante {
         let cuerpo = asset("consulta_sat/vigente-cancelable-con-aceptacion.xml");
         let (config, hilo) = responder("200 OK", cuerpo, Duration::ZERO);
         let r = WebService::new(config)
-            .consultar(&ejemplo(VersionCfdi::V40))
+            .consultar(&ejemplo(CfdiVersion::V40))
             .unwrap();
         assert!(r.is_vigente());
         verificar_peticion(&hilo.join().unwrap());
@@ -707,7 +707,7 @@ mod bloqueante {
     #[ignore = "requiere red: consulta el web service del SAT"]
     fn sat_en_vivo_total_alterado() {
         let p = RequestParameters::new(
-            VersionCfdi::V33,
+            CfdiVersion::V33,
             "POT9207213D6",
             "DIM8701081LA",
             "1010.01",
@@ -741,7 +741,7 @@ mod asincrono {
         let cuerpo = asset("consulta_sat/cancelado.xml");
         let (config, hilo) = responder("200 OK", cuerpo, Duration::ZERO);
         let servicio = AsyncWebService::new(config).unwrap();
-        let r = ejecutar(servicio.consultar(&ejemplo(VersionCfdi::V40))).unwrap();
+        let r = ejecutar(servicio.consultar(&ejemplo(CfdiVersion::V40))).unwrap();
         assert!(r.is_cancelado());
         verificar_peticion(&hilo.join().unwrap());
     }
@@ -773,7 +773,7 @@ mod asincrono {
     fn futuro_enviable_entre_hilos() {
         fn es_send<T: Send>(_: &T) {}
         let servicio = AsyncWebService::new(Config::default()).unwrap();
-        let p = ejemplo(VersionCfdi::V40);
+        let p = ejemplo(CfdiVersion::V40);
         es_send(&servicio.consultar(&p));
     }
 
