@@ -9,6 +9,8 @@
 //!   `async`): clientes listos para usar.
 //! - [`StatusResponse`]: respuesta con los textos originales y sus enumerados.
 //!
+//! La guía de uso está en `docs/estado-sat.md`.
+//!
 //! ```
 //! use cfdiutils::consulta_sat::{Config, RequestParameters, build_soap_request};
 //!
@@ -48,3 +50,8 @@ pub use soap::{
 #[cfg(feature = "http")]
 #[cfg_attr(docsrs, doc(cfg(feature = "http")))]
 pub use web_service::WebService;
+
+/// Compila los ejemplos de la guía como pruebas de documentación.
+#[cfg(all(doctest, feature = "http", feature = "async"))]
+#[doc = include_str!("../../docs/estado-sat.md")]
+struct GuiaEstadoSat;
