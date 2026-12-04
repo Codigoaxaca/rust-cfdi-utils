@@ -37,7 +37,7 @@ Una lista vacía indica que el XML cumple los esquemas cargados. Cada diagnósti
 
 Una instancia reutiliza el último conjunto de esquemas compilado mientras coincidan las ubicaciones. Crea una nueva instancia tras actualizar o sustituir los archivos de la caché. La validez XSD cubre los tipos, valores y la estructura que definen los esquemas. El sello del emisor, el sello del SAT y las reglas de negocio se verifican por separado.
 
-Para permitir descargas, crea el validador con `XmlResolver::default()` o con `XmlResolver::new("/ruta/a/cache")` y conserva la feature `http`. La guía del resolver explica cómo preparar el espejo y elegir el modo de almacenamiento. [Configuración del resolver](xml-resolver.md).
+Para permitir descargas, crea el validador con `XmlResolver::default()` o con `XmlResolver::new("/ruta/a/cache")` y conserva la feature `http`. La guía del resolver explica cómo preparar el espejo y elegir el modo de almacenamiento. [Configuración del resolver](../componentes/xml-resolver.md).
 
 ## Probar con el espejo local
 
