@@ -92,7 +92,7 @@ let aceptable = !asserts.has_errors() && timbre_autentico;
 
 ## Opciones y alcance
 
-- `ValidationOptions` permite fijar el instante de referencia, el desplazamiento UTC del lugar y fecha de emisión y la tolerancia de `FECHA02`. Por defecto se usan el instante de validación, UTC−06:00 y cinco minutos. Configura el desplazamiento correspondiente cuando el comprobante se emite en otra zona horaria.
+- `ValidationOptions` permite fijar el instante de referencia (`reference_time`, un `jiff::Timestamp`), la zona horaria del lugar de emisión (`issuance_time_zone`, un `jiff::tz::TimeZone`) y la tolerancia de `FECHA02` (`date_tolerance`). Por defecto se usan el instante de validación, `America/Mexico_City` (UTC−06:00 fijo si el sistema no tiene la base de zonas horarias) y cinco minutos. Configura la zona correspondiente cuando el comprobante se emite en otra región, por ejemplo `TimeZone::get("America/Tijuana")`.
 - Los controles de decimales y sumas conocen MXN, USD, EUR y XXX. `additional_currency` admite una moneda adicional mediante `CurrencyDecimals::new`. Los controles que requieren conocer los decimales quedan pendientes si la moneda carece de configuración.
 - Para armar otra secuencia, implementa `Validator`, agrégalo a `MultiValidator` y ejecútala con el `Node` y un `ValidationContext` que conserve el XML original.
 - La validación criptográfica comprueba los sellos y su correspondencia con el XML, además de los datos y fechas del CSD incorporado. El estado del CFDI, la confianza de la cadena de certificados, la revocación y la consulta de listas del SAT quedan fuera de estos perfiles.

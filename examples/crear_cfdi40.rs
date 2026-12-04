@@ -15,12 +15,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "12345678a",
     )?;
 
-    let fecha = chrono::Local::now().naive_local();
+    // hora local del lugar de expedición (Oaxaca, zona centro)
+    let fecha = jiff::Timestamp::now().in_tz("America/Mexico_City")?;
     let mut creator = CfdiCreator40::with_certificado(
         attrs! {
             "Serie" => "A",
             "Folio" => "1001",
-            "Fecha" => fecha,
+            "Fecha" => &fecha,
             "FormaPago" => "03",
             "Moneda" => "MXN",
             "TipoDeComprobante" => "I",

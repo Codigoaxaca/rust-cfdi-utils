@@ -37,10 +37,10 @@ xsd = ["dep:xsd-schema"]
 [dependencies]
 base64 = "0.23.1"
 cbc = { version = "0.2.1", features = ["zeroize"] }
-chrono = { version = "0.4.45", default-features = false, features = ["std", "clock"] }
 des = { version = "0.9.0", features = ["zeroize"] }
 dirs = "7.0.0"
 hex = { version = "0.4.3", default-features = false, features = ["alloc"] }
+jiff = "1.0"
 md-5 = { version = "0.11.0", default-features = false, features = ["zeroize"] }
 pkcs8 = { version = "0.11", features = ["3des", "sha1-insecure", "pem", "getrandom"] }
 quick-xml = "0.42.0"

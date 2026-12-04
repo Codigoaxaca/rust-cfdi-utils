@@ -1,6 +1,8 @@
 use base64::prelude::{BASE64_STANDARD, Engine};
 
-use super::{Asserts, Status, ValidationContext, Validator, complements, parse_fecha};
+use super::{
+    Asserts, Status, ValidationContext, Validator, complements, fecha_timestamp, parse_fecha,
+};
 use crate::CfdiVersion;
 use crate::certificado::{Certificado, SatCertificateNumber, SignatureAlgorithm};
 use crate::nodes::Node;
@@ -223,14 +225,15 @@ impl Validator for SelloDigitalCertificado {
             );
         }
 
-        if let Some(fecha) = parse_fecha(node.attr("Fecha")).and_then(|date| {
-            date.and_local_timezone(context.options.issuance_offset)
-                .single()
-        }) {
+        if let Some(fecha) =
+            parse_fecha(node.attr("Fecha")).and_then(|date| fecha_timestamp(date, context))
+        {
             let valid_from = certificate.valid_from();
             let valid_to = certificate.valid_to();
-            let explanation =
-                format!("Vigencia: {valid_from} a {valid_to}. Fecha del comprobante: {fecha}");
+            let explanation = format!(
+                "Vigencia: {valid_from} a {valid_to} (UTC). Fecha del comprobante: {} ({fecha} UTC)",
+                node.attr("Fecha")
+            );
             asserts.check("SELLO05", fecha >= valid_from, &explanation);
             asserts.check("SELLO06", fecha <= valid_to, &explanation);
         } else {

@@ -21,7 +21,8 @@ use std::sync::Arc;
 #[cfg(feature = "xsd")]
 use std::sync::Mutex;
 
-use chrono::{DateTime, FixedOffset, TimeDelta, Utc};
+use jiff::tz::{Offset, TimeZone};
+use jiff::{SignedDuration, Timestamp};
 
 use crate::cadena_origen::CadenaOrigenBuilder;
 use crate::nodes::Node;
@@ -48,11 +49,16 @@ pub use sumas::SumasConceptosComprobanteImpuestos;
 #[derive(Debug, Clone)]
 pub struct ValidationOptions {
     /// Instante de referencia para FECHA02. Si se omite, usa el momento de la validación.
-    pub reference_time: Option<DateTime<Utc>>,
+    pub reference_time: Option<Timestamp>,
     /// Margen de tiempo para aceptar una fecha futura. Por defecto, cinco minutos.
-    pub date_tolerance: TimeDelta,
-    /// Desplazamiento respecto a UTC en el lugar y fecha de expedición. Por defecto, UTC−06:00.
-    pub issuance_offset: FixedOffset,
+    pub date_tolerance: SignedDuration,
+    /// Zona horaria del lugar de expedición, para interpretar el atributo `Fecha` (hora local
+    /// sin zona). Por defecto `America/Mexico_City`, con sus reglas históricas de horario de
+    /// verano; si el sistema no tiene la base de datos de zonas horarias, UTC−06:00 fija.
+    ///
+    /// Para emisores de otras zonas usa, por ejemplo,
+    /// `TimeZone::get("America/Cancun")` o `TimeZone::get("America/Tijuana")`.
+    pub issuance_time_zone: TimeZone,
     /// Habilita la comprobación de esquemas cuando hay feature xsd y resolvedor.
     pub check_schema: bool,
     /// Decimales de una moneda adicional que podrá usarse en las validaciones.
@@ -63,9 +69,9 @@ impl Default for ValidationOptions {
     fn default() -> Self {
         Self {
             reference_time: None,
-            date_tolerance: TimeDelta::minutes(5),
-            issuance_offset: FixedOffset::west_opt(6 * 3600)
-                .expect("UTC−06:00 es un desplazamiento válido"),
+            date_tolerance: SignedDuration::from_mins(5),
+            issuance_time_zone: TimeZone::get("America/Mexico_City")
+                .unwrap_or_else(|_| TimeZone::fixed(Offset::constant(-6))),
             check_schema: true,
             additional_currency: None,
         }
@@ -319,9 +325,7 @@ fn complements<'a>(
         })
 }
 
-fn parse_fecha(value: &str) -> Option<chrono::NaiveDateTime> {
-    use chrono::Timelike;
-
+fn parse_fecha(value: &str) -> Option<jiff::civil::DateTime> {
     let bytes = value.as_bytes();
     if bytes.len() != 19 || !bytes.starts_with(b"20") {
         return None;
@@ -337,6 +341,24 @@ fn parse_fecha(value: &str) -> Option<chrono::NaiveDateTime> {
             return None;
         }
     }
-    let date = chrono::NaiveDateTime::parse_from_str(value, "%Y-%m-%dT%H:%M:%S").ok()?;
-    (date.nanosecond() == 0).then_some(date)
+    let number = |range: std::ops::Range<usize>| value[range].parse::<i16>().ok();
+    let part = |range| number(range).and_then(|n| i8::try_from(n).ok());
+    jiff::civil::DateTime::new(
+        number(0..4)?,
+        part(5..7)?,
+        part(8..10)?,
+        part(11..13)?,
+        part(14..16)?,
+        part(17..19)?,
+        0,
+    )
+    .ok()
+}
+
+/// Instante que corresponde a la `Fecha` (hora local) en la zona de expedición.
+fn fecha_timestamp(
+    date: jiff::civil::DateTime,
+    context: &ValidationContext<'_>,
+) -> Option<Timestamp> {
+    context.options.issuance_time_zone.to_timestamp(date).ok()
 }

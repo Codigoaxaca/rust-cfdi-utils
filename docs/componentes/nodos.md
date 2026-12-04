@@ -66,7 +66,7 @@ println!("{}", root.to_xml());
 
 Los atributos se pueden pasar como cualquier colección de pares `(nombre, valor)`:
 arreglos de tuplas, `Vec`, `HashMap`, `BTreeMap`... Para mezclar tipos de valores
-(`&str`, `String`, enteros, `Decimal`, `Option`) usa la macro `attrs!`:
+(`&str`, `String`, enteros, `Decimal`, fechas de jiff, `Option`) usa la macro `attrs!`:
 
 ```rust
 use cfdiutils::attrs;

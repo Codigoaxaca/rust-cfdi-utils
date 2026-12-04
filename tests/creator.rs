@@ -248,13 +248,24 @@ fn move_sat_definitions_to_comprobante() {
 }
 
 #[test]
-fn chrono_dates_as_attributes() {
-    let fecha = chrono::NaiveDate::from_ymd_opt(2024, 1, 13)
-        .unwrap()
-        .and_hms_opt(9, 5, 1)
-        .unwrap();
+fn jiff_dates_as_attributes() {
+    // fecha y hora civil: se escribe tal cual, sin fracciones de segundo
+    let fecha = jiff::civil::date(2024, 1, 13).at(9, 5, 1, 123_456_789);
     let creator = CfdiCreator40::new(attrs! {"Fecha" => fecha});
     assert_eq!(creator.comprobante().attr("Fecha"), "2024-01-13T09:05:01");
+
+    // instante con zona horaria: se escribe la hora local de esa zona
+    let instante: jiff::Timestamp = "2024-01-13T15:05:01Z".parse().unwrap();
+    let en_cancun = instante.in_tz("America/Cancun").unwrap();
+    let en_tijuana = instante.in_tz("America/Tijuana").unwrap();
+    let creator = CfdiCreator40::new(attrs! {"Fecha" => &en_cancun});
+    assert_eq!(creator.comprobante().attr("Fecha"), "2024-01-13T10:05:01");
+    let creator = CfdiCreator40::new(attrs! {"Fecha" => en_tijuana});
+    assert_eq!(creator.comprobante().attr("Fecha"), "2024-01-13T07:05:01");
+
+    // fecha sola
+    let creator = CfdiCreator40::new(attrs! {"FechaPago" => jiff::civil::date(2024, 2, 3)});
+    assert_eq!(creator.comprobante().attr("FechaPago"), "2024-02-03");
 }
 
 fn create_retenciones(csd: &Credential) -> RetencionesCreator20 {

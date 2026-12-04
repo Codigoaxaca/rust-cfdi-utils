@@ -8,7 +8,7 @@ use cfdiutils::nodes::Node;
 use cfdiutils::resolver::XmlResolver;
 use cfdiutils::validate::*;
 use cfdiutils::{Cfdi, CfdiVersion};
-use chrono::{TimeDelta, Utc};
+use jiff::{SignedDuration, Timestamp};
 
 const REAL: &str = include_str!("assets/cfdi40-real.xml");
 const VALID: &str = include_str!("assets/cfdi40-valid.xml");
@@ -249,12 +249,8 @@ fn comprueba_identidad_vigencia_y_formato_del_sello() {
 #[test]
 fn valida_fecha_calendario_y_tolerancia() {
     let verifier = CfdiValidator40::new().with_options(ValidationOptions {
-        reference_time: Some(
-            "2025-01-24T16:10:00Z"
-                .parse::<chrono::DateTime<Utc>>()
-                .unwrap(),
-        ),
-        date_tolerance: TimeDelta::seconds(41),
+        reference_time: Some("2025-01-24T16:10:00Z".parse::<Timestamp>().unwrap()),
+        date_tolerance: SignedDuration::from_secs(41),
         ..ValidationOptions::default()
     });
     assert_status(&verifier.validate_xml(REAL).unwrap(), "FECHA02", Status::Ok);

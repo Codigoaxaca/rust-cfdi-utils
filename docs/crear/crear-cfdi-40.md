@@ -152,9 +152,9 @@ importar en qué orden los agregues:
 | `add_addenda(elemento)` | agrega un elemento dentro de `cfdi:Addenda` |
 
 Los atributos se pasan con la macro `attrs!` o con cualquier colección de pares
-`(nombre, valor)`; los valores pueden ser `&str`, `String`, enteros, `Decimal`,
-`chrono::NaiveDateTime` (se escribe como `AAAA-MM-DDThh:mm:ss`) u `Option` (con `None` no se
-escribe el atributo). Consulta [elementos](elementos.md) para todos los detalles.
+`(nombre, valor)`; los valores pueden ser `&str`, `String`, enteros, `Decimal`, fechas de
+[jiff](https://docs.rs/jiff) (`civil::DateTime`, `ZonedDateTime` y `civil::Date`, que se escriben
+como `AAAA-MM-DDThh:mm:ss` o `AAAA-MM-DD`) u `Option` (con `None` no se escribe el atributo). Consulta [elementos](elementos.md) para todos los detalles.
 
 ## Complementos
 

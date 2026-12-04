@@ -58,7 +58,7 @@ Una firma diferente produce `Ok(false)`. Un error de formato en Base64 produce `
 | `nombre()`, `sucursal()` | Nombre o razón social y unidad organizacional opcional (`OU`). |
 | `no_certificado()` | Texto de veinte dígitos para el CFDI, incluidos sus ceros iniciales. |
 | `serial_number()` | Serie X.509. Ofrece `as_bytes()`, `as_ascii()`, `hexadecimal()` y `decimal()`. |
-| `valid_from()`, `valid_to()`, `is_valid_at(instante)` | Fechas UTC y consulta del intervalo de vigencia, incluidos ambos extremos. |
+| `valid_from()`, `valid_to()`, `is_valid_at(instante)` | Instantes `jiff::Timestamp` (UTC) y consulta del intervalo de vigencia, incluidos ambos extremos. Usa `in_tz("America/Mexico_City")` para mostrarlos en hora local. |
 | `tipo()` | `TipoCertificado::Csd` o `TipoCertificado::Fiel`. |
 | `issuer()`, `subject()` | Pares de nombre corto y valor, en orden de aparición. Los atributos desconocidos conservan su OID. |
 | `der()`, `pem()`, `to_base64()`, `public_key_pem()` | Certificado binario, PEM, Base64 de una línea y llave pública PEM. |

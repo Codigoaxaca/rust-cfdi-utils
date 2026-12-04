@@ -1,7 +1,7 @@
 use std::path::Path;
 
 use base64::prelude::{BASE64_STANDARD, Engine as _};
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use pkcs8::der::{Decode, Encode, Tag, Tagged, asn1::BmpString, pem, referenced::OwnedToRef};
 use pkcs8::{EncodePublicKey, LineEnding};
 use rsa::sha2::{Sha256, Sha384, Sha512};
@@ -35,8 +35,8 @@ pub struct Certificado {
     key_usage: Option<KeyUsage>,
     subject: Vec<(String, String)>,
     issuer: Vec<(String, String)>,
-    valid_from: DateTime<Utc>,
-    valid_to: DateTime<Utc>,
+    valid_from: Timestamp,
+    valid_to: Timestamp,
 }
 
 impl Certificado {
@@ -64,8 +64,8 @@ impl Certificado {
             key_usage: tbs.get_extension::<KeyUsage>()?.map(|(_, usage)| usage),
             subject: attributes(tbs.subject())?,
             issuer: attributes(tbs.issuer())?,
-            valid_from: tbs.validity().not_before.to_system_time().into(),
-            valid_to: tbs.validity().not_after.to_system_time().into(),
+            valid_from: timestamp(tbs.validity().not_before.to_system_time())?,
+            valid_to: timestamp(tbs.validity().not_after.to_system_time())?,
         })
     }
 
@@ -186,18 +186,37 @@ impl Certificado {
             .collect()
     }
 
-    /// Primer instante de vigencia en UTC.
-    pub fn valid_from(&self) -> DateTime<Utc> {
+    /// Primer instante de vigencia.
+    ///
+    /// ```
+    /// use cfdiutils::certificado::Certificado;
+    ///
+    /// let certificado = Certificado::from_file("tests/assets/certs/EKU9003173C9.cer")?;
+    /// // en la zona horaria del centro de México
+    /// let desde = certificado.valid_from().in_tz("America/Mexico_City")?;
+    /// println!("Vigente desde {}", desde.strftime("%Y-%m-%d %H:%M:%S"));
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    pub fn valid_from(&self) -> Timestamp {
         self.valid_from
     }
 
-    /// Último instante de vigencia en UTC.
-    pub fn valid_to(&self) -> DateTime<Utc> {
+    /// Último instante de vigencia.
+    pub fn valid_to(&self) -> Timestamp {
         self.valid_to
     }
 
     /// Comprueba el periodo de vigencia, incluidos ambos extremos.
-    pub fn is_valid_at(&self, instant: DateTime<Utc>) -> bool {
+    ///
+    /// ```
+    /// use cfdiutils::certificado::Certificado;
+    ///
+    /// let certificado = Certificado::from_file("tests/assets/certs/EKU9003173C9.cer")?;
+    /// let vigente_hoy = certificado.is_valid_at(jiff::Timestamp::now());
+    /// # let _ = vigente_hoy;
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    pub fn is_valid_at(&self, instant: Timestamp) -> bool {
         (self.valid_from..=self.valid_to).contains(&instant)
     }
 
@@ -319,4 +338,11 @@ impl AsRef<Certificado> for Certificado {
     fn as_ref(&self) -> &Certificado {
         self
     }
+}
+
+/// Convierte una fecha del certificado; las fechas X.509 fuera del rango de jiff
+/// (años -9999 a 9999) se consideran un certificado inválido.
+fn timestamp(time: std::time::SystemTime) -> Result<Timestamp> {
+    Timestamp::try_from(time)
+        .map_err(|_| CertificadoError::Certificate(pkcs8::der::ErrorKind::DateTime.into()))
 }

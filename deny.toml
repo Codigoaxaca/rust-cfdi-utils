@@ -5,9 +5,9 @@ all-features = true
 
 [advisories]
 ignore = [
-    # chrono ya no se mantiene (no es una vulnerabilidad). También lo usa xsd-schema.
-    # Pendiente: migrar a jiff antes de la versión 1.0.
-    { id = "RUSTSEC-2026-0543", reason = "chrono sin mantenimiento; migración a jiff pendiente" },
+    # chrono ya no se mantiene (no es una vulnerabilidad). cfdiutils usa jiff; chrono solo
+    # llega de forma transitiva mediante xsd-schema (característica opcional `xsd`).
+    { id = "RUSTSEC-2026-0543", reason = "chrono sin mantenimiento; solo transitivo vía xsd-schema" },
 ]
 
 [licenses]

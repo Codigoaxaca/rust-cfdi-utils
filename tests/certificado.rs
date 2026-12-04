@@ -5,7 +5,7 @@ use cfdiutils::certificado::{
     Certificado, CertificadoError, Credential, PrivateKey, SatCertificateNumber,
     SignatureAlgorithm, TipoCertificado,
 };
-use chrono::{DateTime, TimeDelta};
+use jiff::{SignedDuration, Timestamp};
 use std::path::{Path, PathBuf};
 
 const CERT: &[u8] = include_bytes!("assets/certs/EKU9003173C9.cer");
@@ -89,18 +89,12 @@ fn los_siete_certificados_coinciden_con_openssl() {
         assert_eq!(cert.nombre(), name);
         assert_eq!(cert.no_certificado(), number);
         assert_eq!(cert.serial_number().hexadecimal(), hex::encode(number));
-        assert_eq!(
-            cert.valid_from(),
-            start.parse::<DateTime<chrono::Utc>>().unwrap()
-        );
-        assert_eq!(
-            cert.valid_to(),
-            end.parse::<DateTime<chrono::Utc>>().unwrap()
-        );
+        assert_eq!(cert.valid_from(), start.parse::<Timestamp>().unwrap());
+        assert_eq!(cert.valid_to(), end.parse::<Timestamp>().unwrap());
         assert!(cert.is_valid_at(cert.valid_from()));
         assert!(cert.is_valid_at(cert.valid_to()));
-        assert!(!cert.is_valid_at(cert.valid_from() - TimeDelta::seconds(1)));
-        assert!(!cert.is_valid_at(cert.valid_to() + TimeDelta::seconds(1)));
+        assert!(!cert.is_valid_at(cert.valid_from() - SignedDuration::from_secs(1)));
+        assert!(!cert.is_valid_at(cert.valid_to() + SignedDuration::from_secs(1)));
         assert_eq!(cert.tipo(), TipoCertificado::Csd);
     }
 }

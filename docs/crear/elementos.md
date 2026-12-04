@@ -94,6 +94,9 @@ La macro `attrs!` construye una lista de atributos con valores de distintos tipo
 - números enteros (`2`, `15u32`);
 - `rust_decimal::Decimal`, que se escribe tal cual (`dec!(16.00)` → `16.00`);
 - `bool` (`true`/`false`);
+- fechas de [jiff](https://docs.rs/jiff): `jiff::civil::DateTime` se escribe como
+  `AAAA-MM-DDThh:mm:ss` (sin fracciones de segundo), `jiff::ZonedDateTime` escribe la hora local
+  de su zona horaria y `jiff::civil::Date` se escribe como `AAAA-MM-DD`;
 - `Option<T>`: un `None` hace que el atributo **no** se escriba (o que se elimine si ya existía).
 
 ```rust
@@ -109,6 +112,23 @@ comprobante.add_attributes(attrs! {"Folio" => 15u32});
 comprobante.set_attribute("Serie", "B");
 assert_eq!(comprobante.attr("Serie"), "B");
 assert_eq!(comprobante.attr("Folio"), "15");
+```
+
+Para la fecha del comprobante conviene la hora local del lugar de expedición:
+
+```rust
+use cfdiutils::attrs;
+use cfdiutils::elements::cfdi40::Comprobante;
+
+let instante: jiff::Timestamp = "2024-01-13T20:15:16Z".parse().unwrap();
+let fecha = instante.in_tz("America/Mexico_City").unwrap();
+let comprobante = Comprobante::new(attrs! {"Fecha" => &fecha});
+assert_eq!(comprobante.attr("Fecha"), "2024-01-13T14:15:16");
+
+// también se puede usar una fecha civil sin zona horaria
+let fecha = jiff::civil::date(2024, 1, 13).at(14, 15, 16, 0);
+let comprobante = Comprobante::new(attrs! {"Fecha" => fecha});
+assert_eq!(comprobante.attr("Fecha"), "2024-01-13T14:15:16");
 ```
 
 También se acepta cualquier colección de pares `(nombre, valor)`, por ejemplo

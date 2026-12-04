@@ -162,10 +162,10 @@ impl AsRef<str> for Rfc {
 }
 
 fn is_valid_date(yymmdd: &str) -> bool {
-    let year: i32 = 2000 + yymmdd[0..2].parse::<i32>().unwrap_or(-1);
-    let month: u32 = yymmdd[2..4].parse().unwrap_or(0);
-    let day: u32 = yymmdd[4..6].parse().unwrap_or(0);
-    chrono::NaiveDate::from_ymd_opt(year, month, day).is_some()
+    let year: i16 = 2000 + yymmdd[0..2].parse::<i16>().unwrap_or(-1);
+    let month: i8 = yymmdd[2..4].parse().unwrap_or(0);
+    let day: i8 = yymmdd[4..6].parse().unwrap_or(0);
+    jiff::civil::Date::new(year, month, day).is_ok()
 }
 
 fn obtain_checksum(rfc: &str) -> char {

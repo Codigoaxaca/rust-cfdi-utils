@@ -64,17 +64,46 @@ impl IntoAttributeValue for &rust_decimal::Decimal {
     }
 }
 
-/// Fecha y hora en el formato de los CFDI: `AAAA-MM-DDThh:mm:ss` (hora local, sin zona).
-impl IntoAttributeValue for chrono::NaiveDateTime {
+/// Fecha y hora en el formato de los CFDI: `AAAA-MM-DDThh:mm:ss` (hora local, sin zona y sin
+/// fracciones de segundo).
+impl IntoAttributeValue for jiff::civil::DateTime {
     fn into_attribute_value(self) -> Option<String> {
-        Some(self.format("%Y-%m-%dT%H:%M:%S").to_string())
+        Some(format!(
+            "{:04}-{:02}-{:02}T{:02}:{:02}:{:02}",
+            self.year(),
+            self.month(),
+            self.day(),
+            self.hour(),
+            self.minute(),
+            self.second()
+        ))
+    }
+}
+
+/// Fecha y hora **local de su zona horaria** en el formato de los CFDI
+/// (`AAAA-MM-DDThh:mm:ss`). Por ejemplo, `Timestamp::now().in_tz("America/Cancun")`.
+impl IntoAttributeValue for &jiff::ZonedDateTime {
+    fn into_attribute_value(self) -> Option<String> {
+        self.datetime().into_attribute_value()
+    }
+}
+
+/// Igual que `&ZonedDateTime`: la fecha y hora local de su zona horaria.
+impl IntoAttributeValue for jiff::ZonedDateTime {
+    fn into_attribute_value(self) -> Option<String> {
+        self.datetime().into_attribute_value()
     }
 }
 
 /// Fecha en el formato `AAAA-MM-DD`.
-impl IntoAttributeValue for chrono::NaiveDate {
+impl IntoAttributeValue for jiff::civil::Date {
     fn into_attribute_value(self) -> Option<String> {
-        Some(self.format("%Y-%m-%d").to_string())
+        Some(format!(
+            "{:04}-{:02}-{:02}",
+            self.year(),
+            self.month(),
+            self.day()
+        ))
     }
 }
 

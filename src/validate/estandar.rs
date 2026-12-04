@@ -1,7 +1,8 @@
-use chrono::{Datelike, TimeDelta, Utc};
 use rust_decimal::Decimal;
 
-use super::{Asserts, Status, ValidationContext, Validator, complements, parse_fecha};
+use super::{
+    Asserts, Status, ValidationContext, Validator, complements, fecha_timestamp, parse_fecha,
+};
 use crate::nodes::Node;
 use crate::utils::{RFC_EXTRANJERO, RFC_GENERICO, decimals_count};
 
@@ -664,17 +665,21 @@ impl Validator for FechaComprobante {
             Some(Status::when(fecha.is_some())),
             Some(&format!("Fecha: {value:?}")),
         );
-        let result = fecha
-            .and_then(|date| {
-                date.and_local_timezone(context.options.issuance_offset)
-                    .single()
-            })
-            .map(|date| {
-                let reference = context.options.reference_time.unwrap_or_else(Utc::now);
+        let result = fecha.and_then(|date| {
+            let instant = fecha_timestamp(date, context)?;
+            let reference = context
+                .options
+                .reference_time
+                .unwrap_or_else(jiff::Timestamp::now);
+            Some(
                 date.year() >= 2022
-                    && date.signed_duration_since(reference)
-                        <= context.options.date_tolerance.max(TimeDelta::zero())
-            });
+                    && instant.duration_since(reference)
+                        <= context
+                            .options
+                            .date_tolerance
+                            .max(jiff::SignedDuration::ZERO),
+            )
+        });
         rule(
             asserts,
             "FECHA02",
@@ -744,9 +749,9 @@ impl Validator for InformacionGlobal {
             parse_fecha(node.attr("Fecha")).map(|date| {
                 let year = global.attr("Año");
                 year.len() == 4
-                    && year
-                        .parse::<i32>()
-                        .is_ok_and(|v| v == date.year() || v == date.year() - 1)
+                    && year.parse::<i32>().is_ok_and(|v| {
+                        v == i32::from(date.year()) || v == i32::from(date.year()) - 1
+                    })
             }),
         );
     }
