@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:Retenciones xmlns:ns0="http://www.sat.gob.mx/esquemas/retencionpago/2" xmlns:ns1="http://www.sat.gob.mx/esquemas/retencionpago/1/PlataformasTecnologicas10" xmlns:ns10="http://www.sat.gob.mx/esquemas/retencionpago/1/planesderetiro11" xmlns:ns11="http://www.sat.gob.mx/esquemas/retencionpago/1/premios" xmlns:ns12="http://www.sat.gob.mx/esquemas/retencionpago/1/sectorfinanciero" xmlns:ns13="urn:prueba" xmlns:ns2="http://www.sat.gob.mx/esquemas/retencionpago/1/arrendamientoenfideicomiso" xmlns:ns3="http://www.sat.gob.mx/esquemas/retencionpago/1/dividendos" xmlns:ns4="http://www.sat.gob.mx/esquemas/retencionpago/1/enajenaciondeacciones" xmlns:ns5="http://www.sat.gob.mx/esquemas/retencionpago/1/fideicomisonoempresarial" xmlns:ns6="http://www.sat.gob.mx/esquemas/retencionpago/1/intereseshipotecarios" xmlns:ns7="http://www.sat.gob.mx/esquemas/retencionpago/1/intereses" xmlns:ns8="http://www.sat.gob.mx/esquemas/retencionpago/1/operacionesconderivados" xmlns:ns9="http://www.sat.gob.mx/esquemas/retencionpago/1/pagosaextranjeros" Version="2.0" NoCertificado="  nocertificado   dato&#09;ú  " FechaExp="  fechaexp   dato&#09;ú  " LugarExpRetenc="  lugarexpretenc   dato&#09;ú  " CveRetenc="  cveretenc   dato&#09;ú  ">
+  <ns0:CfdiRetenRelacionados TipoRelacion="  tiporelacion   dato&#09;ú  " UUID="  uuid   dato&#09;ú  " />
+  <ns0:Emisor RfcE="  rfce   dato&#09;ú  " NomDenRazSocE="  nomdenrazsoce   dato&#09;ú  " RegimenFiscalE="  regimenfiscale   dato&#09;ú  " />
+  <ns0:Receptor NacionalidadR="  nacionalidadr   dato&#09;ú  ">
+    <ns0:Nacional RfcR="  rfcr   dato&#09;ú  " NomDenRazSocR="  nomdenrazsocr   dato&#09;ú  " DomicilioFiscalR="  domiciliofiscalr   dato&#09;ú  " />
+    <ns0:Extranjero NomDenRazSocR="  nomdenrazsocr   dato&#09;ú  " />
+  </ns0:Receptor>
+  <ns0:Periodo MesIni="  mesini   dato&#09;ú  " MesFin="  mesfin   dato&#09;ú  " Ejercicio="  ejercicio   dato&#09;ú  " />
+  <ns0:Totales MontoTotOperacion="  montototoperacion   dato&#09;ú  " MontoTotGrav="  montototgrav   dato&#09;ú  " MontoTotExent="  montototexent   dato&#09;ú  " MontoTotRet="  montototret   dato&#09;ú  ">
+    <ns0:ImpRetenidos MontoRet="  montoret   dato&#09;ú  " TipoPagoRet="  tipopagoret   dato&#09;ú  " />
+  </ns0:Totales>
+  <ns0:Complemento>
+    <ns1:ServiciosPlataformasTecnologicas Version="  version   dato&#09;ú  " Periodicidad="  periodicidad   dato&#09;ú  " NumServ="  numserv   dato&#09;ú  " MonTotServSIVA="  montotservsiva   dato&#09;ú  " TotalIVATrasladado="  totalivatrasladado   dato&#09;ú  " TotalIVARetenido="  totalivaretenido   dato&#09;ú  " TotalISRRetenido="  totalisrretenido   dato&#09;ú  " DifIVAEntregadoPrestServ="  difivaentregadoprestserv   dato&#09;ú  " MonTotalporUsoPlataforma="  montotalporusoplataforma   dato&#09;ú  ">
+      <ns1:Servicios>
+        <ns1:DetallesDelServicio FormaPagoServ="  formapagoserv   dato&#09;ú  " TipoDeServ="  tipodeserv   dato&#09;ú  " FechaServ="  fechaserv   dato&#09;ú  " PrecioServSinIVA="  precioservsiniva   dato&#09;ú  ">
+          <ns1:ImpuestosTrasladadosdelServicio Base="  base   dato&#09;ú  " Impuesto="  impuesto   dato&#09;ú  " TipoFactor="  tipofactor   dato&#09;ú  " TasaCuota="  tasacuota   dato&#09;ú  " Importe="  importe   dato&#09;ú  " />
+          <ns1:ContribucionGubernamental ImpContrib="  impcontrib   dato&#09;ú  " EntidadDondePagaLaContribucion="  entidaddondepagalacontribucion   dato&#09;ú  " />
+          <ns1:ComisionDelServicio Importe="  importe   dato&#09;ú  " />
+        </ns1:DetallesDelServicio>
+      </ns1:Servicios>
+    </ns1:ServiciosPlataformasTecnologicas>
+    <ns2:Arrendamientoenfideicomiso Version="  version   dato&#09;ú  " PagProvEfecPorFiduc="  pagprovefecporfiduc   dato&#09;ú  " RendimFideicom="  rendimfideicom   dato&#09;ú  " DeduccCorresp="  deducccorresp   dato&#09;ú  " />
+    <ns3:Dividendos Version="  version   dato&#09;ú  ">
+      <ns3:DividOUtil CveTipDivOUtil="  cvetipdivoutil   dato&#09;ú  " MontISRAcredRetMexico="  montisracredretmexico   dato&#09;ú  " MontISRAcredRetExtranjero="  montisracredretextranjero   dato&#09;ú  " TipoSocDistrDiv="  tiposocdistrdiv   dato&#09;ú  " />
+      <ns3:Remanente />
+    </ns3:Dividendos>
+    <ns4:EnajenaciondeAcciones Version="  version   dato&#09;ú  " ContratoIntermediacion="  contratointermediacion   dato&#09;ú  " Ganancia="  ganancia   dato&#09;ú  " Perdida="  perdida   dato&#09;ú  " />
+    <ns5:Fideicomisonoempresarial Version="  version   dato&#09;ú  ">
+      <ns5:IngresosOEntradas MontTotEntradasPeriodo="  monttotentradasperiodo   dato&#09;ú  " PartPropAcumDelFideicom="  partpropacumdelfideicom   dato&#09;ú  " PropDelMontTot="  propdelmonttot   dato&#09;ú  ">
+        <ns5:IntegracIngresos Concepto="  concepto   dato&#09;ú  " />
+      </ns5:IngresosOEntradas>
+      <ns5:DeduccOSalidas MontTotEgresPeriodo="  monttotegresperiodo   dato&#09;ú  " PartPropDelFideicom="  partpropdelfideicom   dato&#09;ú  " PropDelMontTot="  propdelmonttot   dato&#09;ú  ">
+        <ns5:IntegracEgresos ConceptoS="  conceptos   dato&#09;ú  " />
+      </ns5:DeduccOSalidas>
+      <ns5:RetEfectFideicomiso MontRetRelPagFideic="  montretrelpagfideic   dato&#09;ú  " DescRetRelPagFideic="  descretrelpagfideic   dato&#09;ú  " />
+    </ns5:Fideicomisonoempresarial>
+    <ns6:Intereseshipotecarios Version="  version   dato&#09;ú  " CreditoDeInstFinanc="  creditodeinstfinanc   dato&#09;ú  " SaldoInsoluto="  saldoinsoluto   dato&#09;ú  " />
+    <ns7:Intereses Version="  version   dato&#09;ú  " SistFinanciero="  sistfinanciero   dato&#09;ú  " RetiroAORESRetInt="  retiroaoresretint   dato&#09;ú  " OperFinancDerivad="  operfinancderivad   dato&#09;ú  " MontIntNominal="  montintnominal   dato&#09;ú  " MontIntReal="  montintreal   dato&#09;ú  " Perdida="  perdida   dato&#09;ú  " />
+    <ns8:Operacionesconderivados Version="  version   dato&#09;ú  " MontGanAcum="  montganacum   dato&#09;ú  " MontPerdDed="  montperdded   dato&#09;ú  " />
+    <ns9:Pagosaextranjeros Version="  version   dato&#09;ú  " EsBenefEfectDelCobro="  esbenefefectdelcobro   dato&#09;ú  ">
+      <ns9:NoBeneficiario PaisDeResidParaEfecFisc="  paisderesidparaefecfisc   dato&#09;ú  " ConceptoPago="  conceptopago   dato&#09;ú  " DescripcionConcepto="  descripcionconcepto   dato&#09;ú  " />
+      <ns9:Beneficiario RFC="  rfc   dato&#09;ú  " CURP="  curp   dato&#09;ú  " NomDenRazSocB="  nomdenrazsocb   dato&#09;ú  " ConceptoPago="  conceptopago   dato&#09;ú  " DescripcionConcepto="  descripcionconcepto   dato&#09;ú  " />
+    </ns9:Pagosaextranjeros>
+    <ns10:Planesderetiro Version="  version   dato&#09;ú  " SistemaFinanc="  sistemafinanc   dato&#09;ú  " MontIntRealesDevengAniooInmAnt="  montintrealesdevenganiooinmant   dato&#09;ú  " HuboRetirosAnioInmAntPer="  huboretirosanioinmantper   dato&#09;ú  " HuboRetirosAnioInmAnt="  huboretirosanioinmant   dato&#09;ú  ">
+      <ns10:AportacionesODepositos TipoAportacionODeposito="  tipoaportacionodeposito   dato&#09;ú  " MontAportODep="  montaportodep   dato&#09;ú  " />
+    </ns10:Planesderetiro>
+    <ns11:Premios Version="  version   dato&#09;ú  " EntidadFederativa="  entidadfederativa   dato&#09;ú  " MontTotPago="  monttotpago   dato&#09;ú  " MontTotPagoGrav="  monttotpagograv   dato&#09;ú  " MontTotPagoExent="  monttotpagoexent   dato&#09;ú  " />
+    <ns12:SectorFinanciero Version="  version   dato&#09;ú  " IdFideicom="  idfideicom   dato&#09;ú  " DescripFideicom="  descripfideicom   dato&#09;ú  " />
+    <ns13:Desconocido> texto sin regla <ns13:Anidado> también </ns13:Anidado>
+      <ns13:Anidado /> fin </ns13:Desconocido>
+  </ns0:Complemento>
+</ns0:Retenciones>

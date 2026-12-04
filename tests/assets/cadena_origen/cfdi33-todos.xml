@@ -1,0 +1,340 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:Comprobante xmlns:ns0="http://www.sat.gob.mx/cfd/3" xmlns:ns1="http://www.sat.gob.mx/CartaPorte20" xmlns:ns10="http://www.sat.gob.mx/TuristaPasajeroExtranjero" xmlns:ns11="http://www.sat.gob.mx/aerolineas" xmlns:ns12="http://www.sat.gob.mx/arteantiguedades" xmlns:ns13="http://www.sat.gob.mx/certificadodestruccion" xmlns:ns14="http://www.sat.gob.mx/consumodecombustibles" xmlns:ns15="http://www.sat.gob.mx/detallista" xmlns:ns16="http://www.sat.gob.mx/divisas" xmlns:ns17="http://www.sat.gob.mx/donat" xmlns:ns18="http://www.sat.gob.mx/iedu" xmlns:ns19="http://www.sat.gob.mx/implocal" xmlns:ns2="http://www.sat.gob.mx/CartaPorte" xmlns:ns20="http://www.sat.gob.mx/ine" xmlns:ns21="http://www.sat.gob.mx/leyendasFiscales" xmlns:ns22="http://www.sat.gob.mx/nomina12" xmlns:ns23="http://www.sat.gob.mx/notariospublicos" xmlns:ns24="http://www.sat.gob.mx/pagoenespecie" xmlns:ns25="http://www.sat.gob.mx/pfic" xmlns:ns26="http://www.sat.gob.mx/registrofiscal" xmlns:ns27="http://www.sat.gob.mx/renovacionysustitucionvehiculos" xmlns:ns28="http://www.sat.gob.mx/servicioparcialconstruccion" xmlns:ns29="http://www.sat.gob.mx/terceros" xmlns:ns3="http://www.sat.gob.mx/ComercioExterior11" xmlns:ns30="http://www.sat.gob.mx/valesdedespensa" xmlns:ns31="http://www.sat.gob.mx/vehiculousado" xmlns:ns32="http://www.sat.gob.mx/ventavehiculos" xmlns:ns33="urn:prueba" xmlns:ns4="http://www.sat.gob.mx/ConsumoDeCombustibles11" xmlns:ns5="http://www.sat.gob.mx/EstadoDeCuentaCombustible12" xmlns:ns6="http://www.sat.gob.mx/EstadoDeCuentaCombustible" xmlns:ns7="http://www.sat.gob.mx/GastosHidrocarburos10" xmlns:ns8="http://www.sat.gob.mx/IngresosHidrocarburos10" xmlns:ns9="http://www.sat.gob.mx/Pagos" Version="3.3" Serie="  serie   dato&#09;ú  " Folio="  folio   dato&#09;ú  " Fecha="  fecha   dato&#09;ú  " FormaPago="  formapago   dato&#09;ú  " NoCertificado="  nocertificado   dato&#09;ú  " CondicionesDePago="  condicionesdepago   dato&#09;ú  " SubTotal="  subtotal   dato&#09;ú  " Descuento="  descuento   dato&#09;ú  " Moneda="  moneda   dato&#09;ú  " TipoCambio="  tipocambio   dato&#09;ú  " Total="  total   dato&#09;ú  " TipoDeComprobante="  tipodecomprobante   dato&#09;ú  " MetodoPago="  metodopago   dato&#09;ú  " LugarExpedicion="  lugarexpedicion   dato&#09;ú  " Confirmacion="  confirmacion   dato&#09;ú  ">
+  <ns0:CfdiRelacionados TipoRelacion="  tiporelacion   dato&#09;ú  ">
+    <ns0:CfdiRelacionado UUID="  uuid   dato&#09;ú  " />
+  </ns0:CfdiRelacionados>
+  <ns0:Emisor Rfc="  rfc   dato&#09;ú  " Nombre="  nombre   dato&#09;ú  " RegimenFiscal="  regimenfiscal   dato&#09;ú  " />
+  <ns0:Receptor Rfc="  rfc   dato&#09;ú  " Nombre="  nombre   dato&#09;ú  " ResidenciaFiscal="  residenciafiscal   dato&#09;ú  " NumRegIdTrib="  numregidtrib   dato&#09;ú  " UsoCFDI="  usocfdi   dato&#09;ú  " />
+  <ns0:Conceptos>
+    <ns0:Concepto ClaveProdServ="  claveprodserv   dato&#09;ú  " NoIdentificacion="  noidentificacion   dato&#09;ú  " Cantidad="  cantidad   dato&#09;ú  " ClaveUnidad="  claveunidad   dato&#09;ú  " Unidad="  unidad   dato&#09;ú  " Descripcion="  descripcion   dato&#09;ú  " ValorUnitario="  valorunitario   dato&#09;ú  " Importe="  importe   dato&#09;ú  " Descuento="  descuento   dato&#09;ú  ">
+      <ns0:Impuestos>
+        <ns0:Traslados>
+          <ns0:Traslado Base="  base   dato&#09;ú  " Impuesto="  impuesto   dato&#09;ú  " TipoFactor="  tipofactor   dato&#09;ú  " TasaOCuota="  tasaocuota   dato&#09;ú  " Importe="  importe   dato&#09;ú  " />
+        </ns0:Traslados>
+        <ns0:Retenciones>
+          <ns0:Retencion Base="  base   dato&#09;ú  " Impuesto="  impuesto   dato&#09;ú  " TipoFactor="  tipofactor   dato&#09;ú  " TasaOCuota="  tasaocuota   dato&#09;ú  " Importe="  importe   dato&#09;ú  " />
+        </ns0:Retenciones>
+      </ns0:Impuestos>
+      <ns0:InformacionAduanera NumeroPedimento="  numeropedimento   dato&#09;ú  " />
+      <ns0:CuentaPredial Numero="  numero   dato&#09;ú  " />
+      <ns0:ComplementoConcepto />
+      <ns0:Parte ClaveProdServ="  claveprodserv   dato&#09;ú  " NoIdentificacion="  noidentificacion   dato&#09;ú  " Cantidad="  cantidad   dato&#09;ú  " Unidad="  unidad   dato&#09;ú  " Descripcion="  descripcion   dato&#09;ú  " ValorUnitario="  valorunitario   dato&#09;ú  " Importe="  importe   dato&#09;ú  ">
+        <ns0:InformacionAduanera NumeroPedimento="  numeropedimento   dato&#09;ú  " />
+      </ns0:Parte>
+    </ns0:Concepto>
+  </ns0:Conceptos>
+  <ns0:Impuestos TotalImpuestosRetenidos="  totalimpuestosretenidos   dato&#09;ú  " TotalImpuestosTrasladados="  totalimpuestostrasladados   dato&#09;ú  ">
+    <ns0:Retenciones>
+      <ns0:Retencion Impuesto="  impuesto   dato&#09;ú  " Importe="  importe   dato&#09;ú  " />
+    </ns0:Retenciones>
+    <ns0:Traslados>
+      <ns0:Traslado Impuesto="  impuesto   dato&#09;ú  " TipoFactor="  tipofactor   dato&#09;ú  " TasaOCuota="  tasaocuota   dato&#09;ú  " Importe="  importe   dato&#09;ú  " />
+    </ns0:Traslados>
+  </ns0:Impuestos>
+  <ns0:Complemento>
+    <ns1:CartaPorte Version="  version   dato&#09;ú  " TranspInternac="  transpinternac   dato&#09;ú  " EntradaSalidaMerc="  entradasalidamerc   dato&#09;ú  " PaisOrigenDestino="  paisorigendestino   dato&#09;ú  " ViaEntradaSalida="  viaentradasalida   dato&#09;ú  " TotalDistRec="  totaldistrec   dato&#09;ú  ">
+      <ns1:Ubicaciones>
+        <ns1:Ubicacion TipoUbicacion="  tipoubicacion   dato&#09;ú  " IDUbicacion="  idubicacion   dato&#09;ú  " RFCRemitenteDestinatario="  rfcremitentedestinatario   dato&#09;ú  " NombreRemitenteDestinatario="  nombreremitentedestinatario   dato&#09;ú  " NumRegIdTrib="  numregidtrib   dato&#09;ú  " ResidenciaFiscal="  residenciafiscal   dato&#09;ú  " NumEstacion="  numestacion   dato&#09;ú  " NombreEstacion="  nombreestacion   dato&#09;ú  " NavegacionTrafico="  navegaciontrafico   dato&#09;ú  " FechaHoraSalidaLlegada="  fechahorasalidallegada   dato&#09;ú  " TipoEstacion="  tipoestacion   dato&#09;ú  " DistanciaRecorrida="  distanciarecorrida   dato&#09;ú  ">
+          <ns1:Domicilio Calle="  calle   dato&#09;ú  " NumeroExterior="  numeroexterior   dato&#09;ú  " NumeroInterior="  numerointerior   dato&#09;ú  " Colonia="  colonia   dato&#09;ú  " Localidad="  localidad   dato&#09;ú  " Referencia="  referencia   dato&#09;ú  " Municipio="  municipio   dato&#09;ú  " Estado="  estado   dato&#09;ú  " Pais="  pais   dato&#09;ú  " CodigoPostal="  codigopostal   dato&#09;ú  " />
+        </ns1:Ubicacion>
+      </ns1:Ubicaciones>
+      <ns1:Mercancias PesoBrutoTotal="  pesobrutototal   dato&#09;ú  " UnidadPeso="  unidadpeso   dato&#09;ú  " PesoNetoTotal="  pesonetototal   dato&#09;ú  " NumTotalMercancias="  numtotalmercancias   dato&#09;ú  " CargoPorTasacion="  cargoportasacion   dato&#09;ú  ">
+        <ns1:Mercancia BienesTransp="  bienestransp   dato&#09;ú  " ClaveSTCC="  clavestcc   dato&#09;ú  " Descripcion="  descripcion   dato&#09;ú  " Cantidad="  cantidad   dato&#09;ú  " ClaveUnidad="  claveunidad   dato&#09;ú  " Unidad="  unidad   dato&#09;ú  " Dimensiones="  dimensiones   dato&#09;ú  " MaterialPeligroso="  materialpeligroso   dato&#09;ú  " CveMaterialPeligroso="  cvematerialpeligroso   dato&#09;ú  " Embalaje="  embalaje   dato&#09;ú  " DescripEmbalaje="  descripembalaje   dato&#09;ú  " PesoEnKg="  pesoenkg   dato&#09;ú  " ValorMercancia="  valormercancia   dato&#09;ú  " Moneda="  moneda   dato&#09;ú  " FraccionArancelaria="  fraccionarancelaria   dato&#09;ú  " UUIDComercioExt="  uuidcomercioext   dato&#09;ú  ">
+          <ns1:Pedimentos Pedimento="  pedimento   dato&#09;ú  " />
+          <ns1:GuiasIdentificacion NumeroGuiaIdentificacion="  numeroguiaidentificacion   dato&#09;ú  " DescripGuiaIdentificacion="  descripguiaidentificacion   dato&#09;ú  " PesoGuiaIdentificacion="  pesoguiaidentificacion   dato&#09;ú  " />
+          <ns1:CantidadTransporta Cantidad="  cantidad   dato&#09;ú  " IDOrigen="  idorigen   dato&#09;ú  " IDDestino="  iddestino   dato&#09;ú  " CvesTransporte="  cvestransporte   dato&#09;ú  " />
+          <ns1:DetalleMercancia UnidadPesoMerc="  unidadpesomerc   dato&#09;ú  " PesoBruto="  pesobruto   dato&#09;ú  " PesoNeto="  pesoneto   dato&#09;ú  " PesoTara="  pesotara   dato&#09;ú  " NumPiezas="  numpiezas   dato&#09;ú  " />
+        </ns1:Mercancia>
+        <ns1:Autotransporte PermSCT="  permsct   dato&#09;ú  " NumPermisoSCT="  numpermisosct   dato&#09;ú  ">
+          <ns1:IdentificacionVehicular ConfigVehicular="  configvehicular   dato&#09;ú  " PlacaVM="  placavm   dato&#09;ú  " AnioModeloVM="  aniomodelovm   dato&#09;ú  " />
+          <ns1:Seguros AseguraRespCivil="  asegurarespcivil   dato&#09;ú  " PolizaRespCivil="  polizarespcivil   dato&#09;ú  " AseguraMedAmbiente="  aseguramedambiente   dato&#09;ú  " PolizaMedAmbiente="  polizamedambiente   dato&#09;ú  " AseguraCarga="  aseguracarga   dato&#09;ú  " PolizaCarga="  polizacarga   dato&#09;ú  " PrimaSeguro="  primaseguro   dato&#09;ú  " />
+          <ns1:Remolques>
+            <ns1:Remolque SubTipoRem="  subtiporem   dato&#09;ú  " Placa="  placa   dato&#09;ú  " />
+          </ns1:Remolques>
+        </ns1:Autotransporte>
+        <ns1:TransporteMaritimo PermSCT="  permsct   dato&#09;ú  " NumPermisoSCT="  numpermisosct   dato&#09;ú  " NombreAseg="  nombreaseg   dato&#09;ú  " NumPolizaSeguro="  numpolizaseguro   dato&#09;ú  " TipoEmbarcacion="  tipoembarcacion   dato&#09;ú  " Matricula="  matricula   dato&#09;ú  " NumeroOMI="  numeroomi   dato&#09;ú  " AnioEmbarcacion="  anioembarcacion   dato&#09;ú  " NombreEmbarc="  nombreembarc   dato&#09;ú  " NacionalidadEmbarc="  nacionalidadembarc   dato&#09;ú  " UnidadesDeArqBruto="  unidadesdearqbruto   dato&#09;ú  " TipoCarga="  tipocarga   dato&#09;ú  " NumCertITC="  numcertitc   dato&#09;ú  " Eslora="  eslora   dato&#09;ú  " Manga="  manga   dato&#09;ú  " Calado="  calado   dato&#09;ú  " LineaNaviera="  lineanaviera   dato&#09;ú  " NombreAgenteNaviero="  nombreagentenaviero   dato&#09;ú  " NumAutorizacionNaviero="  numautorizacionnaviero   dato&#09;ú  " NumViaje="  numviaje   dato&#09;ú  " NumConocEmbarc="  numconocembarc   dato&#09;ú  ">
+          <ns1:Contenedor MatriculaContenedor="  matriculacontenedor   dato&#09;ú  " TipoContenedor="  tipocontenedor   dato&#09;ú  " NumPrecinto="  numprecinto   dato&#09;ú  " />
+        </ns1:TransporteMaritimo>
+        <ns1:TransporteAereo PermSCT="  permsct   dato&#09;ú  " NumPermisoSCT="  numpermisosct   dato&#09;ú  " MatriculaAeronave="  matriculaaeronave   dato&#09;ú  " NombreAseg="  nombreaseg   dato&#09;ú  " NumPolizaSeguro="  numpolizaseguro   dato&#09;ú  " NumeroGuia="  numeroguia   dato&#09;ú  " LugarContrato="  lugarcontrato   dato&#09;ú  " CodigoTransportista="  codigotransportista   dato&#09;ú  " RFCEmbarcador="  rfcembarcador   dato&#09;ú  " NumRegIdTribEmbarc="  numregidtribembarc   dato&#09;ú  " ResidenciaFiscalEmbarc="  residenciafiscalembarc   dato&#09;ú  " NombreEmbarcador="  nombreembarcador   dato&#09;ú  " />
+        <ns1:TransporteFerroviario TipoDeServicio="  tipodeservicio   dato&#09;ú  " TipoDeTrafico="  tipodetrafico   dato&#09;ú  " NombreAseg="  nombreaseg   dato&#09;ú  " NumPolizaSeguro="  numpolizaseguro   dato&#09;ú  ">
+          <ns1:DerechosDePaso TipoDerechoDePaso="  tipoderechodepaso   dato&#09;ú  " KilometrajePagado="  kilometrajepagado   dato&#09;ú  " />
+          <ns1:Carro TipoCarro="  tipocarro   dato&#09;ú  " MatriculaCarro="  matriculacarro   dato&#09;ú  " GuiaCarro="  guiacarro   dato&#09;ú  " ToneladasNetasCarro="  toneladasnetascarro   dato&#09;ú  ">
+            <ns1:Contenedor TipoContenedor="  tipocontenedor   dato&#09;ú  " PesoContenedorVacio="  pesocontenedorvacio   dato&#09;ú  " PesoNetoMercancia="  pesonetomercancia   dato&#09;ú  " />
+          </ns1:Carro>
+        </ns1:TransporteFerroviario>
+      </ns1:Mercancias>
+      <ns1:FiguraTransporte>
+        <ns1:TiposFigura TipoFigura="  tipofigura   dato&#09;ú  " RFCFigura="  rfcfigura   dato&#09;ú  " NumLicencia="  numlicencia   dato&#09;ú  " NombreFigura="  nombrefigura   dato&#09;ú  " NumRegIdTribFigura="  numregidtribfigura   dato&#09;ú  " ResidenciaFiscalFigura="  residenciafiscalfigura   dato&#09;ú  ">
+          <ns1:PartesTransporte ParteTransporte="  partetransporte   dato&#09;ú  " />
+          <ns1:Domicilio Calle="  calle   dato&#09;ú  " NumeroExterior="  numeroexterior   dato&#09;ú  " NumeroInterior="  numerointerior   dato&#09;ú  " Colonia="  colonia   dato&#09;ú  " Localidad="  localidad   dato&#09;ú  " Referencia="  referencia   dato&#09;ú  " Municipio="  municipio   dato&#09;ú  " Estado="  estado   dato&#09;ú  " Pais="  pais   dato&#09;ú  " CodigoPostal="  codigopostal   dato&#09;ú  " />
+        </ns1:TiposFigura>
+      </ns1:FiguraTransporte>
+    </ns1:CartaPorte>
+    <ns2:CartaPorte Version="  version   dato&#09;ú  " TranspInternac="  transpinternac   dato&#09;ú  " EntradaSalidaMerc="  entradasalidamerc   dato&#09;ú  " ViaEntradaSalida="  viaentradasalida   dato&#09;ú  " TotalDistRec="  totaldistrec   dato&#09;ú  ">
+      <ns2:Ubicaciones>
+        <ns2:Ubicacion TipoEstacion="  tipoestacion   dato&#09;ú  " DistanciaRecorrida="  distanciarecorrida   dato&#09;ú  ">
+          <ns2:Origen IDOrigen="  idorigen   dato&#09;ú  " RFCRemitente="  rfcremitente   dato&#09;ú  " NombreRemitente="  nombreremitente   dato&#09;ú  " NumRegIdTrib="  numregidtrib   dato&#09;ú  " ResidenciaFiscal="  residenciafiscal   dato&#09;ú  " NumEstacion="  numestacion   dato&#09;ú  " NombreEstacion="  nombreestacion   dato&#09;ú  " NavegacionTrafico="  navegaciontrafico   dato&#09;ú  " FechaHoraSalida="  fechahorasalida   dato&#09;ú  " />
+          <ns2:Destino IDDestino="  iddestino   dato&#09;ú  " RFCDestinatario="  rfcdestinatario   dato&#09;ú  " NombreDestinatario="  nombredestinatario   dato&#09;ú  " NumRegIdTrib="  numregidtrib   dato&#09;ú  " ResidenciaFiscal="  residenciafiscal   dato&#09;ú  " NumEstacion="  numestacion   dato&#09;ú  " NombreEstacion="  nombreestacion   dato&#09;ú  " NavegacionTrafico="  navegaciontrafico   dato&#09;ú  " FechaHoraProgLlegada="  fechahoraprogllegada   dato&#09;ú  " />
+          <ns2:Domicilio Calle="  calle   dato&#09;ú  " NumeroExterior="  numeroexterior   dato&#09;ú  " NumeroInterior="  numerointerior   dato&#09;ú  " Colonia="  colonia   dato&#09;ú  " Localidad="  localidad   dato&#09;ú  " Referencia="  referencia   dato&#09;ú  " Municipio="  municipio   dato&#09;ú  " Estado="  estado   dato&#09;ú  " Pais="  pais   dato&#09;ú  " CodigoPostal="  codigopostal   dato&#09;ú  " />
+        </ns2:Ubicacion>
+      </ns2:Ubicaciones>
+      <ns2:Mercancias PesoBrutoTotal="  pesobrutototal   dato&#09;ú  " UnidadPeso="  unidadpeso   dato&#09;ú  " PesoNetoTotal="  pesonetototal   dato&#09;ú  " NumTotalMercancias="  numtotalmercancias   dato&#09;ú  " CargoPorTasacion="  cargoportasacion   dato&#09;ú  ">
+        <ns2:Mercancia BienesTransp="  bienestransp   dato&#09;ú  " ClaveSTCC="  clavestcc   dato&#09;ú  " Descripcion="  descripcion   dato&#09;ú  " Cantidad="  cantidad   dato&#09;ú  " ClaveUnidad="  claveunidad   dato&#09;ú  " Unidad="  unidad   dato&#09;ú  " Dimensiones="  dimensiones   dato&#09;ú  " MaterialPeligroso="  materialpeligroso   dato&#09;ú  " CveMaterialPeligroso="  cvematerialpeligroso   dato&#09;ú  " Embalaje="  embalaje   dato&#09;ú  " DescripEmbalaje="  descripembalaje   dato&#09;ú  " PesoEnKg="  pesoenkg   dato&#09;ú  " ValorMercancia="  valormercancia   dato&#09;ú  " Moneda="  moneda   dato&#09;ú  " FraccionArancelaria="  fraccionarancelaria   dato&#09;ú  " UUIDComercioExt="  uuidcomercioext   dato&#09;ú  ">
+          <ns2:CantidadTransporta Cantidad="  cantidad   dato&#09;ú  " IDOrigen="  idorigen   dato&#09;ú  " IDDestino="  iddestino   dato&#09;ú  " CvesTransporte="  cvestransporte   dato&#09;ú  " />
+          <ns2:DetalleMercancia UnidadPeso="  unidadpeso   dato&#09;ú  " PesoBruto="  pesobruto   dato&#09;ú  " PesoNeto="  pesoneto   dato&#09;ú  " PesoTara="  pesotara   dato&#09;ú  " NumPiezas="  numpiezas   dato&#09;ú  " />
+        </ns2:Mercancia>
+        <ns2:AutotransporteFederal PermSCT="  permsct   dato&#09;ú  " NumPermisoSCT="  numpermisosct   dato&#09;ú  " NombreAseg="  nombreaseg   dato&#09;ú  " NumPolizaSeguro="  numpolizaseguro   dato&#09;ú  ">
+          <ns2:IdentificacionVehicular ConfigVehicular="  configvehicular   dato&#09;ú  " PlacaVM="  placavm   dato&#09;ú  " AnioModeloVM="  aniomodelovm   dato&#09;ú  " />
+          <ns2:Remolques>
+            <ns2:Remolque SubTipoRem="  subtiporem   dato&#09;ú  " Placa="  placa   dato&#09;ú  " />
+          </ns2:Remolques>
+        </ns2:AutotransporteFederal>
+        <ns2:TransporteMaritimo PermSCT="  permsct   dato&#09;ú  " NumPermisoSCT="  numpermisosct   dato&#09;ú  " NombreAseg="  nombreaseg   dato&#09;ú  " NumPolizaSeguro="  numpolizaseguro   dato&#09;ú  " TipoEmbarcacion="  tipoembarcacion   dato&#09;ú  " Matricula="  matricula   dato&#09;ú  " NumeroOMI="  numeroomi   dato&#09;ú  " AnioEmbarcacion="  anioembarcacion   dato&#09;ú  " NombreEmbarc="  nombreembarc   dato&#09;ú  " NacionalidadEmbarc="  nacionalidadembarc   dato&#09;ú  " UnidadesDeArqBruto="  unidadesdearqbruto   dato&#09;ú  " TipoCarga="  tipocarga   dato&#09;ú  " NumCertITC="  numcertitc   dato&#09;ú  " Eslora="  eslora   dato&#09;ú  " Manga="  manga   dato&#09;ú  " Calado="  calado   dato&#09;ú  " LineaNaviera="  lineanaviera   dato&#09;ú  " NombreAgenteNaviero="  nombreagentenaviero   dato&#09;ú  " NumAutorizacionNaviero="  numautorizacionnaviero   dato&#09;ú  " NumViaje="  numviaje   dato&#09;ú  " NumConocEmbarc="  numconocembarc   dato&#09;ú  ">
+          <ns2:Contenedor MatriculaContenedor="  matriculacontenedor   dato&#09;ú  " TipoContenedor="  tipocontenedor   dato&#09;ú  " NumPrecinto="  numprecinto   dato&#09;ú  " />
+        </ns2:TransporteMaritimo>
+        <ns2:TransporteAereo PermSCT="  permsct   dato&#09;ú  " NumPermisoSCT="  numpermisosct   dato&#09;ú  " MatriculaAeronave="  matriculaaeronave   dato&#09;ú  " NombreAseg="  nombreaseg   dato&#09;ú  " NumPolizaSeguro="  numpolizaseguro   dato&#09;ú  " NumeroGuia="  numeroguia   dato&#09;ú  " LugarContrato="  lugarcontrato   dato&#09;ú  " RFCTransportista="  rfctransportista   dato&#09;ú  " CodigoTransportista="  codigotransportista   dato&#09;ú  " NumRegIdTribTranspor="  numregidtribtranspor   dato&#09;ú  " ResidenciaFiscalTranspor="  residenciafiscaltranspor   dato&#09;ú  " NombreTransportista="  nombretransportista   dato&#09;ú  " RFCEmbarcador="  rfcembarcador   dato&#09;ú  " NumRegIdTribEmbarc="  numregidtribembarc   dato&#09;ú  " ResidenciaFiscalEmbarc="  residenciafiscalembarc   dato&#09;ú  " NombreEmbarcador="  nombreembarcador   dato&#09;ú  " />
+        <ns2:TransporteFerroviario TipoDeServicio="  tipodeservicio   dato&#09;ú  " NombreAseg="  nombreaseg   dato&#09;ú  " NumPolizaSeguro="  numpolizaseguro   dato&#09;ú  " Concesionario="  concesionario   dato&#09;ú  ">
+          <ns2:DerechosDePaso TipoDerechoDePaso="  tipoderechodepaso   dato&#09;ú  " KilometrajePagado="  kilometrajepagado   dato&#09;ú  " />
+          <ns2:Carro TipoCarro="  tipocarro   dato&#09;ú  " MatriculaCarro="  matriculacarro   dato&#09;ú  " GuiaCarro="  guiacarro   dato&#09;ú  " ToneladasNetasCarro="  toneladasnetascarro   dato&#09;ú  ">
+            <ns2:Contenedor TipoContenedor="  tipocontenedor   dato&#09;ú  " PesoContenedorVacio="  pesocontenedorvacio   dato&#09;ú  " PesoNetoMercancia="  pesonetomercancia   dato&#09;ú  " />
+          </ns2:Carro>
+        </ns2:TransporteFerroviario>
+      </ns2:Mercancias>
+      <ns2:FiguraTransporte CveTransporte="  cvetransporte   dato&#09;ú  ">
+        <ns2:Operadores>
+          <ns2:Operador RFCOperador="  rfcoperador   dato&#09;ú  " NumLicencia="  numlicencia   dato&#09;ú  " NombreOperador="  nombreoperador   dato&#09;ú  " NumRegIdTribOperador="  numregidtriboperador   dato&#09;ú  " ResidenciaFiscalOperador="  residenciafiscaloperador   dato&#09;ú  ">
+            <ns2:Domicilio Calle="  calle   dato&#09;ú  " NumeroExterior="  numeroexterior   dato&#09;ú  " NumeroInterior="  numerointerior   dato&#09;ú  " Colonia="  colonia   dato&#09;ú  " Localidad="  localidad   dato&#09;ú  " Referencia="  referencia   dato&#09;ú  " Municipio="  municipio   dato&#09;ú  " Estado="  estado   dato&#09;ú  " Pais="  pais   dato&#09;ú  " CodigoPostal="  codigopostal   dato&#09;ú  " />
+          </ns2:Operador>
+        </ns2:Operadores>
+        <ns2:Propietario RFCPropietario="  rfcpropietario   dato&#09;ú  " NombrePropietario="  nombrepropietario   dato&#09;ú  " NumRegIdTribPropietario="  numregidtribpropietario   dato&#09;ú  " ResidenciaFiscalPropietario="  residenciafiscalpropietario   dato&#09;ú  ">
+          <ns2:Domicilio Calle="  calle   dato&#09;ú  " NumeroExterior="  numeroexterior   dato&#09;ú  " NumeroInterior="  numerointerior   dato&#09;ú  " Colonia="  colonia   dato&#09;ú  " Localidad="  localidad   dato&#09;ú  " Referencia="  referencia   dato&#09;ú  " Municipio="  municipio   dato&#09;ú  " Estado="  estado   dato&#09;ú  " Pais="  pais   dato&#09;ú  " CodigoPostal="  codigopostal   dato&#09;ú  " />
+        </ns2:Propietario>
+        <ns2:Arrendatario RFCArrendatario="  rfcarrendatario   dato&#09;ú  " NombreArrendatario="  nombrearrendatario   dato&#09;ú  " NumRegIdTribArrendatario="  numregidtribarrendatario   dato&#09;ú  " ResidenciaFiscalArrendatario="  residenciafiscalarrendatario   dato&#09;ú  ">
+          <ns2:Domicilio Calle="  calle   dato&#09;ú  " NumeroExterior="  numeroexterior   dato&#09;ú  " NumeroInterior="  numerointerior   dato&#09;ú  " Colonia="  colonia   dato&#09;ú  " Localidad="  localidad   dato&#09;ú  " Referencia="  referencia   dato&#09;ú  " Municipio="  municipio   dato&#09;ú  " Estado="  estado   dato&#09;ú  " Pais="  pais   dato&#09;ú  " CodigoPostal="  codigopostal   dato&#09;ú  " />
+        </ns2:Arrendatario>
+        <ns2:Notificado RFCNotificado="  rfcnotificado   dato&#09;ú  " NombreNotificado="  nombrenotificado   dato&#09;ú  " NumRegIdTribNotificado="  numregidtribnotificado   dato&#09;ú  " ResidenciaFiscalNotificado="  residenciafiscalnotificado   dato&#09;ú  ">
+          <ns2:Domicilio Calle="  calle   dato&#09;ú  " NumeroExterior="  numeroexterior   dato&#09;ú  " NumeroInterior="  numerointerior   dato&#09;ú  " Colonia="  colonia   dato&#09;ú  " Localidad="  localidad   dato&#09;ú  " Referencia="  referencia   dato&#09;ú  " Municipio="  municipio   dato&#09;ú  " Estado="  estado   dato&#09;ú  " Pais="  pais   dato&#09;ú  " CodigoPostal="  codigopostal   dato&#09;ú  " />
+        </ns2:Notificado>
+      </ns2:FiguraTransporte>
+    </ns2:CartaPorte>
+    <ns3:ComercioExterior Version="  version   dato&#09;ú  " MotivoTraslado="  motivotraslado   dato&#09;ú  " TipoOperacion="  tipooperacion   dato&#09;ú  " ClaveDePedimento="  clavedepedimento   dato&#09;ú  " CertificadoOrigen="  certificadoorigen   dato&#09;ú  " NumCertificadoOrigen="  numcertificadoorigen   dato&#09;ú  " NumeroExportadorConfiable="  numeroexportadorconfiable   dato&#09;ú  " Incoterm="  incoterm   dato&#09;ú  " Subdivision="  subdivision   dato&#09;ú  " Observaciones="  observaciones   dato&#09;ú  " TipoCambioUSD="  tipocambiousd   dato&#09;ú  " TotalUSD="  totalusd   dato&#09;ú  ">
+      <ns3:Emisor Curp="  curp   dato&#09;ú  ">
+        <ns3:Domicilio Calle="  calle   dato&#09;ú  " NumeroExterior="  numeroexterior   dato&#09;ú  " NumeroInterior="  numerointerior   dato&#09;ú  " Colonia="  colonia   dato&#09;ú  " Localidad="  localidad   dato&#09;ú  " Referencia="  referencia   dato&#09;ú  " Municipio="  municipio   dato&#09;ú  " Estado="  estado   dato&#09;ú  " Pais="  pais   dato&#09;ú  " CodigoPostal="  codigopostal   dato&#09;ú  " />
+      </ns3:Emisor>
+      <ns3:Propietario NumRegIdTrib="  numregidtrib   dato&#09;ú  " ResidenciaFiscal="  residenciafiscal   dato&#09;ú  " />
+      <ns3:Receptor NumRegIdTrib="  numregidtrib   dato&#09;ú  ">
+        <ns3:Domicilio Calle="  calle   dato&#09;ú  " NumeroExterior="  numeroexterior   dato&#09;ú  " NumeroInterior="  numerointerior   dato&#09;ú  " Colonia="  colonia   dato&#09;ú  " Localidad="  localidad   dato&#09;ú  " Referencia="  referencia   dato&#09;ú  " Municipio="  municipio   dato&#09;ú  " Estado="  estado   dato&#09;ú  " Pais="  pais   dato&#09;ú  " CodigoPostal="  codigopostal   dato&#09;ú  " />
+      </ns3:Receptor>
+      <ns3:Destinatario NumRegIdTrib="  numregidtrib   dato&#09;ú  " Nombre="  nombre   dato&#09;ú  ">
+        <ns3:Domicilio Calle="  calle   dato&#09;ú  " NumeroExterior="  numeroexterior   dato&#09;ú  " NumeroInterior="  numerointerior   dato&#09;ú  " Colonia="  colonia   dato&#09;ú  " Localidad="  localidad   dato&#09;ú  " Referencia="  referencia   dato&#09;ú  " Municipio="  municipio   dato&#09;ú  " Estado="  estado   dato&#09;ú  " Pais="  pais   dato&#09;ú  " CodigoPostal="  codigopostal   dato&#09;ú  " />
+      </ns3:Destinatario>
+      <ns3:Mercancias>
+        <ns3:Mercancia NoIdentificacion="  noidentificacion   dato&#09;ú  " FraccionArancelaria="  fraccionarancelaria   dato&#09;ú  " CantidadAduana="  cantidadaduana   dato&#09;ú  " UnidadAduana="  unidadaduana   dato&#09;ú  " ValorUnitarioAduana="  valorunitarioaduana   dato&#09;ú  " ValorDolares="  valordolares   dato&#09;ú  ">
+          <ns3:DescripcionesEspecificas Marca="  marca   dato&#09;ú  " Modelo="  modelo   dato&#09;ú  " SubModelo="  submodelo   dato&#09;ú  " NumeroSerie="  numeroserie   dato&#09;ú  " />
+        </ns3:Mercancia>
+      </ns3:Mercancias>
+    </ns3:ComercioExterior>
+    <ns4:ConsumoDeCombustibles version="  version   dato&#09;ú  " tipoOperacion="  tipooperacion   dato&#09;ú  " numeroDeCuenta="  numerodecuenta   dato&#09;ú  " subTotal="  subtotal   dato&#09;ú  " total="  total   dato&#09;ú  ">
+      <ns4:Conceptos>
+        <ns4:ConceptoConsumoDeCombustibles identificador="  identificador   dato&#09;ú  " fecha="  fecha   dato&#09;ú  " rfc="  rfc   dato&#09;ú  " claveEstacion="  claveestacion   dato&#09;ú  " tipoCombustible="  tipocombustible   dato&#09;ú  " cantidad="  cantidad   dato&#09;ú  " nombreCombustible="  nombrecombustible   dato&#09;ú  " folioOperacion="  foliooperacion   dato&#09;ú  " valorUnitario="  valorunitario   dato&#09;ú  " importe="  importe   dato&#09;ú  ">
+          <ns4:Determinados>
+            <ns4:Determinado impuesto="  impuesto   dato&#09;ú  " tasaOCuota="  tasaocuota   dato&#09;ú  " importe="  importe   dato&#09;ú  " />
+          </ns4:Determinados>
+        </ns4:ConceptoConsumoDeCombustibles>
+      </ns4:Conceptos>
+    </ns4:ConsumoDeCombustibles>
+    <ns5:EstadoDeCuentaCombustible Version="  version   dato&#09;ú  " TipoOperacion="  tipooperacion   dato&#09;ú  " NumeroDeCuenta="  numerodecuenta   dato&#09;ú  " SubTotal="  subtotal   dato&#09;ú  " Total="  total   dato&#09;ú  ">
+      <ns5:Conceptos>
+        <ns5:ConceptoEstadoDeCuentaCombustible Identificador="  identificador   dato&#09;ú  " Fecha="  fecha   dato&#09;ú  " Rfc="  rfc   dato&#09;ú  " ClaveEstacion="  claveestacion   dato&#09;ú  " Cantidad="  cantidad   dato&#09;ú  " TipoCombustible="  tipocombustible   dato&#09;ú  " Unidad="  unidad   dato&#09;ú  " NombreCombustible="  nombrecombustible   dato&#09;ú  " FolioOperacion="  foliooperacion   dato&#09;ú  " ValorUnitario="  valorunitario   dato&#09;ú  " Importe="  importe   dato&#09;ú  ">
+          <ns5:Traslados>
+            <ns5:Traslado Impuesto="  impuesto   dato&#09;ú  " TasaOCuota="  tasaocuota   dato&#09;ú  " Importe="  importe   dato&#09;ú  " />
+          </ns5:Traslados>
+        </ns5:ConceptoEstadoDeCuentaCombustible>
+      </ns5:Conceptos>
+    </ns5:EstadoDeCuentaCombustible>
+    <ns6:EstadoDeCuentaCombustible Version="  version   dato&#09;ú  " TipoOperacion="  tipooperacion   dato&#09;ú  " NumeroDeCuenta="  numerodecuenta   dato&#09;ú  " SubTotal="  subtotal   dato&#09;ú  " Total="  total   dato&#09;ú  ">
+      <ns6:Conceptos>
+        <ns6:ConceptoEstadoDeCuentaCombustible Identificador="  identificador   dato&#09;ú  " Fecha="  fecha   dato&#09;ú  " Rfc="  rfc   dato&#09;ú  " ClaveEstacion="  claveestacion   dato&#09;ú  " TAR="  tar   dato&#09;ú  " Cantidad="  cantidad   dato&#09;ú  " NoIdentificacion="  noidentificacion   dato&#09;ú  " Unidad="  unidad   dato&#09;ú  " NombreCombustible="  nombrecombustible   dato&#09;ú  " FolioOperacion="  foliooperacion   dato&#09;ú  " ValorUnitario="  valorunitario   dato&#09;ú  " Importe="  importe   dato&#09;ú  ">
+          <ns6:Traslados>
+            <ns6:Traslado Impuesto="  impuesto   dato&#09;ú  " TasaoCuota="  tasaocuota   dato&#09;ú  " Importe="  importe   dato&#09;ú  " />
+          </ns6:Traslados>
+        </ns6:ConceptoEstadoDeCuentaCombustible>
+      </ns6:Conceptos>
+    </ns6:EstadoDeCuentaCombustible>
+    <ns7:GastosHidrocarburos Version="  version   dato&#09;ú  " NumeroContrato="  numerocontrato   dato&#09;ú  " AreaContractual="  areacontractual   dato&#09;ú  ">
+      <ns7:Erogacion TipoErogacion="  tipoerogacion   dato&#09;ú  " MontocuErogacion="  montocuerogacion   dato&#09;ú  " Porcentaje="  porcentaje   dato&#09;ú  ">
+        <ns7:DocumentoRelacionado OrigenErogacion="  origenerogacion   dato&#09;ú  " FolioFiscalVinculado="  foliofiscalvinculado   dato&#09;ú  " RFCProveedor="  rfcproveedor   dato&#09;ú  " MontoTotalIVA="  montototaliva   dato&#09;ú  " MontoRetencionISR="  montoretencionisr   dato&#09;ú  " MontoRetencionIVA="  montoretencioniva   dato&#09;ú  " MontoRetencionOtrosImpuestos="  montoretencionotrosimpuestos   dato&#09;ú  " NumeroPedimentoVinculado="  numeropedimentovinculado   dato&#09;ú  " ClavePedimentoVinculado="  clavepedimentovinculado   dato&#09;ú  " ClavePagoPedimentoVinculado="  clavepagopedimentovinculado   dato&#09;ú  " MontoIVAPedimento="  montoivapedimento   dato&#09;ú  " OtrosImpuestosPagadosPedimento="  otrosimpuestospagadospedimento   dato&#09;ú  " FechaFolioFiscalVinculado="  fechafoliofiscalvinculado   dato&#09;ú  " Mes="  mes   dato&#09;ú  " MontoTotalErogaciones="  montototalerogaciones   dato&#09;ú  " />
+        <ns7:Actividades ActividadRelacionada="  actividadrelacionada   dato&#09;ú  ">
+          <ns7:SubActividades SubActividadRelacionada="  subactividadrelacionada   dato&#09;ú  ">
+            <ns7:Tareas TareaRelacionada="  tarearelacionada   dato&#09;ú  " />
+          </ns7:SubActividades>
+        </ns7:Actividades>
+        <ns7:CentroCostos Campo="  campo   dato&#09;ú  ">
+          <ns7:Yacimientos Yacimiento="  yacimiento   dato&#09;ú  ">
+            <ns7:Pozos Pozo="  pozo   dato&#09;ú  " />
+          </ns7:Yacimientos>
+        </ns7:CentroCostos>
+      </ns7:Erogacion>
+    </ns7:GastosHidrocarburos>
+    <ns8:IngresosHidrocarburos Version="  version   dato&#09;ú  " NumeroContrato="  numerocontrato   dato&#09;ú  " ContraprestacionPagadaOperador="  contraprestacionpagadaoperador   dato&#09;ú  " Porcentaje="  porcentaje   dato&#09;ú  ">
+      <ns8:DocumentoRelacionado FolioFiscalVinculado="  foliofiscalvinculado   dato&#09;ú  " FechaFolioFiscalVinculado="  fechafoliofiscalvinculado   dato&#09;ú  " Mes="  mes   dato&#09;ú  " />
+    </ns8:IngresosHidrocarburos>
+    <ns9:Pagos Version="  version   dato&#09;ú  ">
+      <ns9:Pago FechaPago="  fechapago   dato&#09;ú  " FormaDePagoP="  formadepagop   dato&#09;ú  " MonedaP="  monedap   dato&#09;ú  " TipoCambioP="  tipocambiop   dato&#09;ú  " Monto="  monto   dato&#09;ú  " NumOperacion="  numoperacion   dato&#09;ú  " RfcEmisorCtaOrd="  rfcemisorctaord   dato&#09;ú  " NomBancoOrdExt="  nombancoordext   dato&#09;ú  " CtaOrdenante="  ctaordenante   dato&#09;ú  " RfcEmisorCtaBen="  rfcemisorctaben   dato&#09;ú  " CtaBeneficiario="  ctabeneficiario   dato&#09;ú  " TipoCadPago="  tipocadpago   dato&#09;ú  " CertPago="  certpago   dato&#09;ú  " CadPago="  cadpago   dato&#09;ú  " SelloPago="  sellopago   dato&#09;ú  ">
+        <ns9:DoctoRelacionado IdDocumento="  iddocumento   dato&#09;ú  " Serie="  serie   dato&#09;ú  " Folio="  folio   dato&#09;ú  " MonedaDR="  monedadr   dato&#09;ú  " TipoCambioDR="  tipocambiodr   dato&#09;ú  " MetodoDePagoDR="  metododepagodr   dato&#09;ú  " NumParcialidad="  numparcialidad   dato&#09;ú  " ImpSaldoAnt="  impsaldoant   dato&#09;ú  " ImpPagado="  imppagado   dato&#09;ú  " ImpSaldoInsoluto="  impsaldoinsoluto   dato&#09;ú  " />
+        <ns9:Impuestos TotalImpuestosRetenidos="  totalimpuestosretenidos   dato&#09;ú  " TotalImpuestosTrasladados="  totalimpuestostrasladados   dato&#09;ú  ">
+          <ns9:Retenciones>
+            <ns9:Retencion Impuesto="  impuesto   dato&#09;ú  " Importe="  importe   dato&#09;ú  " />
+          </ns9:Retenciones>
+          <ns9:Traslados>
+            <ns9:Traslado Impuesto="  impuesto   dato&#09;ú  " TipoFactor="  tipofactor   dato&#09;ú  " TasaOCuota="  tasaocuota   dato&#09;ú  " Importe="  importe   dato&#09;ú  " />
+          </ns9:Traslados>
+        </ns9:Impuestos>
+      </ns9:Pago>
+    </ns9:Pagos>
+    <ns10:TuristaPasajeroExtranjero version="  version   dato&#09;ú  " fechadeTransito="  fechadetransito   dato&#09;ú  " tipoTransito="  tipotransito   dato&#09;ú  ">
+      <ns10:datosTransito Via="  via   dato&#09;ú  " TipoId="  tipoid   dato&#09;ú  " NumeroId="  numeroid   dato&#09;ú  " Nacionalidad="  nacionalidad   dato&#09;ú  " EmpresaTransporte="  empresatransporte   dato&#09;ú  " IdTransporte="  idtransporte   dato&#09;ú  " />
+    </ns10:TuristaPasajeroExtranjero>
+    <ns11:Aerolineas Version="  version   dato&#09;ú  " TUA="  tua   dato&#09;ú  ">
+      <ns11:OtrosCargos TotalCargos="  totalcargos   dato&#09;ú  ">
+        <ns11:Cargo CodigoCargo="  codigocargo   dato&#09;ú  " Importe="  importe   dato&#09;ú  " />
+      </ns11:OtrosCargos>
+    </ns11:Aerolineas>
+    <ns12:obrasarteantiguedades Version="  version   dato&#09;ú  " TipoBien="  tipobien   dato&#09;ú  " OtrosTipoBien="  otrostipobien   dato&#09;ú  " TituloAdquirido="  tituloadquirido   dato&#09;ú  " OtrosTituloAdquirido="  otrostituloadquirido   dato&#09;ú  " Subtotal="  subtotal   dato&#09;ú  " IVA="  iva   dato&#09;ú  " FechaAdquisicion="  fechaadquisicion   dato&#09;ú  " CaracterísticasDeObraoPieza="  característicasdeobraopieza   dato&#09;ú  " />
+    <ns13:certificadodedestruccion Version="  version   dato&#09;ú  " Serie="  serie   dato&#09;ú  " NumFolDesVeh="  numfoldesveh   dato&#09;ú  ">
+      <ns13:VehiculoDestruido Marca="  marca   dato&#09;ú  " TipooClase="  tipooclase   dato&#09;ú  " Año="  año   dato&#09;ú  " Modelo="  modelo   dato&#09;ú  " NIV="  niv   dato&#09;ú  " NumSerie="  numserie   dato&#09;ú  " NumPlacas="  numplacas   dato&#09;ú  " NumMotor="  nummotor   dato&#09;ú  " NumFolTarjCir="  numfoltarjcir   dato&#09;ú  " />
+      <ns13:InformacionAduanera NumPedImp="  numpedimp   dato&#09;ú  " Fecha="  fecha   dato&#09;ú  " Aduana="  aduana   dato&#09;ú  " />
+    </ns13:certificadodedestruccion>
+    <ns14:ConsumoDeCombustibles version="  version   dato&#09;ú  " tipoOperacion="  tipooperacion   dato&#09;ú  " numeroDeCuenta="  numerodecuenta   dato&#09;ú  " subTotal="  subtotal   dato&#09;ú  " total="  total   dato&#09;ú  ">
+      <ns14:Conceptos>
+        <ns14:ConceptoConsumoDeCombustibles identificador="  identificador   dato&#09;ú  " fecha="  fecha   dato&#09;ú  " rfc="  rfc   dato&#09;ú  " claveEstacion="  claveestacion   dato&#09;ú  " cantidad="  cantidad   dato&#09;ú  " nombreCombustible="  nombrecombustible   dato&#09;ú  " folioOperacion="  foliooperacion   dato&#09;ú  " valorUnitario="  valorunitario   dato&#09;ú  " importe="  importe   dato&#09;ú  ">
+          <ns14:Determinados>
+            <ns14:Determinado impuesto="  impuesto   dato&#09;ú  " tasa="  tasa   dato&#09;ú  " importe="  importe   dato&#09;ú  " />
+          </ns14:Determinados>
+        </ns14:ConceptoConsumoDeCombustibles>
+      </ns14:Conceptos>
+    </ns14:ConsumoDeCombustibles>
+    <ns15:detallista documentStructureVersion="  documentstructureversion   dato&#09;ú  ">
+      <ns15:orderIdentification>
+        <ns15:referenceIdentification />
+        <ns15:ReferenceDate />
+      </ns15:orderIdentification>
+      <ns15:buyer>
+        <ns15:gln />
+      </ns15:buyer>
+      <ns15:seller>
+        <ns15:gln />
+        <ns15:alternatePartyIdentification />
+      </ns15:seller>
+      <ns15:totalAmount>
+        <ns15:Amount />
+      </ns15:totalAmount>
+      <ns15:TotalAllowanceCharge>
+        <ns15:specialServicesType />
+        <ns15:Amount />
+      </ns15:TotalAllowanceCharge>
+    </ns15:detallista>
+    <ns16:Divisas version="  version   dato&#09;ú  " tipoOperacion="  tipooperacion   dato&#09;ú  " />
+    <ns17:Donatarias version="  version   dato&#09;ú  " noAutorizacion="  noautorizacion   dato&#09;ú  " fechaAutorizacion="  fechaautorizacion   dato&#09;ú  " leyenda="  leyenda   dato&#09;ú  " />
+    <ns18:instEducativas version="  version   dato&#09;ú  " nombreAlumno="  nombrealumno   dato&#09;ú  " CURP="  curp   dato&#09;ú  " nivelEducativo="  niveleducativo   dato&#09;ú  " autRVOE="  autrvoe   dato&#09;ú  " rfcPago="  rfcpago   dato&#09;ú  " />
+    <ns19:ImpuestosLocales version="  version   dato&#09;ú  " TotaldeRetenciones="  totalderetenciones   dato&#09;ú  " TotaldeTraslados="  totaldetraslados   dato&#09;ú  ">
+      <ns19:RetencionesLocales ImpLocRetenido="  implocretenido   dato&#09;ú  " TasadeRetencion="  tasaderetencion   dato&#09;ú  " Importe="  importe   dato&#09;ú  " />
+      <ns19:TrasladosLocales ImpLocTrasladado="  imploctrasladado   dato&#09;ú  " TasadeTraslado="  tasadetraslado   dato&#09;ú  " Importe="  importe   dato&#09;ú  " />
+    </ns19:ImpuestosLocales>
+    <ns20:INE Version="  version   dato&#09;ú  " TipoProceso="  tipoproceso   dato&#09;ú  " TipoComite="  tipocomite   dato&#09;ú  " IdContabilidad="  idcontabilidad   dato&#09;ú  ">
+      <ns20:Entidad ClaveEntidad="  claveentidad   dato&#09;ú  " Ambito="  ambito   dato&#09;ú  ">
+        <ns20:Contabilidad IdContabilidad="  idcontabilidad   dato&#09;ú  " />
+      </ns20:Entidad>
+    </ns20:INE>
+    <ns21:LeyendasFiscales version="  version   dato&#09;ú  ">
+      <ns21:Leyenda disposicionFiscal="  disposicionfiscal   dato&#09;ú  " norma="  norma   dato&#09;ú  " textoLeyenda="  textoleyenda   dato&#09;ú  " />
+    </ns21:LeyendasFiscales>
+    <ns22:Nomina Version="  version   dato&#09;ú  " TipoNomina="  tiponomina   dato&#09;ú  " FechaPago="  fechapago   dato&#09;ú  " FechaInicialPago="  fechainicialpago   dato&#09;ú  " FechaFinalPago="  fechafinalpago   dato&#09;ú  " NumDiasPagados="  numdiaspagados   dato&#09;ú  " TotalPercepciones="  totalpercepciones   dato&#09;ú  " TotalDeducciones="  totaldeducciones   dato&#09;ú  " TotalOtrosPagos="  totalotrospagos   dato&#09;ú  ">
+      <ns22:Emisor Curp="  curp   dato&#09;ú  " RegistroPatronal="  registropatronal   dato&#09;ú  " RfcPatronOrigen="  rfcpatronorigen   dato&#09;ú  ">
+        <ns22:EntidadSNCF OrigenRecurso="  origenrecurso   dato&#09;ú  " MontoRecursoPropio="  montorecursopropio   dato&#09;ú  " />
+      </ns22:Emisor>
+      <ns22:Receptor Curp="  curp   dato&#09;ú  " NumSeguridadSocial="  numseguridadsocial   dato&#09;ú  " FechaInicioRelLaboral="  fechainiciorellaboral   dato&#09;ú  " Antigüedad="  antigüedad   dato&#09;ú  " TipoContrato="  tipocontrato   dato&#09;ú  " Sindicalizado="  sindicalizado   dato&#09;ú  " TipoJornada="  tipojornada   dato&#09;ú  " TipoRegimen="  tiporegimen   dato&#09;ú  " NumEmpleado="  numempleado   dato&#09;ú  " Departamento="  departamento   dato&#09;ú  " Puesto="  puesto   dato&#09;ú  " RiesgoPuesto="  riesgopuesto   dato&#09;ú  " PeriodicidadPago="  periodicidadpago   dato&#09;ú  " Banco="  banco   dato&#09;ú  " CuentaBancaria="  cuentabancaria   dato&#09;ú  " SalarioBaseCotApor="  salariobasecotapor   dato&#09;ú  " SalarioDiarioIntegrado="  salariodiariointegrado   dato&#09;ú  " ClaveEntFed="  claveentfed   dato&#09;ú  ">
+        <ns22:SubContratacion RfcLabora="  rfclabora   dato&#09;ú  " PorcentajeTiempo="  porcentajetiempo   dato&#09;ú  " />
+      </ns22:Receptor>
+      <ns22:Percepciones TotalSueldos="  totalsueldos   dato&#09;ú  " TotalSeparacionIndemnizacion="  totalseparacionindemnizacion   dato&#09;ú  " TotalJubilacionPensionRetiro="  totaljubilacionpensionretiro   dato&#09;ú  " TotalGravado="  totalgravado   dato&#09;ú  " TotalExento="  totalexento   dato&#09;ú  ">
+        <ns22:Percepcion TipoPercepcion="  tipopercepcion   dato&#09;ú  " Clave="  clave   dato&#09;ú  " Concepto="  concepto   dato&#09;ú  " ImporteGravado="  importegravado   dato&#09;ú  " ImporteExento="  importeexento   dato&#09;ú  ">
+          <ns22:AccionesOTitulos ValorMercado="  valormercado   dato&#09;ú  " PrecioAlOtorgarse="  precioalotorgarse   dato&#09;ú  " />
+          <ns22:HorasExtra Dias="  dias   dato&#09;ú  " TipoHoras="  tipohoras   dato&#09;ú  " HorasExtra="  horasextra   dato&#09;ú  " ImportePagado="  importepagado   dato&#09;ú  " />
+        </ns22:Percepcion>
+        <ns22:JubilacionPensionRetiro TotalUnaExhibicion="  totalunaexhibicion   dato&#09;ú  " TotalParcialidad="  totalparcialidad   dato&#09;ú  " MontoDiario="  montodiario   dato&#09;ú  " IngresoAcumulable="  ingresoacumulable   dato&#09;ú  " IngresoNoAcumulable="  ingresonoacumulable   dato&#09;ú  " />
+        <ns22:SeparacionIndemnizacion TotalPagado="  totalpagado   dato&#09;ú  " NumAñosServicio="  numañosservicio   dato&#09;ú  " UltimoSueldoMensOrd="  ultimosueldomensord   dato&#09;ú  " IngresoAcumulable="  ingresoacumulable   dato&#09;ú  " IngresoNoAcumulable="  ingresonoacumulable   dato&#09;ú  " />
+      </ns22:Percepciones>
+      <ns22:Deducciones TotalOtrasDeducciones="  totalotrasdeducciones   dato&#09;ú  " TotalImpuestosRetenidos="  totalimpuestosretenidos   dato&#09;ú  ">
+        <ns22:Deduccion TipoDeduccion="  tipodeduccion   dato&#09;ú  " Clave="  clave   dato&#09;ú  " Concepto="  concepto   dato&#09;ú  " Importe="  importe   dato&#09;ú  " />
+      </ns22:Deducciones>
+      <ns22:OtrosPagos>
+        <ns22:OtroPago TipoOtroPago="  tipootropago   dato&#09;ú  " Clave="  clave   dato&#09;ú  " Concepto="  concepto   dato&#09;ú  " Importe="  importe   dato&#09;ú  ">
+          <ns22:SubsidioAlEmpleo SubsidioCausado="  subsidiocausado   dato&#09;ú  " />
+          <ns22:CompensacionSaldosAFavor SaldoAFavor="  saldoafavor   dato&#09;ú  " Año="  año   dato&#09;ú  " RemanenteSalFav="  remanentesalfav   dato&#09;ú  " />
+        </ns22:OtroPago>
+      </ns22:OtrosPagos>
+      <ns22:Incapacidades>
+        <ns22:Incapacidad DiasIncapacidad="  diasincapacidad   dato&#09;ú  " TipoIncapacidad="  tipoincapacidad   dato&#09;ú  " ImporteMonetario="  importemonetario   dato&#09;ú  " />
+      </ns22:Incapacidades>
+    </ns22:Nomina>
+    <ns23:NotariosPublicos Version="  version   dato&#09;ú  ">
+      <ns23:DescInmuebles>
+        <ns23:DescInmueble TipoInmueble="  tipoinmueble   dato&#09;ú  " Calle="  calle   dato&#09;ú  " NoExterior="  noexterior   dato&#09;ú  " NoInterior="  nointerior   dato&#09;ú  " Colonia="  colonia   dato&#09;ú  " Localidad="  localidad   dato&#09;ú  " Referencia="  referencia   dato&#09;ú  " Municipio="  municipio   dato&#09;ú  " Estado="  estado   dato&#09;ú  " Pais="  pais   dato&#09;ú  " CodigoPostal="  codigopostal   dato&#09;ú  " />
+      </ns23:DescInmuebles>
+      <ns23:DatosOperacion NumInstrumentoNotarial="  numinstrumentonotarial   dato&#09;ú  " FechaInstNotarial="  fechainstnotarial   dato&#09;ú  " MontoOperacion="  montooperacion   dato&#09;ú  " Subtotal="  subtotal   dato&#09;ú  " IVA="  iva   dato&#09;ú  " />
+      <ns23:DatosNotario CURP="  curp   dato&#09;ú  " NumNotaria="  numnotaria   dato&#09;ú  " EntidadFederativa="  entidadfederativa   dato&#09;ú  " Adscripcion="  adscripcion   dato&#09;ú  " />
+      <ns23:DatosEnajenante CoproSocConyugalE="  coprosocconyugale   dato&#09;ú  ">
+        <ns23:DatosUnEnajenante Nombre="  nombre   dato&#09;ú  " ApellidoPaterno="  apellidopaterno   dato&#09;ú  " ApellidoMaterno="  apellidomaterno   dato&#09;ú  " RFC="  rfc   dato&#09;ú  " CURP="  curp   dato&#09;ú  " />
+        <ns23:DatosEnajenantesCopSC>
+          <ns23:DatosEnajenanteCopSC Nombre="  nombre   dato&#09;ú  " ApellidoPaterno="  apellidopaterno   dato&#09;ú  " ApellidoMaterno="  apellidomaterno   dato&#09;ú  " RFC="  rfc   dato&#09;ú  " CURP="  curp   dato&#09;ú  " Porcentaje="  porcentaje   dato&#09;ú  " />
+        </ns23:DatosEnajenantesCopSC>
+      </ns23:DatosEnajenante>
+      <ns23:DatosAdquiriente CoproSocConyugalE="  coprosocconyugale   dato&#09;ú  ">
+        <ns23:DatosUnAdquiriente Nombre="  nombre   dato&#09;ú  " ApellidoPaterno="  apellidopaterno   dato&#09;ú  " ApellidoMaterno="  apellidomaterno   dato&#09;ú  " RFC="  rfc   dato&#09;ú  " CURP="  curp   dato&#09;ú  " />
+        <ns23:DatosAdquirientesCopSC>
+          <ns23:DatosAdquirienteCopSC Nombre="  nombre   dato&#09;ú  " ApellidoPaterno="  apellidopaterno   dato&#09;ú  " ApellidoMaterno="  apellidomaterno   dato&#09;ú  " RFC="  rfc   dato&#09;ú  " CURP="  curp   dato&#09;ú  " Porcentaje="  porcentaje   dato&#09;ú  " />
+        </ns23:DatosAdquirientesCopSC>
+      </ns23:DatosAdquiriente>
+    </ns23:NotariosPublicos>
+    <ns24:PagoEnEspecie Version="  version   dato&#09;ú  " CvePIC="  cvepic   dato&#09;ú  " FolioSolDon="  foliosoldon   dato&#09;ú  " PzaArtNombre="  pzaartnombre   dato&#09;ú  " PzaArtTecn="  pzaarttecn   dato&#09;ú  " PzaArtAProd="  pzaartaprod   dato&#09;ú  " PzaArtDim="  pzaartdim   dato&#09;ú  " />
+    <ns25:PFintegranteCoordinado version="  version   dato&#09;ú  " ClaveVehicular="  clavevehicular   dato&#09;ú  " Placa="  placa   dato&#09;ú  " RFCPF="  rfcpf   dato&#09;ú  " />
+    <ns26:CFDIRegistroFiscal Version="  version   dato&#09;ú  " Folio="  folio   dato&#09;ú  " />
+    <ns27:renovacionysustitucionvehiculos Version="  version   dato&#09;ú  " TipoDeDecreto="  tipodedecreto   dato&#09;ú  ">
+      <ns27:DecretoRenovVehicular VehEnaj="  vehenaj   dato&#09;ú  ">
+        <ns27:VehiculosUsadosEnajenadoPermAlFab PrecioVehUsado="  preciovehusado   dato&#09;ú  " TipoVeh="  tipoveh   dato&#09;ú  " Marca="  marca   dato&#09;ú  " TipooClase="  tipooclase   dato&#09;ú  " Año="  año   dato&#09;ú  " Modelo="  modelo   dato&#09;ú  " NIV="  niv   dato&#09;ú  " NumSerie="  numserie   dato&#09;ú  " NumPlacas="  numplacas   dato&#09;ú  " NumMotor="  nummotor   dato&#09;ú  " NumFolTarjCir="  numfoltarjcir   dato&#09;ú  " NumPedIm="  numpedim   dato&#09;ú  " Aduana="  aduana   dato&#09;ú  " FechaRegulVeh="  fecharegulveh   dato&#09;ú  " Foliofiscal="  foliofiscal   dato&#09;ú  " />
+        <ns27:VehiculoNuvoSemEnajenadoFabAlPerm Año="  año   dato&#09;ú  " Modelo="  modelo   dato&#09;ú  " NumPlacas="  numplacas   dato&#09;ú  " RFC="  rfc   dato&#09;ú  " />
+      </ns27:DecretoRenovVehicular>
+      <ns27:DecretoSustitVehicular VehEnaj="  vehenaj   dato&#09;ú  ">
+        <ns27:VehiculoUsadoEnajenadoPermAlFab PrecioVehUsado="  preciovehusado   dato&#09;ú  " TipoVeh="  tipoveh   dato&#09;ú  " Marca="  marca   dato&#09;ú  " TipooClase="  tipooclase   dato&#09;ú  " Año="  año   dato&#09;ú  " Modelo="  modelo   dato&#09;ú  " NIV="  niv   dato&#09;ú  " NumSerie="  numserie   dato&#09;ú  " NumPlacas="  numplacas   dato&#09;ú  " NumMotor="  nummotor   dato&#09;ú  " NumFolTarjCir="  numfoltarjcir   dato&#09;ú  " NumFolAvisoint="  numfolavisoint   dato&#09;ú  " NumPedIm="  numpedim   dato&#09;ú  " Aduana="  aduana   dato&#09;ú  " FechaRegulVeh="  fecharegulveh   dato&#09;ú  " Foliofiscal="  foliofiscal   dato&#09;ú  " />
+        <ns27:VehiculoNuvoSemEnajenadoFabAlPerm Año="  año   dato&#09;ú  " Modelo="  modelo   dato&#09;ú  " NumPlacas="  numplacas   dato&#09;ú  " RFC="  rfc   dato&#09;ú  " />
+      </ns27:DecretoSustitVehicular>
+    </ns27:renovacionysustitucionvehiculos>
+    <ns28:parcialesconstruccion Version="  version   dato&#09;ú  " NumPerLicoAut="  numperlicoaut   dato&#09;ú  ">
+      <ns28:Inmueble Calle="  calle   dato&#09;ú  " NoExterior="  noexterior   dato&#09;ú  " NoInterior="  nointerior   dato&#09;ú  " Colonia="  colonia   dato&#09;ú  " Localidad="  localidad   dato&#09;ú  " Referencia="  referencia   dato&#09;ú  " Municipio="  municipio   dato&#09;ú  " Estado="  estado   dato&#09;ú  " CodigoPostal="  codigopostal   dato&#09;ú  " />
+    </ns28:parcialesconstruccion>
+    <ns29:PorCuentadeTerceros version="  version   dato&#09;ú  " rfc="  rfc   dato&#09;ú  " nombre="  nombre   dato&#09;ú  ">
+      <ns29:InformacionFiscalTercero calle="  calle   dato&#09;ú  " noExterior="  noexterior   dato&#09;ú  " noInterior="  nointerior   dato&#09;ú  " colonia="  colonia   dato&#09;ú  " localidad="  localidad   dato&#09;ú  " referencia="  referencia   dato&#09;ú  " municipio="  municipio   dato&#09;ú  " estado="  estado   dato&#09;ú  " pais="  pais   dato&#09;ú  " codigoPostal="  codigopostal   dato&#09;ú  " />
+      <ns29:InformacionAduanera numero="  numero   dato&#09;ú  " fecha="  fecha   dato&#09;ú  " aduana="  aduana   dato&#09;ú  " />
+      <ns29:CuentaPredial numero="  numero   dato&#09;ú  " />
+      <ns29:Retenciones>
+        <ns29:Retencion impuesto="  impuesto   dato&#09;ú  " importe="  importe   dato&#09;ú  " />
+      </ns29:Retenciones>
+      <ns29:Traslados>
+        <ns29:Traslado impuesto="  impuesto   dato&#09;ú  " tasa="  tasa   dato&#09;ú  " importe="  importe   dato&#09;ú  " />
+      </ns29:Traslados>
+    </ns29:PorCuentadeTerceros>
+    <ns30:ValesDeDespensa version="  version   dato&#09;ú  " tipoOperacion="  tipooperacion   dato&#09;ú  " registroPatronal="  registropatronal   dato&#09;ú  " numeroDeCuenta="  numerodecuenta   dato&#09;ú  " total="  total   dato&#09;ú  ">
+      <ns30:Conceptos>
+        <ns30:Concepto identificador="  identificador   dato&#09;ú  " fecha="  fecha   dato&#09;ú  " rfc="  rfc   dato&#09;ú  " curp="  curp   dato&#09;ú  " nombre="  nombre   dato&#09;ú  " numSeguridadSocial="  numseguridadsocial   dato&#09;ú  " importe="  importe   dato&#09;ú  " />
+      </ns30:Conceptos>
+    </ns30:ValesDeDespensa>
+    <ns31:VehiculoUsado Version="  version   dato&#09;ú  " montoAdquisicion="  montoadquisicion   dato&#09;ú  " montoEnajenacion="  montoenajenacion   dato&#09;ú  " claveVehicular="  clavevehicular   dato&#09;ú  " marca="  marca   dato&#09;ú  " tipo="  tipo   dato&#09;ú  " modelo="  modelo   dato&#09;ú  " numeroMotor="  numeromotor   dato&#09;ú  " numeroSerie="  numeroserie   dato&#09;ú  " NIV="  niv   dato&#09;ú  " valor="  valor   dato&#09;ú  ">
+      <ns31:InformacionAduanera numero="  numero   dato&#09;ú  " fecha="  fecha   dato&#09;ú  " aduana="  aduana   dato&#09;ú  " />
+    </ns31:VehiculoUsado>
+    <ns32:VentaVehiculos version="1.1" ClaveVehicular="  clavevehicular   dato&#09;ú  " Niv="  niv   dato&#09;ú  ">
+      <ns32:InformacionAduanera numero="  numero   dato&#09;ú  " fecha="  fecha   dato&#09;ú  " aduana="  aduana   dato&#09;ú  " />
+    </ns32:VentaVehiculos>
+    <ns33:Desconocido> texto sin regla <ns33:Anidado> también </ns33:Anidado>
+      <ns33:Anidado /> fin </ns33:Desconocido>
+  </ns0:Complemento>
+</ns0:Comprobante>
