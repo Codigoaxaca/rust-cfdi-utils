@@ -3,6 +3,9 @@
 ¡Gracias por tu interés! Los reportes de errores, las sugerencias y los *pull requests* son
 bienvenidos. Escribe los mensajes, la documentación y los comentarios en español.
 
+Al enviar una contribución aceptas que se distribuya bajo la
+[Mozilla Public License 2.0](LICENSE), la licencia del proyecto.
+
 ## Preparar el entorno
 
 ```sh

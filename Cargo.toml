@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.87"
 description = "Utilerías para CFDI (factura electrónica de México): creación fácil de XML, sellado con CSD, cadena de origen, certificados, validación y consulta de estado en el SAT."
-license = "MIT"
+license = "MPL-2.0"
 repository = "https://github.com/Codigoaxaca/rust-cfdi-utils"
 homepage = "https://github.com/Codigoaxaca/rust-cfdi-utils"
 documentation = "https://docs.rs/cfdiutils"
@@ -17,6 +17,7 @@ include = [
     "/docs/**/*",
     "/README.md",
     "/LICENSE",
+    "/THIRD-PARTY-NOTICES.md",
     "/CHANGELOG.md",
 ]
 

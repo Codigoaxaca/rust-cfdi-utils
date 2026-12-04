@@ -3,7 +3,7 @@
 [![crates.io](https://img.shields.io/crates/v/cfdiutils.svg)](https://crates.io/crates/cfdiutils)
 [![docs.rs](https://img.shields.io/docsrs/cfdiutils)](https://docs.rs/cfdiutils)
 [![CI](https://github.com/Codigoaxaca/rust-cfdi-utils/actions/workflows/ci.yml/badge.svg)](https://github.com/Codigoaxaca/rust-cfdi-utils/actions/workflows/ci.yml)
-[![MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
+[![MPL-2.0](https://img.shields.io/badge/licencia-MPL--2.0-blue.svg)](LICENSE)
 
 Librería en Rust para trabajar con **CFDI** (Comprobante Fiscal Digital por Internet, la factura
 electrónica de México): crear y sellar comprobantes de forma sencilla, leer certificados y
@@ -169,11 +169,22 @@ Todos los ejemplos de la documentación se compilan y ejecutan como pruebas.
 
 Esta librería está inspirada en [eclipxe13/CfdiUtils](https://github.com/eclipxe13/CfdiUtils)
 (PHP, licencia MIT) de Carlos C Soto y colaboradores, de quien toma ideas, reglas de validación
-y archivos de prueba. La arquitectura y la implementación son propias de Rust.
+y archivos de prueba. La arquitectura y la implementación son propias de Rust. Los avisos de
+licencia de terceros están en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Los recursos del SAT (XSD y XSLT) provienen de
 [phpcfdi/resources-sat-xml](https://github.com/phpcfdi/resources-sat-xml).
 
 ## Licencia
 
-[MIT](LICENSE) © Codigoaxaca y colaboradores.
+[Mozilla Public License 2.0](LICENSE) (MPL-2.0) © Codigoaxaca y colaboradores.
+
+En resumen (este resumen no sustituye el texto de la licencia):
+
+- Puedes usar `cfdiutils` en proyectos comerciales y en software de código cerrado, y venderlos.
+- Si distribuyes una versión modificada de los archivos de esta librería, debes publicar el
+  código fuente de esas modificaciones bajo la misma licencia MPL-2.0.
+- Tu propio código, que solo usa la librería, puede tener la licencia que tú elijas.
+
+This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0. If a copy of
+the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
