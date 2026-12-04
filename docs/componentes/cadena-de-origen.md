@@ -14,7 +14,7 @@ raíz y por su atributo de versión. Admite CFDI 3.2, 3.3 y 4.0, Retenciones 1.0
 y 2.0 y TFD 1.0 y 1.1. El resultado es texto UTF-8 y se puede entregar al
 firmador con `as_bytes()`.
 
-```rust
+```rust,no_run
 use cfdiutils::cadena_origen::CadenaOrigenBuilder;
 
 fn main() -> cfdiutils::Result<()> {

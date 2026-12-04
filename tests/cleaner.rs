@@ -4,7 +4,11 @@ use cfdiutils::cadena_origen::CadenaOrigenBuilder;
 use cfdiutils::cleaner::Cleaner;
 
 fn asset(name: &str) -> String {
-    std::fs::read_to_string(format!("{}/tests/assets/{name}", env!("CARGO_MANIFEST_DIR"))).unwrap()
+    std::fs::read_to_string(format!(
+        "{}/tests/assets/{name}",
+        env!("CARGO_MANIFEST_DIR")
+    ))
+    .unwrap()
 }
 
 #[test]
@@ -20,7 +24,9 @@ fn limpiar_no_altera_la_cadena_de_origen() {
         let original = asset(name);
         let clean = Cleaner::clean_xml(&original).unwrap();
         assert_eq!(
-            builder.build_for_document(&Cleaner::before_load(&original)).unwrap(),
+            builder
+                .build_for_document(&Cleaner::before_load(&original))
+                .unwrap(),
             builder.build_for_document(&clean).unwrap(),
             "{name}"
         );

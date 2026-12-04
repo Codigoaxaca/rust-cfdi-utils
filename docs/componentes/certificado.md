@@ -4,7 +4,7 @@
 
 ## Firmar una cadena original
 
-```rust
+```rust,no_run
 use cfdiutils::certificado::{Credential, SignatureAlgorithm};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
