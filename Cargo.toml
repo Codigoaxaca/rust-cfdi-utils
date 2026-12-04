@@ -25,9 +25,9 @@ members = ["xtask"]
 [features]
 default = ["http"]
 ## Acceso a red bloqueante (ureq): consulta de estado SAT y descarga de certificados / XSD del SAT.
-http = []
+http = ["dep:ureq"]
 ## Consulta de estado SAT asíncrona (reqwest).
-async = []
+async = ["dep:reqwest"]
 ## Validación contra esquemas XSD del SAT.
 xsd = []
 
@@ -41,17 +41,28 @@ md-5 = { version = "0.11.0", default-features = false, features = ["zeroize"] }
 pkcs8 = { version = "0.11", features = ["3des", "sha1-insecure", "pem", "getrandom"] }
 quick-xml = "0.42.0"
 ref-cast = "1.0.27"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls"], optional = true }
 roxmltree = "0.21.2"
 rsa = { version = "0.10", features = ["pkcs1v15"] }
 rust_decimal = { version = "1.43.0", default-features = false, features = ["std"] }
 sha1 = { version = "0.11", default-features = false, features = ["oid"] }
 thiserror = "2.0.21"
+ureq = { version = "3.5.2", default-features = false, features = ["rustls"], optional = true }
 x509-cert = "0.3.1"
 zeroize = { version = "1.9.2", features = ["alloc"] }
 
 [dev-dependencies]
 pretty_assertions = "1.4.1"
 rust_decimal_macros = "1.40.0"
+tokio = { version = "1.54.1", default-features = false, features = ["macros", "rt"] }
+
+[[example]]
+name = "estado_sat"
+required-features = ["http"]
+
+[[example]]
+name = "estado_sat_async"
+required-features = ["async"]
 
 [package.metadata.docs.rs]
 all-features = true
