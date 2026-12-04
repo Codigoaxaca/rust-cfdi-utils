@@ -8,6 +8,8 @@ on:
 env:
   CARGO_TERM_COLOR: always
   RUSTFLAGS: -D warnings
+  # versión del espejo de recursos del SAT con la que se generaron los elementos
+  SAT_RESOURCES_REF: be6963fcb22425dc6055634e0b8dfd5cee50021d
 
 jobs:
   fmt:
@@ -45,6 +47,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: phpcfdi/resources-sat-xml
+          ref: ${{ env.SAT_RESOURCES_REF }}
           path: sat-resources
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
@@ -54,6 +57,23 @@ jobs:
           CFDIUTILS_TEST_SAT_RESOURCES: ${{ github.workspace }}/sat-resources/resources
       - name: Pruebas sin features por defecto
         run: cargo test --no-default-features
+
+  codegen:
+    name: Elementos generados al día
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recursos del SAT (espejo de dominio público)
+        uses: actions/checkout@v4
+        with:
+          repository: phpcfdi/resources-sat-xml
+          ref: ${{ env.SAT_RESOURCES_REF }}
+          path: sat-resources
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo run -p xtask -- elements --check sat-resources/resources
 
   docs:
     name: Documentación
