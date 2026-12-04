@@ -123,8 +123,7 @@ fn start_to_node(start: &BytesStart<'_>, position: u64) -> Result<Node, XmlError
     Ok(node)
 }
 
-fn checked_name(bytes: &[u8], position: u64) -> Result<&str, XmlError> {
-    let name = std::str::from_utf8(bytes).map_err(|error| XmlError::parse(position, error))?;
+fn checked_name(name: &str, position: u64) -> Result<&str, XmlError> {
     if super::is_valid_xml_name(name) {
         Ok(name)
     } else {
