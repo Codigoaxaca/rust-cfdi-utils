@@ -2,6 +2,7 @@
 
 use std::collections::BTreeSet;
 use std::path::Path;
+use std::sync::Arc;
 
 use quick_xml::escape::escape;
 use roxmltree::Document;
@@ -52,13 +53,18 @@ pub struct Diagnostic {
 /// Conserva el último conjunto de esquemas compilado durante la vida de esta
 /// instancia para repetir la validación con las mismas ubicaciones.
 pub struct SchemaValidator {
-    resolver: XmlResolver,
+    resolver: Arc<XmlResolver>,
     compiled: Option<CompiledSchemas>,
 }
 
 impl SchemaValidator {
     /// Crea un validador que resuelve los esquemas con el proveedor indicado.
     pub fn new(resolver: XmlResolver) -> Self {
+        Self::with_shared_resolver(Arc::new(resolver))
+    }
+
+    /// Crea un validador con un resolvedor compartido con otros consumidores.
+    pub fn with_shared_resolver(resolver: Arc<XmlResolver>) -> Self {
         Self {
             resolver,
             compiled: None,
