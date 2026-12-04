@@ -3,8 +3,9 @@ use std::sync::Arc;
 
 use crate::cadena_origen::{CadenaOrigenBuilder, CfdiDefaultLocations};
 use crate::certificado::{Certificado, PrivateKey, SignatureAlgorithm};
+use crate::elements::NodeWrapper;
 use crate::elements::retenciones20::Retenciones;
-use crate::nodes::{IntoAttributes, NsDefinitionsMover, XmlWriterOptions};
+use crate::nodes::{IntoAttributes, Node, NsDefinitionsMover, XmlError, XmlWriterOptions};
 
 use super::{CreatorError, nombre_emisor, shared_cadena_origen};
 
@@ -96,6 +97,21 @@ impl RetencionesCreator20 {
             certificado: None,
             cadena_origen: shared_cadena_origen(),
         }
+    }
+
+    /// Continúa trabajando con un CFDI de retenciones 2.0 existente.
+    pub fn from_xml(xml: &str) -> crate::Result<Self> {
+        let node = Node::from_xml(xml)?;
+        let is_retenciones_20 = node.name() == "retenciones:Retenciones"
+            && node.attr("xmlns:retenciones") == crate::elements::retenciones20::NAMESPACE
+            && node.attr("Version") == "2.0";
+        if !is_retenciones_20 {
+            return Err(XmlError::Structure(
+                "se esperaba el nodo raíz retenciones:Retenciones versión 2.0".to_owned(),
+            )
+            .into());
+        }
+        Ok(Self::from_retenciones(Retenciones::from_node(node)))
     }
 
     /// Usa otro constructor de cadenas de origen (por ejemplo, con hojas XSLT locales).

@@ -313,3 +313,24 @@ fn created_documents_are_valid_against_xsd() {
         assert!(diagnostics.is_empty(), "{diagnostics:#?}");
     }
 }
+
+#[test]
+fn from_xml_continues_an_existing_document() {
+    let csd = csd();
+    let original = create_cfdi_with_discounts(&csd);
+    let mut creator = CfdiCreator40::from_xml(&original.as_xml()).unwrap();
+    creator.put_certificado(csd.certificado());
+    creator.add_sello(&csd).unwrap();
+    assert_eq!(
+        creator.comprobante().attr("Sello"),
+        original.comprobante().attr("Sello")
+    );
+
+    let cfdi33 = std::fs::read_to_string(asset("cfdi33-real.xml")).unwrap();
+    assert!(CfdiCreator40::from_xml(&cfdi33).is_err());
+
+    let retenciones = create_retenciones(&csd).as_xml();
+    let creator = RetencionesCreator20::from_xml(&retenciones).unwrap();
+    assert_eq!(creator.retenciones().attr("Version"), "2.0");
+    assert!(RetencionesCreator20::from_xml(&cfdi33).is_err());
+}

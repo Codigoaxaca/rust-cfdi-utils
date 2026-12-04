@@ -3,8 +3,10 @@ use std::sync::Arc;
 
 use crate::cadena_origen::{CadenaOrigenBuilder, CfdiDefaultLocations};
 use crate::certificado::{Certificado, PrivateKey, SignatureAlgorithm};
+use crate::cfdi::{Cfdi, CfdiVersion};
+use crate::elements::NodeWrapper;
 use crate::elements::cfdi40::Comprobante;
-use crate::nodes::{IntoAttributes, NsDefinitionsMover, XmlWriterOptions};
+use crate::nodes::{IntoAttributes, NsDefinitionsMover, XmlError, XmlWriterOptions};
 use crate::sumas::SumasConceptos;
 
 use super::{CreatorError, nombre_emisor, shared_cadena_origen};
@@ -118,6 +120,21 @@ impl CfdiCreator40 {
             certificado: None,
             cadena_origen: shared_cadena_origen(),
         }
+    }
+
+    /// Continúa trabajando con un CFDI 4.0 existente (por ejemplo, para volver a sellarlo).
+    pub fn from_xml(xml: &str) -> crate::Result<Self> {
+        let cfdi = Cfdi::from_xml(xml)?;
+        if cfdi.version() != CfdiVersion::V40 {
+            return Err(XmlError::Structure(format!(
+                "se esperaba un CFDI 4.0 y se recibió la versión {}",
+                cfdi.version()
+            ))
+            .into());
+        }
+        Ok(Self::from_comprobante(Comprobante::from_node(
+            cfdi.into_node(),
+        )))
     }
 
     /// Usa otro constructor de cadenas de origen (por ejemplo, con hojas XSLT locales).

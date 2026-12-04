@@ -43,6 +43,8 @@ mod docs_doctests {
     doc_file!(Nodos, "componentes/nodos.md");
     doc_file!(Elementos, "crear/elementos.md");
     doc_file!(Complementos, "crear/complementos.md");
+    doc_file!(CrearCfdi40, "crear/crear-cfdi-40.md");
+    doc_file!(CrearRetenciones20, "crear/crear-retenciones-20.md");
     doc_file!(XmlResolver, "componentes/xml-resolver.md");
     doc_file!(LeerCfdi, "leer/leer-cfdi.md");
     doc_file!(LimpiezaCfdi, "leer/limpieza-cfdi.md");
