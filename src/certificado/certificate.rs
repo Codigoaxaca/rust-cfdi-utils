@@ -314,3 +314,9 @@ fn attributes(name: &Name) -> Result<Vec<(String, String)>> {
         })
         .collect()
 }
+
+impl AsRef<Certificado> for Certificado {
+    fn as_ref(&self) -> &Certificado {
+        self
+    }
+}

@@ -83,3 +83,15 @@ impl Credential {
         self.certificado.verify_base64(data, signature, algorithm)
     }
 }
+
+impl AsRef<PrivateKey> for Credential {
+    fn as_ref(&self) -> &PrivateKey {
+        self.private_key()
+    }
+}
+
+impl AsRef<Certificado> for Credential {
+    fn as_ref(&self) -> &Certificado {
+        self.certificado()
+    }
+}
