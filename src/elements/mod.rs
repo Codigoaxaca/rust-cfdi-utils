@@ -6,8 +6,74 @@
 //! sus hijos en el lugar correcto, por ejemplo `Comprobante::add_emisor`.
 //!
 //! Todo elemento se puede usar como un [`Node`] gracias a `Deref`/`DerefMut`.
+//!
+//! Los elementos de cada esquema del SAT se generan automáticamente a partir de los XSD
+//! oficiales (`cargo run -p xtask -- elements`), por lo que su documentación incluye la
+//! descripción de cada nodo, la tabla de sus atributos (uso, tipo y restricciones) y sus
+//! hijos con su multiplicidad.
+//!
+//! # Ejemplo
+//!
+//! ```
+//! use cfdiutils::attrs;
+//! use cfdiutils::elements::{cfdi40, pagos20};
+//!
+//! let mut comprobante = cfdi40::Comprobante::new(attrs! {"Serie" => "A", "Folio" => "1"});
+//! comprobante.add_receptor(attrs! {"Rfc" => "XAXX010101000"}); // el orden no importa
+//! comprobante.add_emisor(attrs! {"RegimenFiscal" => "601"});
+//! comprobante
+//!     .add_concepto(attrs! {"ClaveProdServ" => "84111506"})
+//!     .add_traslado(attrs! {"Impuesto" => "002"});
+//! let pagos = comprobante.add_complemento(pagos20::Pagos::default());
+//! pagos.add_pago(attrs! {"MonedaP" => "MXN"}).add_docto_relacionado(attrs! {});
+//!
+//! let names: Vec<&str> = comprobante.children().iter().map(|child| child.name()).collect();
+//! assert_eq!(
+//!     names,
+//!     ["cfdi:Emisor", "cfdi:Receptor", "cfdi:Conceptos", "cfdi:Complemento"]
+//! );
+//! ```
+//!
+//! # Métodos generados
+//!
+//! Para cada hijo `X` de un elemento:
+//!
+//! - Hijo único: `x()` devuelve `Option<&X>`, `x_mut()` lo obtiene o crea y
+//!   `add_x(atributos)` lo obtiene o crea y le agrega atributos.
+//! - Hijo múltiple: `add_x(atributos)` agrega siempre uno nuevo, `multi_x(lista)` agrega
+//!   varios e `iter_x()` itera sobre los existentes.
+//! - Contenedores de cualquier elemento (`cfdi:Complemento`, `cfdi:ComplementoConcepto`,
+//!   `cfdi:Addenda`): `add_x(elemento)` agrega el elemento dentro del contenedor (creándolo
+//!   si no existe) y devuelve una referencia mutable al elemento agregado.
+//! - Hijos con solo contenido de texto: `add_x(texto)`.
+//!
+//! Si el nombre del hijo coincide con un método existente (por ejemplo `name`), el método de
+//! lectura se llama `get_x()`.
+//!
+//! # Metadatos
+//!
+//! Cada elemento implementa [`Element`] con su especificación ([`Element::SPEC`],
+//! [`Element::ATTRIBUTES`], [`Element::CHILDREN`]) y cada módulo expone `SCHEMA`
+//! ([`SchemaSpec`]). [`SCHEMAS`] reúne todos los esquemas y [`find_schema`] los busca por
+//! espacio de nombres.
+//!
+//! # Módulos disponibles
+//!
+//! Los nombres de los módulos son el prefijo del SAT en minúsculas más la versión.
+//!
+#![doc = include_str!("generated/modules.md")]
 
 use crate::nodes::{IntoAttributes, Node};
+
+mod extra;
+mod generated;
+mod spec;
+
+pub use generated::*;
+pub use spec::{
+    AttributeSpec, ChildSpec, ChoiceSpec, ElementSpec, SchemaKind, SchemaSpec, ValueSpec,
+    find_schema,
+};
 
 /// Tipo que envuelve un [`Node`] sin costo (el propio `Node` y todos los elementos).
 ///
@@ -35,6 +101,12 @@ pub trait Element: NodeWrapper + Default + 'static {
     const CHILDREN_ORDER: &'static [&'static str];
     /// Atributos que siempre lleva el elemento (namespace, ubicación del esquema, versión).
     const FIXED_ATTRIBUTES: &'static [(&'static str, &'static str)];
+    /// Especificación completa tomada del XSD (`None` en elementos sin metadatos).
+    const SPEC: Option<&'static ElementSpec> = None;
+    /// Atributos definidos en el XSD, en orden.
+    const ATTRIBUTES: &'static [AttributeSpec] = &[];
+    /// Hijos definidos en el XSD, en orden y con su multiplicidad.
+    const CHILDREN: &'static [ChildSpec] = &[];
 }
 
 impl NodeWrapper for Node {
@@ -77,6 +149,12 @@ pub fn new_element_node(
     node
 }
 
+/// Crea un nodo vacío del elemento `E` (usado por [`ElementSpec::create`]).
+#[doc(hidden)]
+pub fn new_node<E: Element>() -> Node {
+    E::default().into_node()
+}
+
 /// Asegura que un nodo (posiblemente importado de un XML) tenga el orden de hijos del elemento.
 #[doc(hidden)]
 pub fn ensure_children_order(node: &mut Node, order: &'static [&'static str]) {
@@ -93,6 +171,7 @@ pub fn ensure_children_order(node: &mut Node, order: &'static [&'static str]) {
 ///     pub struct Emisor = "cfdi:Emisor";
 ///     order = ["cfdi:A", "cfdi:B"];
 ///     fixed = [("xmlns:cfdi", "http://www.sat.gob.mx/cfd/4")];
+///     spec = EMISOR_SPEC, attributes = &EMISOR_ATTRIBUTES, children = &[];
 /// }
 /// ```
 #[allow(unused_macros)]
@@ -102,6 +181,7 @@ macro_rules! define_element {
         $vis:vis struct $ty:ident = $name:literal;
         $(order = [$($order:literal),* $(,)?];)?
         $(fixed = [$(($fixed_name:literal, $fixed_value:literal)),* $(,)?];)?
+        $(spec = $spec:ident, attributes = $attrs:expr, children = $children:expr;)?
     ) => {
         $(#[$meta])*
         #[derive(Clone, PartialEq, Eq, ::ref_cast::RefCast)]
@@ -113,6 +193,12 @@ macro_rules! define_element {
             const CHILDREN_ORDER: &'static [&'static str] = &[$($($order),*)?];
             const FIXED_ATTRIBUTES: &'static [(&'static str, &'static str)] =
                 &[$($(($fixed_name, $fixed_value)),*)?];
+            $(
+                const SPEC: ::std::option::Option<&'static $crate::elements::ElementSpec> =
+                    ::std::option::Option::Some(&$spec);
+                const ATTRIBUTES: &'static [$crate::elements::AttributeSpec] = $attrs;
+                const CHILDREN: &'static [$crate::elements::ChildSpec] = $children;
+            )?
         }
 
         impl $ty {
@@ -262,6 +348,16 @@ impl<T: NodeWrapper> ElementChildren for T {
         self.node_mut().add_element(element)
     }
 }
+
+/// Ejemplos de `docs/crear/elementos.md` verificados como pruebas de documentación.
+#[cfg(doctest)]
+#[doc = include_str!("../../docs/crear/elementos.md")]
+struct DocsElementos;
+
+/// Ejemplos de `docs/crear/complementos.md` verificados como pruebas de documentación.
+#[cfg(doctest)]
+#[doc = include_str!("../../docs/crear/complementos.md")]
+struct DocsComplementos;
 
 #[cfg(test)]
 mod tests {

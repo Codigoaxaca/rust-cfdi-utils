@@ -2668,6 +2668,9 @@ dependencies = [
 [[package]]
 name = "xtask"
 version = "0.0.0"
+dependencies = [
+ "roxmltree",
+]
 
 [[package]]
 name = "yansi"
