@@ -167,6 +167,12 @@ impl Attributes {
 
     /// Establece un atributo. Si ya existía, conserva su posición y reemplaza el valor.
     /// Si el valor es `None` el atributo se elimina.
+    ///
+    /// # Panics
+    ///
+    /// Si el nombre no es un nombre XML válido: escribirlo permitiría inyectar contenido en
+    /// el XML. Verifica los nombres que provienen de datos externos con
+    /// [`is_valid_xml_name`](super::is_valid_xml_name).
     pub fn set(&mut self, name: impl Into<String>, value: impl IntoAttributeValue) -> &mut Self {
         let name = name.into();
         match value.into_attribute_value() {
@@ -174,7 +180,7 @@ impl Attributes {
                 self.remove(&name);
             }
             Some(value) => {
-                debug_assert!(
+                assert!(
                     super::is_valid_xml_name(&name),
                     "nombre de atributo XML inválido: {name:?}"
                 );

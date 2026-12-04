@@ -5,7 +5,7 @@ use quick_xml::escape::resolve_predefined_entity;
 use quick_xml::events::{BytesStart, Event};
 use quick_xml::reader::Reader;
 
-use super::{Node, XmlError};
+use super::{MAX_XML_DEPTH, Node, XmlError};
 
 pub(crate) fn read_node(xml: &str) -> Result<Node, XmlError> {
     let mut reader = Reader::from_str(xml);
@@ -26,6 +26,12 @@ pub(crate) fn read_node(xml: &str) -> Result<Node, XmlError> {
         match event {
             Event::Start(start) => {
                 ensure_single_root(&root, position)?;
+                if stack.len() >= MAX_XML_DEPTH {
+                    return Err(XmlError::invalid(
+                        position,
+                        format!("el XML excede la profundidad máxima de {MAX_XML_DEPTH} niveles"),
+                    ));
+                }
                 stack.push((start_to_node(&start, position)?, String::new()));
             }
             Event::Empty(start) => {

@@ -64,6 +64,13 @@ impl XmlError {
     }
 }
 
+/// Profundidad máxima de anidamiento que acepta [`Node::from_xml`].
+///
+/// Un CFDI real no pasa de unos diez niveles (incluso con complementos como Carta Porte o
+/// addendas). El límite evita que un XML malicioso con miles de elementos anidados agote la
+/// pila del proceso al recorrer, escribir o liberar el árbol.
+pub const MAX_XML_DEPTH: usize = 128;
+
 /// Indica si el texto es un nombre XML válido (con o sin prefijo).
 ///
 /// ```

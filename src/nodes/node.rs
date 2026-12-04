@@ -37,9 +37,15 @@ impl Node {
     /// Crea un nodo sin atributos.
     ///
     /// El nombre debe ser un nombre XML válido (por ejemplo `cfdi:Emisor`).
+    ///
+    /// # Panics
+    ///
+    /// Si el nombre no es un nombre XML válido. Así se evita que un nombre con `<`, `>`,
+    /// comillas o espacios inyecte contenido al escribir el XML. Si el nombre proviene de
+    /// datos externos, verifícalo antes con [`is_valid_xml_name`](super::is_valid_xml_name).
     pub fn new(name: impl Into<String>) -> Self {
         let name = name.into();
-        debug_assert!(
+        assert!(
             super::is_valid_xml_name(&name),
             "nombre de nodo XML inválido: {name:?}"
         );
@@ -104,6 +110,10 @@ impl Node {
     }
 
     /// Establece un atributo (un valor `None` lo elimina).
+    ///
+    /// # Panics
+    ///
+    /// Si el nombre del atributo no es un nombre XML válido (ver [`Node::new`]).
     pub fn set_attribute(
         &mut self,
         name: impl Into<String>,
@@ -114,6 +124,10 @@ impl Node {
     }
 
     /// Agrega o reemplaza varios atributos (los valores `None` eliminan el atributo).
+    ///
+    /// # Panics
+    ///
+    /// Si algún nombre de atributo no es un nombre XML válido (ver [`Node::new`]).
     ///
     /// ```
     /// use cfdiutils::nodes::Node;
