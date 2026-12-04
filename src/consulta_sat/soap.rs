@@ -128,6 +128,21 @@ pub fn parse_soap_response(xml: &str) -> Result<StatusResponse, ConsultaSatError
     ))
 }
 
+/// Interpreta una respuesta HTTP completa: un `Fault` suele llegar con estado 500,
+/// por lo que el cuerpo se revisa antes de reportar el estado HTTP.
+#[cfg(any(feature = "http", feature = "async"))]
+pub(super) fn interpret_http_response(
+    status: u16,
+    body: &str,
+) -> Result<StatusResponse, ConsultaSatError> {
+    let parsed = parse_soap_response(body);
+    if (200..300).contains(&status) || matches!(parsed, Err(ConsultaSatError::SoapFault { .. })) {
+        parsed
+    } else {
+        Err(ConsultaSatError::EstadoHttp(status))
+    }
+}
+
 fn invalida(razon: &str) -> ConsultaSatError {
     ConsultaSatError::RespuestaInvalida(razon.to_owned())
 }
