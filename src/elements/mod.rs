@@ -349,6 +349,16 @@ impl<T: NodeWrapper> ElementChildren for T {
     }
 }
 
+/// Ejemplos de `docs/crear/elementos.md` verificados como pruebas de documentación.
+#[cfg(doctest)]
+#[doc = include_str!("../../docs/crear/elementos.md")]
+struct DocsElementos;
+
+/// Ejemplos de `docs/crear/complementos.md` verificados como pruebas de documentación.
+#[cfg(doctest)]
+#[doc = include_str!("../../docs/crear/complementos.md")]
+struct DocsComplementos;
+
 #[cfg(test)]
 mod tests {
     use super::*;

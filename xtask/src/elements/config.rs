@@ -81,7 +81,8 @@ modules! {
             ("TransporteMaritimo/Contenedor", "ContenedorMaritimo"),
             ("Carro/Contenedor", "ContenedorFerroviario"),
         ];
-    "cce20", "Comercio Exterior 2.0", "www.sat.gob.mx/sitio_internet/cfd/ComercioExterior20/ComercioExterior20.xsd", Complemento;
+    "cce20", "Comercio Exterior 2.0", "www.sat.gob.mx/sitio_internet/cfd/ComercioExterior20/ComercioExterior20.xsd", Complemento,
+        names = [("Emisor/Domicilio", "EmisorDomicilio")];
     "implocal10", "Impuestos Locales 1.0", "www.sat.gob.mx/sitio_internet/cfd/implocal/implocal.xsd", Complemento;
     "leyendasfisc10", "Leyendas Fiscales 1.0", "www.sat.gob.mx/sitio_internet/cfd/leyendasFiscales/leyendasFisc.xsd", Complemento;
     "ine11", "INE 1.1", "www.sat.gob.mx/sitio_internet/cfd/ine/ine11.xsd", Complemento,

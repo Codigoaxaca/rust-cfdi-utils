@@ -70,7 +70,6 @@ impl<'c> Module<'c> {
             occurrences: Vec<usize>,
         }
         let mut classes: Vec<Class> = Vec::new();
-        let mut signatures: Vec<String> = Vec::with_capacity(occurrences.len());
         let mut class_of: Vec<usize> = Vec::with_capacity(occurrences.len());
         for (index, occurrence) in occurrences.iter().enumerate() {
             let signature = occurrence.def.signature();
@@ -85,27 +84,20 @@ impl<'c> Module<'c> {
                 None => {
                     classes.push(Class {
                         local: occurrence.def.local.clone(),
-                        signature: signature.clone(),
+                        signature,
                         occurrences: vec![index],
                     });
                     classes.len() - 1
                 }
             };
-            signatures.push(signature);
             class_of.push(class_index);
         }
 
-        // nombres
-        let mut names: Vec<String> = Vec::with_capacity(classes.len());
+        // nombres: primero los forzados en la configuración
         let mut used_overrides = vec![false; config.names.len()];
-        for (class_index, class) in classes.iter().enumerate() {
-            let same_local: Vec<usize> = classes
-                .iter()
-                .enumerate()
-                .filter(|(_, other)| other.local == class.local)
-                .map(|(index, _)| index)
-                .collect();
-            let override_name =
+        let overrides: Vec<Option<String>> = classes
+            .iter()
+            .map(|class| {
                 config
                     .names
                     .iter()
@@ -119,10 +111,26 @@ impl<'c> Module<'c> {
                             used_overrides[index] = true;
                             name.to_string()
                         })
-                    });
+                    })
+            })
+            .collect();
+        let mut names: Vec<String> = Vec::with_capacity(classes.len());
+        for (class_index, class) in classes.iter().enumerate() {
+            let same_local: Vec<usize> = classes
+                .iter()
+                .enumerate()
+                .filter(|(_, other)| other.local == class.local)
+                .map(|(index, _)| index)
+                .collect();
+            // el nombre simple es para la primera definición (la menos profunda) sin nombre forzado
+            let plain = same_local
+                .iter()
+                .copied()
+                .find(|&index| overrides[index].is_none());
+            let override_name = overrides[class_index].clone();
             let name = if let Some(name) = override_name {
                 name
-            } else if same_local.len() == 1 || same_local[0] == class_index {
+            } else if plain == Some(class_index) {
                 upper_camel(&class.local)
             } else {
                 // desambiguar con el ancestro más cercano que difiere de las otras definiciones
@@ -190,7 +198,6 @@ impl<'c> Module<'c> {
             .enumerate()
             .map(|(index, class)| ((class.local.clone(), class.signature.clone()), index))
             .collect();
-        drop(signatures);
 
         let xsd_url = format!("http://{}", config.xsd);
         Ok(Self {

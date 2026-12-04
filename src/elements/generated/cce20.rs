@@ -406,7 +406,7 @@ define_element! {
     ///
     /// | Nodo | Ocurrencias | Tipo |
     /// |---|---|---|
-    /// | `cce20:Domicilio` | requerido | [`Domicilio`] |
+    /// | `cce20:Domicilio` | requerido | [`EmisorDomicilio`] |
     pub struct Emisor = "cce20:Emisor";
     order = [
         "cce20:Domicilio",
@@ -418,19 +418,19 @@ impl Emisor {
     /// Nodo hijo `cce20:Domicilio` (requerido), si existe.
     ///
     /// Nodo requerido para expresar el domicilio del emisor del comprobante.
-    pub fn domicilio(&self) -> Option<&Domicilio> {
+    pub fn domicilio(&self) -> Option<&EmisorDomicilio> {
         ElementChildren::child(self)
     }
 
     /// Nodo hijo `cce20:Domicilio`, creándolo si no existe.
-    pub fn domicilio_mut(&mut self) -> &mut Domicilio {
+    pub fn domicilio_mut(&mut self) -> &mut EmisorDomicilio {
         ElementChildren::child_mut(self)
     }
 
     /// Obtiene (o crea) el nodo hijo `cce20:Domicilio`, le agrega los atributos indicados y lo devuelve.
     ///
     /// Nodo requerido para expresar el domicilio del emisor del comprobante.
-    pub fn add_domicilio(&mut self, attributes: impl IntoAttributes) -> &mut Domicilio {
+    pub fn add_domicilio(&mut self, attributes: impl IntoAttributes) -> &mut EmisorDomicilio {
         ElementChildren::single_child_with(self, attributes)
     }
 }
@@ -458,7 +458,7 @@ static EMISOR_CHILDREN: [ChildSpec; 1] = [ChildSpec {
     min_occurs: 1,
     max_occurs: Some(1),
     choice: None,
-    element: &DOMICILIO_SPEC,
+    element: &EMISOR_DOMICILIO_SPEC,
 }];
 
 static EMISOR_SPEC: ElementSpec = ElementSpec {
@@ -551,7 +551,7 @@ define_element! {
     ///
     /// | Nodo | Ocurrencias | Tipo |
     /// |---|---|---|
-    /// | `cce20:Domicilio` | opcional | [`ReceptorDomicilio`] |
+    /// | `cce20:Domicilio` | opcional | [`Domicilio`] |
     pub struct Receptor = "cce20:Receptor";
     order = [
         "cce20:Domicilio",
@@ -563,19 +563,19 @@ impl Receptor {
     /// Nodo hijo `cce20:Domicilio` (opcional), si existe.
     ///
     /// Nodo requerido para expresar el domicilio del receptor del comprobante.
-    pub fn domicilio(&self) -> Option<&ReceptorDomicilio> {
+    pub fn domicilio(&self) -> Option<&Domicilio> {
         ElementChildren::child(self)
     }
 
     /// Nodo hijo `cce20:Domicilio`, creándolo si no existe.
-    pub fn domicilio_mut(&mut self) -> &mut ReceptorDomicilio {
+    pub fn domicilio_mut(&mut self) -> &mut Domicilio {
         ElementChildren::child_mut(self)
     }
 
     /// Obtiene (o crea) el nodo hijo `cce20:Domicilio`, le agrega los atributos indicados y lo devuelve.
     ///
     /// Nodo requerido para expresar el domicilio del receptor del comprobante.
-    pub fn add_domicilio(&mut self, attributes: impl IntoAttributes) -> &mut ReceptorDomicilio {
+    pub fn add_domicilio(&mut self, attributes: impl IntoAttributes) -> &mut Domicilio {
         ElementChildren::single_child_with(self, attributes)
     }
 }
@@ -600,7 +600,7 @@ static RECEPTOR_CHILDREN: [ChildSpec; 1] = [ChildSpec {
     min_occurs: 0,
     max_occurs: Some(1),
     choice: None,
-    element: &RECEPTOR_DOMICILIO_SPEC,
+    element: &DOMICILIO_SPEC,
 }];
 
 static RECEPTOR_SPEC: ElementSpec = ElementSpec {
@@ -634,7 +634,7 @@ define_element! {
     ///
     /// | Nodo | Ocurrencias | Tipo |
     /// |---|---|---|
-    /// | `cce20:Domicilio` | 1 o más | [`ReceptorDomicilio`] |
+    /// | `cce20:Domicilio` | 1 o más | [`Domicilio`] |
     pub struct Destinatario = "cce20:Destinatario";
     order = [
         "cce20:Domicilio",
@@ -646,7 +646,7 @@ impl Destinatario {
     /// Agrega un nuevo nodo hijo `cce20:Domicilio` (1 o más) con los atributos indicados y lo devuelve.
     ///
     /// Nodo requerido para expresar el domicilio del destinatario de la mercancía.
-    pub fn add_domicilio(&mut self, attributes: impl IntoAttributes) -> &mut ReceptorDomicilio {
+    pub fn add_domicilio(&mut self, attributes: impl IntoAttributes) -> &mut Domicilio {
         ElementChildren::new_child_with(self, attributes)
     }
 
@@ -662,8 +662,8 @@ impl Destinatario {
     }
 
     /// Itera sobre los nodos hijos `cce20:Domicilio`.
-    pub fn iter_domicilio(&self) -> impl Iterator<Item = &ReceptorDomicilio> {
-        self.node().elements::<ReceptorDomicilio>()
+    pub fn iter_domicilio(&self) -> impl Iterator<Item = &Domicilio> {
+        self.node().elements::<Domicilio>()
     }
 }
 
@@ -704,7 +704,7 @@ static DESTINATARIO_CHILDREN: [ChildSpec; 1] = [ChildSpec {
     min_occurs: 1,
     max_occurs: None,
     choice: None,
-    element: &RECEPTOR_DOMICILIO_SPEC,
+    element: &DOMICILIO_SPEC,
 }];
 
 static DESTINATARIO_SPEC: ElementSpec = ElementSpec {
@@ -806,11 +806,11 @@ define_element! {
     /// | `Estado` | requerido | `catCFDI:c_Estado` (catálogo) | Atributo requerido para señalar la clave del estado en donde se encuentra ubicado el domicilio del emisor del comprobante, conforme al catálogo c\_Estado publicado en el Portal del SAT en internet que está basado en la especificación ISO 3166-2. |
     /// | `Pais` | requerido | `catCFDI:c_Pais` (catálogo) | Atributo requerido que sirve para precisar la clave del país donde se encuentra ubicado el domicilio del emisor del comprobante, conforme al catálogo c\_Pais publicado en el Portal del SAT en internet que está basado en la especificación ISO 3166-1. Debe tener el valor MEX. |
     /// | `CodigoPostal` | requerido | `catCFDI:c_CodigoPostal` (catálogo) | Atributo requerido que sirve para registrar la clave del código postal en donde se encuentra ubicado el domicilio del emisor del comprobante, conforme al catálogo c\_CodigoPostal publicado en el Portal del SAT en internet. |
-    pub struct Domicilio = "cce20:Domicilio";
-    spec = DOMICILIO_SPEC, attributes = &DOMICILIO_ATTRIBUTES, children = &[];
+    pub struct EmisorDomicilio = "cce20:Domicilio";
+    spec = EMISOR_DOMICILIO_SPEC, attributes = &EMISOR_DOMICILIO_ATTRIBUTES, children = &[];
 }
 
-static DOMICILIO_ATTRIBUTES: [AttributeSpec; 10] = [
+static EMISOR_DOMICILIO_ATTRIBUTES: [AttributeSpec; 10] = [
     AttributeSpec {
         name: "Calle",
         required: true,
@@ -955,17 +955,17 @@ static DOMICILIO_ATTRIBUTES: [AttributeSpec; 10] = [
     },
 ];
 
-static DOMICILIO_SPEC: ElementSpec = ElementSpec {
+static EMISOR_DOMICILIO_SPEC: ElementSpec = ElementSpec {
     name: "cce20:Domicilio",
     namespace: NAMESPACE,
-    rust_type: "Domicilio",
+    rust_type: "EmisorDomicilio",
     documentation: "Nodo requerido para expresar el domicilio del emisor del comprobante.",
-    attributes: &DOMICILIO_ATTRIBUTES,
+    attributes: &EMISOR_DOMICILIO_ATTRIBUTES,
     children: &[],
     choices: &[],
     any_children: false,
     text: None,
-    create: crate::elements::new_node::<Domicilio>,
+    create: crate::elements::new_node::<EmisorDomicilio>,
 };
 
 define_element! {
@@ -989,11 +989,11 @@ define_element! {
     /// | `Estado` | requerido | `xs:string`; longitud de 1 a 30; patrón `[^\|]{1,30}` | Atributo requerido para señalar el estado, entidad, región, comunidad u otra figura análoga en donde se encuentra ubicado el domicilio del receptor del comprobante. El catálogo se publica en el Portal del SAT en internet y será conforme con la especificación ISO 3166-2. |
     /// | `Pais` | requerido | `catCFDI:c_Pais` (catálogo) | Atributo requerido que sirve para precisar la clave del país donde se encuentra ubicado el domicilio del receptor del comprobante, conforme al catálogo c\_ Pais publicado en el Portal del SAT en internet que está basado en la especificación ISO 3166-1. |
     /// | `CodigoPostal` | requerido | `xs:string`; longitud de 1 a 12 | Atributo requerido que sirve para registrar el código postal en donde se encuentra ubicado el domicilio del receptor del comprobante. |
-    pub struct ReceptorDomicilio = "cce20:Domicilio";
-    spec = RECEPTOR_DOMICILIO_SPEC, attributes = &RECEPTOR_DOMICILIO_ATTRIBUTES, children = &[];
+    pub struct Domicilio = "cce20:Domicilio";
+    spec = DOMICILIO_SPEC, attributes = &DOMICILIO_ATTRIBUTES, children = &[];
 }
 
-static RECEPTOR_DOMICILIO_ATTRIBUTES: [AttributeSpec; 10] = [
+static DOMICILIO_ATTRIBUTES: [AttributeSpec; 10] = [
     AttributeSpec {
         name: "Calle",
         required: true,
@@ -1150,17 +1150,17 @@ static RECEPTOR_DOMICILIO_ATTRIBUTES: [AttributeSpec; 10] = [
     },
 ];
 
-static RECEPTOR_DOMICILIO_SPEC: ElementSpec = ElementSpec {
+static DOMICILIO_SPEC: ElementSpec = ElementSpec {
     name: "cce20:Domicilio",
     namespace: NAMESPACE,
-    rust_type: "ReceptorDomicilio",
+    rust_type: "Domicilio",
     documentation: "Nodo requerido para expresar el domicilio del receptor del comprobante.",
-    attributes: &RECEPTOR_DOMICILIO_ATTRIBUTES,
+    attributes: &DOMICILIO_ATTRIBUTES,
     children: &[],
     choices: &[],
     any_children: false,
     text: None,
-    create: crate::elements::new_node::<ReceptorDomicilio>,
+    create: crate::elements::new_node::<Domicilio>,
 };
 
 define_element! {

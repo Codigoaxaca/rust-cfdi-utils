@@ -994,13 +994,21 @@ fn cce20_elements() {
         mercancias_mut,
         add_mercancias
     );
-    assert_single!(Emisor, Domicilio, domicilio, domicilio_mut, add_domicilio);
     assert_single!(
-        Receptor,
-        ReceptorDomicilio,
+        Emisor,
+        EmisorDomicilio,
         domicilio,
         domicilio_mut,
         add_domicilio
+    );
+    assert_single!(Receptor, Domicilio, domicilio, domicilio_mut, add_domicilio);
+    // el domicilio del destinatario es igual al del receptor y puede repetirse
+    assert_multiple!(
+        Destinatario,
+        Domicilio,
+        add_domicilio,
+        multi_domicilio,
+        iter_domicilio
     );
     assert_multiple!(
         Mercancias,
