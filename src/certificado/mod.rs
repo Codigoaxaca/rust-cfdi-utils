@@ -30,6 +30,7 @@ use thiserror::Error;
 
 /// Algoritmo de resumen para sellos RSA PKCS#1 v1.5.
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+#[non_exhaustive]
 pub enum SignatureAlgorithm {
     /// SHA-256, utilizado en CFDI 3.3 y 4.0.
     #[default]

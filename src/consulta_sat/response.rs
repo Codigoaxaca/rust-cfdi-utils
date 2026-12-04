@@ -3,6 +3,10 @@
 //! El SAT devuelve textos libres. Los enumerados de este módulo los interpretan sin
 //! distinguir mayúsculas, acentos ni espacios repetidos, y cualquier valor no
 //! previsto se conserva en la variante `Desconocido`.
+//!
+//! Los enumerados son `#[non_exhaustive]`: si el SAT publica un estado nuevo se
+//! podrá agregar su variante sin romper la compatibilidad, así que un `match`
+//! sobre ellos necesita un brazo comodín (`_`).
 
 use std::fmt;
 
@@ -43,6 +47,7 @@ macro_rules! display_como_str {
 
 /// `CodigoEstatus`: resultado de la solicitud de información (no del CFDI).
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum CodigoEstatus {
     /// `S - Comprobante obtenido satisfactoriamente`.
     Satisfactorio,
@@ -90,6 +95,7 @@ display_como_str!(CodigoEstatus);
 
 /// `Estado`: estado del CFDI al momento de la consulta.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum EstadoCfdi {
     /// El comprobante está vigente.
     Vigente,
@@ -143,6 +149,7 @@ display_como_str!(EstadoCfdi);
 
 /// `EsCancelable`: si el CFDI se puede cancelar al momento de la consulta.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum EsCancelable {
     /// El SAT no entregó el dato (por ejemplo, si no encontró el CFDI).
     SinInformacion,
@@ -198,6 +205,7 @@ display_como_str!(EsCancelable);
 
 /// `EstatusCancelacion`: estado de una solicitud de cancelación.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum EstatusCancelacion {
     /// Valor vacío: no se ha solicitado la cancelación.
     Ninguno,
@@ -268,6 +276,7 @@ display_como_str!(EstatusCancelacion);
 /// `ValidacionEFOS`: situación respecto al listado de EFOS (Empresas que Facturan
 /// Operaciones Simuladas).
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum ValidacionEfos {
     /// El SAT no entregó el dato.
     SinInformacion,
