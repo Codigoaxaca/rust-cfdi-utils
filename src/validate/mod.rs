@@ -1,0 +1,1 @@
+//! Módulo `validate` (en construcción).

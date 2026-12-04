@@ -1,0 +1,4 @@
+# Mantener todos los artefactos de compilación dentro del proyecto
+# (en el mismo disco donde vive el código fuente).
+[build]
+target-dir = "target"
