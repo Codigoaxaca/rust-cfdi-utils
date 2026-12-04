@@ -2,7 +2,7 @@
 name = "cfdiutils"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.87"
 description = "Utilerías para CFDI (factura electrónica de México): creación fácil de XML, sellado con CSD, cadena de origen, certificados, validación y consulta de estado en el SAT."
 license = "MIT"
 repository = "https://github.com/Codigoaxaca/rust-cfdi-utils"
@@ -33,12 +33,21 @@ xsd = []
 
 [dependencies]
 base64 = "0.23.1"
+cbc = { version = "0.2.1", features = ["zeroize"] }
 chrono = { version = "0.4.45", default-features = false, features = ["std", "clock"] }
+des = { version = "0.9.0", features = ["zeroize"] }
+hex = { version = "0.4.3", default-features = false, features = ["alloc"] }
+md-5 = { version = "0.11.0", default-features = false, features = ["zeroize"] }
+pkcs8 = { version = "0.11", features = ["3des", "sha1-insecure", "pem", "getrandom"] }
 quick-xml = "0.42.0"
 ref-cast = "1.0.27"
 roxmltree = "0.21.2"
+rsa = { version = "0.10", features = ["pkcs1v15"] }
 rust_decimal = { version = "1.43.0", default-features = false, features = ["std"] }
+sha1 = { version = "0.11", default-features = false, features = ["oid"] }
 thiserror = "2.0.21"
+x509-cert = "0.3.1"
+zeroize = { version = "1.9.2", features = ["alloc"] }
 
 [dev-dependencies]
 pretty_assertions = "1.4.1"
