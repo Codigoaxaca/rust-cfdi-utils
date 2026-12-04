@@ -16,7 +16,7 @@ jobs:
     name: Formato
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt
@@ -26,7 +26,7 @@ jobs:
     name: Clippy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
@@ -42,9 +42,11 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
     steps:
-      - uses: actions/checkout@v4
+      # el espejo de recursos del SAT no tiene .gitattributes: evita CRLF en Windows
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v5
       - name: Recursos del SAT (espejo de dominio público)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: phpcfdi/resources-sat-xml
           ref: ${{ env.SAT_RESOURCES_REF }}
@@ -62,7 +64,7 @@ jobs:
     name: Avisos de seguridad y licencias
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: EmbarkStudios/cargo-deny-action@v2
         with:
           command: check advisories licenses sources
@@ -71,9 +73,9 @@ jobs:
     name: Elementos generados al día
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Recursos del SAT (espejo de dominio público)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: phpcfdi/resources-sat-xml
           ref: ${{ env.SAT_RESOURCES_REF }}
@@ -88,7 +90,7 @@ jobs:
     name: Documentación
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@nightly
       - uses: Swatinem/rust-cache@v2
       - run: cargo doc --no-deps --all-features
@@ -99,7 +101,7 @@ jobs:
     name: Versión mínima de Rust
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@1.87
       - uses: Swatinem/rust-cache@v2
       - run: cargo check --all-features
@@ -108,7 +110,7 @@ jobs:
     name: Empaquetado para crates.io
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - run: cargo package --allow-dirty

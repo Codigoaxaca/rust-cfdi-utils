@@ -1,0 +1,11 @@
+# Finales de línea LF en todas las plataformas: las pruebas comparan XML, cadenas de origen
+# y datos firmados byte por byte, y en Windows git los convertiría a CRLF.
+* text=auto eol=lf
+
+# Archivos de prueba y recursos del SAT: se conservan exactamente como están.
+/tests/assets/** -text
+/resources/** -text
+
+*.cer binary
+*.key binary
+*.bin binary
