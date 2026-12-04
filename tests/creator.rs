@@ -145,6 +145,27 @@ fn creates_the_same_cfdi_as_cfdiutils_php() {
 }
 
 #[test]
+fn created_cfdi_passes_validation() {
+    let csd = csd();
+    let creator = create_cfdi_with_discounts(&csd);
+    let asserts = creator.validate();
+    let problems: Vec<_> = asserts.errors().chain(asserts.warnings()).collect();
+    assert!(problems.is_empty(), "{problems:#?}");
+    assert!(asserts.get("SELLO08").is_some());
+
+    // un cambio después de sellar invalida el sello
+    let mut altered = creator.clone();
+    altered.comprobante_mut().set_attribute("Folio", "999");
+    let asserts = altered.validate();
+    assert!(asserts.has_errors());
+    assert!(
+        asserts
+            .errors()
+            .any(|assert| assert.code.starts_with("SELLO"))
+    );
+}
+
+#[test]
 fn sello_verifies_with_the_certificate() {
     let csd = csd();
     let creator = create_cfdi_with_discounts(&csd);
@@ -304,12 +325,19 @@ fn created_documents_are_valid_against_xsd() {
         return;
     };
     let csd = csd();
-    let mut validator = SchemaValidator::new(XmlResolver::offline(resources));
+    let mut schema_validator = SchemaValidator::new(XmlResolver::offline(&resources));
+    // validación completa del CFDI con el esquema
+    let validator = cfdiutils::validate::CfdiValidator40::created()
+        .with_resolver(XmlResolver::offline(&resources));
+    let asserts = create_cfdi_with_discounts(&csd).validate_with(&validator);
+    let problems: Vec<_> = asserts.errors().chain(asserts.warnings()).collect();
+    assert!(problems.is_empty(), "{problems:#?}");
+
     for xml in [
         create_cfdi_with_discounts(&csd).as_xml(),
         create_retenciones(&csd).as_xml(),
     ] {
-        let diagnostics = validator.validate(&xml).unwrap();
+        let diagnostics = schema_validator.validate(&xml).unwrap();
         assert!(diagnostics.is_empty(), "{diagnostics:#?}");
     }
 }

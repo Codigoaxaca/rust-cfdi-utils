@@ -139,6 +139,18 @@ impl CadenaOrigenBuilder {
         Self::with_source(BundledXsltSource)
     }
 
+    /// Constructor con las hojas incluidas en el crate, compartido por todo el proceso.
+    ///
+    /// Cada hoja se compila una sola vez para todos los que usan esta instancia (por
+    /// ejemplo, los *creators* y los validadores).
+    pub fn shared() -> std::sync::Arc<Self> {
+        static SHARED: std::sync::OnceLock<std::sync::Arc<CadenaOrigenBuilder>> =
+            std::sync::OnceLock::new();
+        SHARED
+            .get_or_init(|| std::sync::Arc::new(Self::new()))
+            .clone()
+    }
+
     /// Usa la fuente indicada para la hoja principal y sus inclusiones.
     pub fn with_source(source: impl XsltSource + 'static) -> Self {
         Self {

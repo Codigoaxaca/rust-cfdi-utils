@@ -7,7 +7,7 @@ use crate::elements::NodeWrapper;
 use crate::elements::retenciones20::Retenciones;
 use crate::nodes::{IntoAttributes, Node, NsDefinitionsMover, XmlError, XmlWriterOptions};
 
-use super::{CreatorError, nombre_emisor, shared_cadena_origen};
+use super::{CreatorError, nombre_emisor};
 
 /// Crea y sella un CFDI de retenciones e información de pagos 2.0.
 ///
@@ -95,7 +95,7 @@ impl RetencionesCreator20 {
         Self {
             retenciones,
             certificado: None,
-            cadena_origen: shared_cadena_origen(),
+            cadena_origen: CadenaOrigenBuilder::shared(),
         }
     }
 
@@ -115,8 +115,11 @@ impl RetencionesCreator20 {
     }
 
     /// Usa otro constructor de cadenas de origen (por ejemplo, con hojas XSLT locales).
-    pub fn with_cadena_origen_builder(mut self, builder: Arc<CadenaOrigenBuilder>) -> Self {
-        self.cadena_origen = builder;
+    pub fn with_cadena_origen_builder(
+        mut self,
+        builder: impl Into<Arc<CadenaOrigenBuilder>>,
+    ) -> Self {
+        self.cadena_origen = builder.into();
         self
     }
 

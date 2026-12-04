@@ -54,6 +54,8 @@ mod docs_doctests {
     doc_file!(LimpiezaCfdi, "leer/limpieza-cfdi.md");
     doc_file!(SumasConceptos, "utilerias/sumas-conceptos.md");
     doc_file!(Utilerias, "utilerias/utilerias.md");
+    doc_file!(ValidacionCfdi, "validar/validacion-cfdi.md");
+    doc_file!(Validaciones40, "validar/validaciones-40.md");
     #[cfg(feature = "xsd")]
     doc_file!(ValidacionXsd, "validar/validacion-xsd.md");
 }

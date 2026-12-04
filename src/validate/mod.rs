@@ -205,7 +205,7 @@ impl Validator for MultiValidator {
 /// Valida CFDI 4.0 recibidos o sellados pendientes de timbrar.
 pub struct CfdiValidator40 {
     validators: MultiValidator,
-    cadena_origen: CadenaOrigenBuilder,
+    cadena_origen: Arc<CadenaOrigenBuilder>,
     resolver: Option<Arc<XmlResolver>>,
     options: ValidationOptions,
     #[cfg(feature = "xsd")]
@@ -232,7 +232,7 @@ impl CfdiValidator40 {
     fn with_validators(validators: MultiValidator) -> Self {
         Self {
             validators,
-            cadena_origen: CadenaOrigenBuilder::new(),
+            cadena_origen: CadenaOrigenBuilder::shared(),
             resolver: None,
             options: ValidationOptions::default(),
             #[cfg(feature = "xsd")]
@@ -260,8 +260,11 @@ impl CfdiValidator40 {
     }
 
     /// Sustituye el constructor predeterminado de cadenas de origen.
-    pub fn with_cadena_origen(mut self, cadena_origen: CadenaOrigenBuilder) -> Self {
-        self.cadena_origen = cadena_origen;
+    pub fn with_cadena_origen(
+        mut self,
+        cadena_origen: impl Into<Arc<CadenaOrigenBuilder>>,
+    ) -> Self {
+        self.cadena_origen = cadena_origen.into();
         self
     }
 

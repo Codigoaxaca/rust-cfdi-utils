@@ -104,6 +104,13 @@ creator.move_sat_definitions_to_comprobante();
 // cadena de origen + firma SHA-256 = atributo Sello
 creator.add_sello(&csd)?;
 
+// validaciones de un CFDI 4.0 sellado: estructura, Anexo 20, sumas, sello y certificado
+let asserts = creator.validate();
+for assert in asserts.errors().chain(asserts.warnings()) {
+    eprintln!("{assert}");
+}
+assert!(!asserts.has_errors());
+
 let xml = creator.as_xml();
 assert!(xml.contains(r#"Total="2900.00""#));
 // creator.save_xml("factura.xml")?;
@@ -207,6 +214,27 @@ corresponda y, si no, devuelve `CreatorError::KeyMismatch`.
 Sella **al final**, después de agregar todos los nodos y de calcular las sumas: cualquier
 cambio posterior invalida el sello. La cadena de origen está disponible con
 `creator.build_cadena_de_origen()`.
+
+## Validar
+
+`creator.validate()` ejecuta las validaciones de un CFDI 4.0 sellado y pendiente de timbrar, sin
+usar la red, y devuelve un `Asserts` con el resultado de cada comprobación (código, título,
+estado y explicación). Revisa `has_errors()` antes de enviarlo a timbrar.
+
+Para validar también contra los esquemas XSD del SAT (feature `xsd`) configura un resolvedor de
+recursos:
+
+```rust,no_run
+# use cfdiutils::creator::CfdiCreator40;
+# let creator = CfdiCreator40::default();
+use cfdiutils::resolver::XmlResolver;
+use cfdiutils::validate::CfdiValidator40;
+
+let validator = CfdiValidator40::created().with_resolver(XmlResolver::default());
+let asserts = creator.validate_with(&validator);
+```
+
+La lista de validaciones está en [validaciones de CFDI 4.0](../validar/validaciones-40.md).
 
 ## Obtener el XML
 

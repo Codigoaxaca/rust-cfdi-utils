@@ -8,8 +8,9 @@ use crate::elements::NodeWrapper;
 use crate::elements::cfdi40::Comprobante;
 use crate::nodes::{IntoAttributes, NsDefinitionsMover, XmlError, XmlWriterOptions};
 use crate::sumas::SumasConceptos;
+use crate::validate::{Asserts, CfdiValidator40, Status};
 
-use super::{CreatorError, nombre_emisor, shared_cadena_origen};
+use super::{CreatorError, nombre_emisor};
 
 /// Crea y sella un CFDI 4.0.
 ///
@@ -118,7 +119,7 @@ impl CfdiCreator40 {
         Self {
             comprobante,
             certificado: None,
-            cadena_origen: shared_cadena_origen(),
+            cadena_origen: CadenaOrigenBuilder::shared(),
         }
     }
 
@@ -138,8 +139,11 @@ impl CfdiCreator40 {
     }
 
     /// Usa otro constructor de cadenas de origen (por ejemplo, con hojas XSLT locales).
-    pub fn with_cadena_origen_builder(mut self, builder: Arc<CadenaOrigenBuilder>) -> Self {
-        self.cadena_origen = builder;
+    pub fn with_cadena_origen_builder(
+        mut self,
+        builder: impl Into<Arc<CadenaOrigenBuilder>>,
+    ) -> Self {
+        self.cadena_origen = builder.into();
         self
     }
 
@@ -235,6 +239,42 @@ impl CfdiCreator40 {
         let sello = key.sign_base64(cadena.as_bytes(), SignatureAlgorithm::Sha256)?;
         self.comprobante.set_attribute("Sello", sello);
         Ok(())
+    }
+
+    /// Valida el comprobante como CFDI 4.0 sellado pendiente de timbrar: estructura, reglas del
+    /// Anexo 20, sumas, sello y certificado.
+    ///
+    /// No usa la red. Para validar también contra los esquemas XSD (feature `xsd`) configura
+    /// un resolvedor y usa [`validate_with`](Self::validate_with):
+    ///
+    /// ```no_run
+    /// # let creator = cfdiutils::creator::CfdiCreator40::default();
+    /// use cfdiutils::resolver::XmlResolver;
+    /// use cfdiutils::validate::CfdiValidator40;
+    ///
+    /// let validator = CfdiValidator40::created().with_resolver(XmlResolver::default());
+    /// let asserts = creator.validate_with(&validator);
+    /// ```
+    pub fn validate(&self) -> Asserts {
+        self.validate_with(
+            &CfdiValidator40::created().with_cadena_origen(Arc::clone(&self.cadena_origen)),
+        )
+    }
+
+    /// Valida el comprobante con el validador indicado.
+    pub fn validate_with(&self, validator: &CfdiValidator40) -> Asserts {
+        let xml = self.as_xml();
+        validator.validate_xml(&xml).unwrap_or_else(|error| {
+            let mut asserts = Asserts::new();
+            asserts.put(
+                "XML",
+                Some("El comprobante es un documento XML válido"),
+                Some(Status::Error),
+                Some(&error.to_string()),
+            );
+            asserts.set_must_stop(true);
+            asserts
+        })
     }
 
     /// XML del comprobante con declaración e indentación.

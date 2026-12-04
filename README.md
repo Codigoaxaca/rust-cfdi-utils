@@ -101,6 +101,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     creator.move_sat_definitions_to_comprobante(); // xmlns de complementos a la raíz
     creator.add_sello(&csd)?;                      // cadena de origen + SHA-256
 
+    let asserts = creator.validate();              // Anexo 20, sumas, sello...
+    assert!(!asserts.has_errors());
     creator.save_xml("factura.xml")?;
     Ok(())
 }

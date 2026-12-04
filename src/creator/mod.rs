@@ -17,11 +17,8 @@
 mod cfdi40;
 mod retenciones20;
 
-use std::sync::{Arc, OnceLock};
-
 use thiserror::Error;
 
-use crate::cadena_origen::CadenaOrigenBuilder;
 use crate::certificado::Certificado;
 use crate::utils::remove_regimen_capital;
 
@@ -38,15 +35,6 @@ pub enum CreatorError {
         /// Número del certificado del comprobante.
         no_certificado: String,
     },
-}
-
-/// Constructor de cadenas de origen compartido por todos los *creators* del proceso, para
-/// compilar cada hoja XSLT una sola vez.
-fn shared_cadena_origen() -> Arc<CadenaOrigenBuilder> {
-    static SHARED: OnceLock<Arc<CadenaOrigenBuilder>> = OnceLock::new();
-    SHARED
-        .get_or_init(|| Arc::new(CadenaOrigenBuilder::new()))
-        .clone()
 }
 
 /// Nombre del emisor como lo requieren CFDI 4.0 y Retenciones 2.0: el nombre del
