@@ -4,7 +4,7 @@ use base64::prelude::{BASE64_STANDARD, Engine as _};
 use cbc::cipher::{BlockModeDecrypt, KeyIvInit, block_padding::Pkcs7};
 use md5::{Digest, Md5};
 use pkcs8::{
-    DecodePrivateKey, EncodePrivateKey, EncodePublicKey, EncryptedPrivateKeyInfoRef, LineEnding,
+    EncodePrivateKey, EncodePublicKey, EncryptedPrivateKeyInfoRef, LineEnding, PrivateKeyInfoRef,
 };
 use rsa::{
     pkcs1::DecodeRsaPrivateKey,
@@ -28,45 +28,55 @@ impl PrivateKey {
     /// Abre el .key cifrado del SAT o una llave DER PKCS#8 o PKCS#1 sin cifrar.
     pub fn from_der(bytes: &[u8], password: impl AsRef<[u8]>) -> Result<Self> {
         if let Ok(encrypted) = EncryptedPrivateKeyInfoRef::try_from(bytes) {
-            let doc = encrypted
-                .decrypt(password)
-                .map_err(|_| CertificadoError::EncryptedKey)?;
-            return rsa::PrivateKey::from_pkcs8_der(doc.as_bytes())
-                .map(Self)
-                .map_err(|_| CertificadoError::EncryptedKey);
+            return Self::decrypt(&encrypted, password.as_ref());
         }
-        rsa::PrivateKey::from_pkcs8_der(bytes)
-            .or_else(|_| rsa::PrivateKey::from_pkcs1_der(bytes))
+        Self::pkcs8(bytes).or_else(|_| Self::pkcs1(bytes))
+    }
+
+    fn pkcs8(bytes: &[u8]) -> Result<Self> {
+        let info = PrivateKeyInfoRef::try_from(bytes).map_err(|_| CertificadoError::PrivateKey)?;
+        if info.algorithm.oid != rsa::pkcs1::ALGORITHM_OID {
+            return Err(CertificadoError::PrivateKey);
+        }
+        rsa::PrivateKey::try_from(info)
             .map(Self)
             .map_err(|_| CertificadoError::PrivateKey)
+    }
+
+    fn pkcs1(bytes: &[u8]) -> Result<Self> {
+        rsa::PrivateKey::from_pkcs1_der(bytes)
+            .map(Self)
+            .map_err(|_| CertificadoError::PrivateKey)
+    }
+
+    fn decrypt(encrypted: &EncryptedPrivateKeyInfoRef<'_>, password: &[u8]) -> Result<Self> {
+        let doc = encrypted
+            .decrypt(password)
+            .map_err(|_| CertificadoError::EncryptedKey)?;
+        Self::pkcs8(doc.as_bytes())
     }
 
     /// Abre PEM PKCS#8, PKCS#1 o un PEM tradicional protegido con DES-EDE3-CBC.
     pub fn from_pem(text: &str, password: impl AsRef<[u8]>) -> Result<Self> {
         let text = text.trim();
         let mut lines = text.lines();
-        let key = match lines.next() {
-            Some("-----BEGIN PRIVATE KEY-----") => {
-                rsa::PrivateKey::from_pkcs8_pem(text).map_err(|_| CertificadoError::PrivateKey)?
+        if lines.next() == Some("-----BEGIN RSA PRIVATE KEY-----")
+            && lines.next() == Some("Proc-Type: 4,ENCRYPTED")
+        {
+            return legacy_pem(lines, password.as_ref()).map(Self);
+        }
+        let (label, doc) =
+            pkcs8::SecretDocument::from_pem(text).map_err(|_| CertificadoError::Pem)?;
+        match label {
+            "PRIVATE KEY" => Self::pkcs8(doc.as_bytes()),
+            "RSA PRIVATE KEY" => Self::pkcs1(doc.as_bytes()),
+            "ENCRYPTED PRIVATE KEY" => {
+                let encrypted = EncryptedPrivateKeyInfoRef::try_from(doc.as_bytes())
+                    .map_err(|_| CertificadoError::EncryptedKey)?;
+                Self::decrypt(&encrypted, password.as_ref())
             }
-            Some("-----BEGIN ENCRYPTED PRIVATE KEY-----") => {
-                rsa::PrivateKey::from_pkcs8_encrypted_pem(text, password)
-                    .map_err(|_| CertificadoError::EncryptedKey)?
-            }
-            Some("-----BEGIN RSA PRIVATE KEY-----")
-                if lines.next() == Some("Proc-Type: 4,ENCRYPTED") =>
-            {
-                legacy_pem(lines, password.as_ref())?
-            }
-            Some("-----BEGIN RSA PRIVATE KEY-----") => {
-                let (_, doc) =
-                    pkcs8::SecretDocument::from_pem(text).map_err(|_| CertificadoError::Pem)?;
-                rsa::PrivateKey::from_pkcs1_der(doc.as_bytes())
-                    .map_err(|_| CertificadoError::PrivateKey)?
-            }
-            _ => return Err(CertificadoError::Pem),
-        };
-        Ok(Self(key))
+            _ => Err(CertificadoError::Pem),
+        }
     }
 
     /// Detecta el formato por el contenido. Para llaves sin cifrar puede usar una contraseña vacía.
@@ -153,7 +163,7 @@ fn legacy_pem(mut lines: std::str::Lines<'_>, password: &[u8]) -> Result<rsa::Pr
     ));
     let second = Zeroizing::new(<[u8; 16]>::from(
         Md5::new()
-            .chain_update(*first)
+            .chain_update(first.as_slice())
             .chain_update(password)
             .chain_update(iv)
             .finalize(),

@@ -1,4 +1,17 @@
 //! Lectura de certificados y llaves del SAT, firma y verificación de sellos RSA.
+//!
+//! ```no_run
+//! use cfdiutils::certificado::{Credential, SignatureAlgorithm};
+//!
+//! # fn main() -> Result<(), Box<dyn std::error::Error>> {
+//! let password = std::env::var("CSD_PASSWORD")?;
+//! let cred = Credential::open_files("sello.cer", "sello.key", password)?;
+//! let cadena = std::fs::read("cadena-original.txt")?;
+//! let sello = cred.sign_base64(&cadena, SignatureAlgorithm::Sha256)?;
+//! assert!(cred.verify_base64(&cadena, &sello, SignatureAlgorithm::Sha256)?);
+//! # Ok(())
+//! # }
+//! ```
 
 mod certificate;
 mod credential;
@@ -63,7 +76,7 @@ pub enum CertificadoError {
     #[error("Formato o contenido de llave privada RSA inválido")]
     PrivateKey,
     /// Fallo al abrir la llave protegida.
-    #[error("No se pudo abrir la llave cifrada; compruebe la contraseña y el formato")]
+    #[error("No se pudo abrir la llave cifrada. Compruebe la contraseña y el formato")]
     EncryptedKey,
     /// Llave privada y certificado de pares distintos.
     #[error("La llave privada no corresponde al certificado")]

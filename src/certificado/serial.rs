@@ -11,7 +11,7 @@ impl SerialNumber {
         Self(bytes.to_owned())
     }
 
-    /// Lee un entero hexadecimal sin prefijo; admite mayúsculas y minúsculas.
+    /// Lee un entero hexadecimal sin prefijo, en mayúsculas o minúsculas.
     pub fn from_hexadecimal(text: &str) -> Result<Self> {
         if text.is_empty() {
             return Err(CertificadoError::SerialNumber);
@@ -108,6 +108,7 @@ mod tests {
 
     #[test]
     fn conversiones_grandes_y_ceros() {
+        assert_eq!(SerialNumber::from_bytes(&[]).decimal(), "0");
         let serial = SerialNumber::from_bytes(b"30001000000300023708");
         let decimal = "292233162870206001759766198425879490508935868472";
         assert_eq!(serial.decimal(), decimal);

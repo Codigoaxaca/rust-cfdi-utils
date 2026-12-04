@@ -2,11 +2,15 @@ use std::path::Path;
 
 use base64::prelude::{BASE64_STANDARD, Engine as _};
 use chrono::{DateTime, Utc};
-use pkcs8::der::{Decode, Encode, Tag, Tagged, asn1::BmpString, pem};
-use pkcs8::{DecodePublicKey, EncodePublicKey, LineEnding};
+use pkcs8::der::{Decode, Encode, Tag, Tagged, asn1::BmpString, pem, referenced::OwnedToRef};
+use pkcs8::{EncodePublicKey, LineEnding};
 use rsa::sha2::{Sha256, Sha384, Sha512};
 use sha1::Sha1;
-use x509_cert::{Certificate, name::Name};
+use x509_cert::{
+    Certificate,
+    ext::pkix::{KeyUsage, KeyUsages},
+    name::Name,
+};
 
 use super::{
     CertificadoError, PrivateKey, Result, SatCertificateNumber, SerialNumber, SignatureAlgorithm,
@@ -28,6 +32,7 @@ pub struct Certificado {
     der: Vec<u8>,
     pub(super) public_key: rsa::PublicKey,
     serial: SerialNumber,
+    key_usage: Option<KeyUsage>,
     subject: Vec<(String, String)>,
     issuer: Vec<(String, String)>,
     valid_from: DateTime<Utc>,
@@ -50,12 +55,13 @@ impl Certificado {
         if spki.algorithm.oid != rsa::pkcs1::ALGORITHM_OID {
             return Err(CertificadoError::PublicKey);
         }
-        let public_key = rsa::PublicKey::from_public_key_der(&spki.to_der()?)
+        let public_key = rsa::PublicKey::try_from(spki.owned_to_ref())
             .map_err(|_| CertificadoError::PublicKey)?;
         Ok(Self {
             der: bytes.to_owned(),
             public_key,
             serial,
+            key_usage: tbs.get_extension::<KeyUsage>()?.map(|(_, usage)| usage),
             subject: attributes(tbs.subject())?,
             issuer: attributes(tbs.issuer())?,
             valid_from: tbs.validity().not_before.to_system_time().into(),
@@ -145,8 +151,18 @@ impl Certificado {
         self.attribute("OU")
     }
 
-    /// Clasifica según la presencia de OU, criterio de phpcfdi/credentials para certificados del SAT.
+    /// Distingue los perfiles de keyUsage del SAT. En perfiles distintos o sin
+    /// esa extensión usa la presencia de OU, como phpcfdi/credentials.
     pub fn tipo(&self) -> TipoCertificado {
+        if let Some(KeyUsage(usage)) = self.key_usage {
+            let csd = KeyUsages::DigitalSignature | KeyUsages::NonRepudiation;
+            if usage == csd {
+                return TipoCertificado::Csd;
+            }
+            if usage == csd | KeyUsages::DataEncipherment | KeyUsages::KeyAgreement {
+                return TipoCertificado::Fiel;
+            }
+        }
         if self.sucursal().is_some() {
             TipoCertificado::Csd
         } else {
