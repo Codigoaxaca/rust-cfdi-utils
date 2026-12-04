@@ -1,0 +1,1 @@
+||version dato ú|montoadquisicion dato ú|montoenajenacion dato ú|clavevehicular dato ú|marca dato ú|tipo dato ú|modelo dato ú|numeromotor dato ú|numeroserie dato ú|niv dato ú|valor dato ú|numero dato ú|fecha dato ú|aduana dato ú||

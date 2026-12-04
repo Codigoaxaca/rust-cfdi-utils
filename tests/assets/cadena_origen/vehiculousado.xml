@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:VehiculoUsado xmlns:ns0="http://www.sat.gob.mx/vehiculousado" Version="  version   dato&#09;ú  " montoAdquisicion="  montoadquisicion   dato&#09;ú  " montoEnajenacion="  montoenajenacion   dato&#09;ú  " claveVehicular="  clavevehicular   dato&#09;ú  " marca="  marca   dato&#09;ú  " tipo="  tipo   dato&#09;ú  " modelo="  modelo   dato&#09;ú  " numeroMotor="  numeromotor   dato&#09;ú  " numeroSerie="  numeroserie   dato&#09;ú  " NIV="  niv   dato&#09;ú  " valor="  valor   dato&#09;ú  ">
+      <ns0:InformacionAduanera numero="  numero   dato&#09;ú  " fecha="  fecha   dato&#09;ú  " aduana="  aduana   dato&#09;ú  " />
+    </ns0:VehiculoUsado>
