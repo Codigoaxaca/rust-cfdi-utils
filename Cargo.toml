@@ -29,13 +29,14 @@ http = ["dep:ureq"]
 ## Consulta de estado SAT asíncrona (reqwest).
 async = ["dep:reqwest"]
 ## Validación contra esquemas XSD del SAT.
-xsd = []
+xsd = ["dep:xsd-schema"]
 
 [dependencies]
 base64 = "0.23.1"
 cbc = { version = "0.2.1", features = ["zeroize"] }
 chrono = { version = "0.4.45", default-features = false, features = ["std", "clock"] }
 des = { version = "0.9.0", features = ["zeroize"] }
+dirs = "7.0.0"
 hex = { version = "0.4.3", default-features = false, features = ["alloc"] }
 md-5 = { version = "0.11.0", default-features = false, features = ["zeroize"] }
 pkcs8 = { version = "0.11", features = ["3des", "sha1-insecure", "pem", "getrandom"] }
@@ -46,9 +47,12 @@ roxmltree = "0.21.2"
 rsa = { version = "0.10", features = ["pkcs1v15"] }
 rust_decimal = { version = "1.43.0", default-features = false, features = ["std"] }
 sha1 = { version = "0.11", default-features = false, features = ["oid"] }
+tempfile = "3.27.0"
 thiserror = "2.0.21"
-ureq = { version = "3.5.2", default-features = false, features = ["rustls"], optional = true }
+ureq = { version = "3.5.2", default-features = false, features = ["rustls", "gzip"], optional = true }
+url = { version = "2.5.9", default-features = false, features = ["std"] }
 x509-cert = "0.3.1"
+xsd-schema = { version = "0.3.2", default-features = false, optional = true }
 zeroize = { version = "1.9.2", features = ["alloc"] }
 
 [dev-dependencies]
