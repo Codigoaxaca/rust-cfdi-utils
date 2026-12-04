@@ -1,0 +1,12 @@
+<Comprobante serie="  c ó d i g o   " folio="7  " fecha="  2010-01-01" noAprobacion="  " formaDePago="    contado   transferencia   ">
+  <Emisor rfc=" RFC    interno " nombre="emisor">
+    <DomicilioFiscal calle="primera" municipio="M" estado="E" pais="MX" codigoPostal="00001"/>
+    <ExpedidoEn calle="a  b" pais="MX"/>
+  </Emisor>
+  <Receptor nombre="ñ"><Domicilio calle="última" pais="MX"/></Receptor>
+  <Conceptos><Concepto cantidad="2" descripcion="  detalle  complejo  " valorUnitario="2" importe="4">
+    <InformacionAduanera numero="1" fecha="hoy" aduana="A"/><CuentaPredial numero="2"/>
+  </Concepto></Conceptos>
+  <Impuestos><Retenciones><Retencion impuesto="I" importe="0"/></Retenciones>
+    <Traslados><Traslado impuesto="J" importe="1"/></Traslados></Impuestos>
+</Comprobante>
