@@ -33,6 +33,10 @@ pub enum Error {
     #[error(transparent)]
     Xsd(#[from] crate::xsd::XsdError),
 
+    /// Error al crear o sellar un comprobante.
+    #[error(transparent)]
+    Creator(#[from] crate::creator::CreatorError),
+
     /// Error en la consulta del estado de un CFDI en el SAT.
     #[error(transparent)]
     ConsultaSat(#[from] crate::consulta_sat::ConsultaSatError),

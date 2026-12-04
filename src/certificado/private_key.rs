@@ -175,3 +175,9 @@ fn legacy_pem(mut lines: std::str::Lines<'_>, password: &[u8]) -> Result<rsa::Pr
         .map_err(|_| CertificadoError::EncryptedKey)?;
     rsa::PrivateKey::from_pkcs1_der(plain).map_err(|_| CertificadoError::EncryptedKey)
 }
+
+impl AsRef<PrivateKey> for PrivateKey {
+    fn as_ref(&self) -> &PrivateKey {
+        self
+    }
+}

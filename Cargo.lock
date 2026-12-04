@@ -2669,7 +2669,7 @@ dependencies = [
 name = "xtask"
 version = "0.0.0"
 dependencies = [
- "roxmltree",
+ "roxmltree 0.21.2",
 ]
 
 [[package]]

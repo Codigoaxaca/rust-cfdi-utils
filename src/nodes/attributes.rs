@@ -64,6 +64,20 @@ impl IntoAttributeValue for &rust_decimal::Decimal {
     }
 }
 
+/// Fecha y hora en el formato de los CFDI: `AAAA-MM-DDThh:mm:ss` (hora local, sin zona).
+impl IntoAttributeValue for chrono::NaiveDateTime {
+    fn into_attribute_value(self) -> Option<String> {
+        Some(self.format("%Y-%m-%dT%H:%M:%S").to_string())
+    }
+}
+
+/// Fecha en el formato `AAAA-MM-DD`.
+impl IntoAttributeValue for chrono::NaiveDate {
+    fn into_attribute_value(self) -> Option<String> {
+        Some(self.format("%Y-%m-%d").to_string())
+    }
+}
+
 macro_rules! impl_into_attribute_value_int {
     ($($t:ty),*) => {
         $(
