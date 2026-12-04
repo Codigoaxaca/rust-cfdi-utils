@@ -11,8 +11,6 @@
 //! | Uso | Comprobante de retenciones e información de pagos |
 //! | Elemento raíz | [`Retenciones`] |
 
-#![allow(clippy::doc_lazy_continuation)]
-
 use crate::elements::spec::{
     AttributeSpec, ChildSpec, ChoiceSpec, ElementSpec, SchemaKind, SchemaSpec, ValueSpec,
 };

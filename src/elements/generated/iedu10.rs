@@ -11,8 +11,6 @@
 //! | Uso | Complemento de concepto (`cfdi:ComplementoConcepto`) |
 //! | Elemento raíz | [`InstEducativas`] |
 
-#![allow(clippy::doc_lazy_continuation)]
-
 use crate::elements::define_element;
 use crate::elements::spec::{AttributeSpec, ElementSpec, SchemaKind, SchemaSpec, ValueSpec};
 

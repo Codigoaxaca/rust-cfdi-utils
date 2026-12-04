@@ -105,7 +105,7 @@ pub fn module(module: &Module) -> Result<String> {
             .join(", ")
     );
     out.push('\n');
-    out.push_str("#![allow(clippy::doc_lazy_continuation)]\n\n");
+
     out.push_str("@IMPORTS@");
 
     let _ = writeln!(out, "/// Espacio de nombres XML de {}.", config.title);

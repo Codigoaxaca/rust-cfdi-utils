@@ -11,8 +11,6 @@
 //! | Uso | Complemento del comprobante (`cfdi:Complemento`) |
 //! | Elemento raíz | [`NotariosPublicos`] |
 
-#![allow(clippy::doc_lazy_continuation)]
-
 use crate::elements::spec::{
     AttributeSpec, ChildSpec, ChoiceSpec, ElementSpec, SchemaKind, SchemaSpec, ValueSpec,
 };

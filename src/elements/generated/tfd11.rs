@@ -11,8 +11,6 @@
 //! | Uso | Complemento del comprobante (`cfdi:Complemento`), lo agrega el PAC al timbrar |
 //! | Elemento raíz | [`TimbreFiscalDigital`] |
 
-#![allow(clippy::doc_lazy_continuation)]
-
 use crate::elements::define_element;
 use crate::elements::spec::{AttributeSpec, ElementSpec, SchemaKind, SchemaSpec, ValueSpec};
 

@@ -11,8 +11,6 @@
 //! | Uso | Complemento de concepto (`cfdi:ComplementoConcepto`) |
 //! | Elemento raíz | [`VentaVehiculos`] |
 
-#![allow(clippy::doc_lazy_continuation)]
-
 use crate::elements::spec::{
     AttributeSpec, ChildSpec, ChoiceSpec, ElementSpec, SchemaKind, SchemaSpec, ValueSpec,
 };

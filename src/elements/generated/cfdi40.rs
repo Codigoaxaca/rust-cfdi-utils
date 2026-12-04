@@ -11,8 +11,6 @@
 //! | Uso | Comprobante fiscal digital por Internet |
 //! | Elemento raíz | [`Comprobante`] |
 
-#![allow(clippy::doc_lazy_continuation)]
-
 use crate::elements::spec::{
     AttributeSpec, ChildSpec, ElementSpec, SchemaKind, SchemaSpec, ValueSpec,
 };

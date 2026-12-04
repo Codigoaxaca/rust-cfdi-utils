@@ -11,8 +11,6 @@
 //! | Uso | Complemento del comprobante (`cfdi:Complemento`) |
 //! | Elemento raíz | [`Renovacionysustitucionvehiculos`] |
 
-#![allow(clippy::doc_lazy_continuation)]
-
 use crate::elements::spec::{
     AttributeSpec, ChildSpec, ElementSpec, SchemaKind, SchemaSpec, ValueSpec,
 };
