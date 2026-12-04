@@ -10,16 +10,25 @@ const CFDI40: &str = "http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd";
 const CADENA40: &str =
     "http://www.sat.gob.mx/sitio_internet/cfd/4/cadenaoriginal_4_0/cadenaoriginal_4_0.xslt";
 
+/// Las descargas siempre se piden por HTTPS: el simulador registra las URL tal como las recibe
+/// y busca los archivos por su versión HTTPS.
+fn https(url: &str) -> String {
+    url.replacen("http://", "https://", 1)
+}
+
 #[derive(Clone, Default)]
 struct Downloads {
-    files: HashMap<&'static str, &'static [u8]>,
+    files: HashMap<String, &'static [u8]>,
     calls: Arc<Mutex<Vec<String>>>,
 }
 
 impl FromIterator<(&'static str, &'static [u8])> for Downloads {
     fn from_iter<T: IntoIterator<Item = (&'static str, &'static [u8])>>(iter: T) -> Self {
         Self {
-            files: iter.into_iter().collect(),
+            files: iter
+                .into_iter()
+                .map(|(url, bytes)| (https(url), bytes))
+                .collect(),
             ..Self::default()
         }
     }
@@ -27,6 +36,7 @@ impl FromIterator<(&'static str, &'static [u8])> for Downloads {
 
 impl Downloader for Downloads {
     fn download(&self, url: &str) -> Result<Vec<u8>, ResolverError> {
+        assert!(url.starts_with("https://"), "descarga sin HTTPS: {url}");
         self.calls.lock().unwrap().push(url.to_owned());
         self.files
             .get(url)
@@ -83,7 +93,7 @@ fn localiza_importaciones_e_inclusiones_xsd_incluso_con_ciclos() {
     );
     assert_eq!(
         downloads.calls.lock().unwrap().as_slice(),
-        [MAIN, TYPES, DETAIL]
+        [https(MAIN), https(TYPES), https(DETAIL)]
     );
 }
 

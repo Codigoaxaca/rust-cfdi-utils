@@ -144,6 +144,14 @@ enum Cache {
 ///
 /// En la caché, cada URL corresponde a una ruta con el dominio como primer
 /// componente. HTTP y HTTPS comparten la misma entrada.
+///
+/// # Seguridad
+///
+/// - Solo admite recursos de `www.sat.gob.mx` y `rdc.sat.gob.mx`, sin puerto, usuario,
+///   consulta ni fragmento, y con segmentos de ruta restringidos a `[A-Za-z0-9._-]`: un XML
+///   no puede hacer que se descargue otra URL ni que se escriba fuera del directorio de caché.
+/// - Las descargas se hacen siempre por HTTPS aunque el documento declare `http://`.
+/// - El descargador predeterminado no sigue redirecciones.
 pub struct XmlResolver {
     cache: Cache,
     downloader: Box<dyn Downloader + Send + Sync>,
@@ -278,7 +286,7 @@ impl XmlResolver {
             let (bytes, cached) = match fs::read(&path) {
                 Ok(bytes) => (bytes, true),
                 Err(error) if error.kind() == io::ErrorKind::NotFound => {
-                    (self.downloader.download(url.as_str())?, false)
+                    (self.downloader.download(&url.download_url())?, false)
                 }
                 Err(error) => return Err(ResolverError::io(&path, error)),
             };

@@ -52,6 +52,17 @@ impl ResourceUrl {
         self.url.as_str()
     }
 
+    /// URL que se descarga: siempre HTTPS, aunque el documento la declare con HTTP, para que
+    /// nadie en la red pueda sustituir un esquema o certificado durante la descarga.
+    pub(super) fn download_url(&self) -> String {
+        let mut url = self.url.clone();
+        if url.scheme() == "http" {
+            url.set_scheme("https")
+                .expect("http y https son esquemas especiales intercambiables");
+        }
+        url.into()
+    }
+
     pub(super) fn path(&self) -> &Path {
         &self.path
     }
